@@ -3,7 +3,7 @@ source: manuscripts/chapter01-introduction.md
 summarized: 2026-11-25
 sections:
   - key: "本書について"
-    hash: cf2d0e49
+    hash: 0b53030b
   - key: "本書のGitHubリポジトリについて"
     hash: 7dd729d7
   - key: "本章の学習目標"
@@ -19,7 +19,7 @@ sections:
   - key: "最初のJavaプログラム"
     hash: e26d33ce
   - key: "Javaプログラムの基本構文"
-    hash: 3324e471
+    hash: f15fdec4
   - key: "標準入出力を扱うサンプルを動かしてみよう"
     hash: 2d44e26a
   - key: "よくあるエラーと対処法"
@@ -88,7 +88,7 @@ sections:
     + 小見出し「コンパイルと実行」で`javac HelloWorld.java`と`java HelloWorld`の2行（bash）と、classファイル・クラス名を渡すこと・拡張子を付けないことを説明し、詳しい手順は付録Aへ（2026-11-23に追加）
 - Javaプログラムの基本構文（L391–683）
     + クラスとmainの骨格（1-5）、ルール3点（「publicクラスの名前とファイル名は一致させる」）、mainシグネチャ（1-6）の各要素の表と、その書き方が必要な理由
-    + 「Java 25の新しい書き方：クラス宣言を省いたプログラム」: JEP 512のコンパクトソースファイル（1-7 Hello、1-8 フィールド・メソッドとjava.baseの自動import）、`java Hello.java`での直接実行、javapで見える暗黙のクラス、制限、クラス内のインスタンスmainメソッド（1-9）、従来との比較表、`import module java.base;`の紹介
+    + 「Java 25の新しい書き方：クラス宣言を省いたプログラム」: JEP 512のコンパクトソースファイル（1-7 Hello、1-8 フィールド・メソッドとjava.baseの自動import）、`java Hello.java`での直接実行、暗黙のクラスと制限（javapの出力は2026-11-30に脚注へ移し、将来の教え方の予想の段落を削った）、クラス内のインスタンスmainメソッド（1-9）、従来との比較表、`import module java.base;`の紹介
     + 「本書での書き方」: 本書はクラスを宣言し`public static void main(String[] args)`で書く。理由はOOPが主題、実務のコードがクラス単位（第21章・第23章に言及）、既存のコードを読むため。試し書きにはコンパクトソースファイルを使ってよい
     + 「画面に文字列を出力する方法」: IO.println・IO.print・IO.readlnの表、IO.println（1-10。文字列のほか数値・変数・式も渡せる）とCのprintf（1-11）の対比、書式はString.formattedで作る（1-12 StandardOutput。円周率の値の誤り3.142592654は2026-11-18に3.141592654へ直した）
     + オブジェクトとstaticの意味は第3章で学ぶと案内する（2026-11-18に「第3章と第4章」から改めた）
