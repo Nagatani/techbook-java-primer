@@ -5,25 +5,25 @@ sections:
   - key: "本章の学習目標"
     hash: e75514fd
   - key: "技術を選ぶ前に考えること"
-    hash: e54fbb84
+    hash: f292b8f5
   - key: "事例1：データをどこに保存するか"
     hash: 7e78d9b6
   - key: "事例2：CSVを自分で読むか、ライブラリを使うか"
-    hash: 0d29a500
+    hash: cb9aa901
   - key: "事例3：画面を何で作るか"
-    hash: e156ab5a
+    hash: fa299c50
   - key: "事例4：ログを何で出すか"
-    hash: 0417df07
+    hash: 839dc89c
   - key: "事例5：テストに何を使うか"
     hash: 80bc8612
   - key: "初版から改善版へ移す"
-    hash: 8bdaf9d6
+    hash: 73a7728e
   - key: "作ったものを振り返る"
     hash: 08476d93
   - key: "技術選定と実装でよくある失敗"
     hash: 969ec19e
   - key: "まとめ"
-    hash: eea586c2
+    hash: fbbf940b
   - key: "章末演習"
     hash: 1cdd2cd6
 ---

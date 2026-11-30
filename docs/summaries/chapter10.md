@@ -5,7 +5,7 @@ sections:
   - key: "本章の学習目標"
     hash: d89ee813
   - key: "なぜジェネリクスが必要なのか？"
-    hash: 0bdf1dfb
+    hash: 1171e5fd
   - key: "ジェネリッククラスの作成"
     hash: 5e3471e6
   - key: "ジェネリックメソッド"
@@ -13,9 +13,9 @@ sections:
   - key: "型制約（境界のある型パラメーター）"
     hash: 183367be
   - key: "ワイルドカード"
-    hash: fbf0b5d8
+    hash: 4b02b142
   - key: "var型推論とジェネリクス"
-    hash: 7d655e33
+    hash: 76f73cae
   - key: "よくあるエラーと対処法"
     hash: bc2020c2
   - key: "まとめ"

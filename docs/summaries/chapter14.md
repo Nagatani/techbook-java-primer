@@ -7,9 +7,9 @@ sections:
   - key: "ファイルI/Oの基礎とストリーム"
     hash: 0dc47ab3
   - key: "テキストファイルの読み書き"
-    hash: 47628118
+    hash: 2560ccc7
   - key: "バイナリファイルの高度な処理"
-    hash: c60a13be
+    hash: c54c4629
   - key: "オブジェクトの直列化（シリアライズ）"
     hash: dc35e8ae
   - key: "ファイルシステムの操作（NIO.2）"
@@ -19,7 +19,7 @@ sections:
   - key: "GUIでのファイル選択：`JFileChooser`"
     hash: 074e92e0
   - key: "Text Blocks：複数行の文字列を読みやすく書く"
-    hash: c8f523c8
+    hash: 3943da13
   - key: "まとめ"
     hash: e8b768f3
   - key: "よくあるエラーと対処法"

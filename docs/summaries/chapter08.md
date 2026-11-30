@@ -5,17 +5,17 @@ sections:
   - key: "本章の学習目標"
     hash: 6f844490
   - key: "列挙型（Enum）"
-    hash: dd4b6381
+    hash: e5638de6
   - key: "レコード（Record）"
-    hash: ed904258
+    hash: 386b1172
   - key: "EnumとRecordの使い分けと組み合わせ"
     hash: 7b8cd2b1
   - key: "内部クラス（Inner Classes）"
-    hash: 8ae03d82
+    hash: f1ac1d53
   - key: "よくあるエラーと対処法"
     hash: c2e53030
   - key: "まとめ"
-    hash: 66138f7e
+    hash: e70b190d
   - key: "章末演習"
     hash: cbe507f0
 ---

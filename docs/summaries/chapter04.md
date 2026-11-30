@@ -5,17 +5,17 @@ sections:
   - key: "本章の学習目標"
     hash: 8427b7c8
   - key: "なぜカプセル化が重要なのか"
-    hash: 7d689969
+    hash: 1c758954
   - key: "カプセル化とアクセス制御"
-    hash: a15d5aa3
+    hash: 52bca814
   - key: "実践的なクラス設計例"
-    hash: 0bc25726
+    hash: 8864772e
   - key: "パッケージシステムとクラスの組織化"
     hash: ece4291b
   - key: "コンストラクターとthisキーワード"
     hash: e0730869
   - key: "設計上やってしまいやすい問題とその解決方法"
-    hash: f846a596
+    hash: 8aaa04da
   - key: "よくあるエラーと対処法"
     hash: b2cbaf0f
   - key: "まとめ"

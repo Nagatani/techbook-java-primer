@@ -7,7 +7,7 @@ sections:
   - key: "統合プロジェクトの全体像"
     hash: d4e295ea
   - key: "要求を整理する"
-    hash: df7e2fa8
+    hash: 15273259
   - key: "設計判断を記録する"
     hash: 3b9ac38d
   - key: "事例1：クラスの候補を見つけて責務を割り当てる"
@@ -17,7 +17,7 @@ sections:
   - key: "事例3：計算で求められる値を保存するか"
     hash: 67adffb8
   - key: "事例4：層に分けて依存の向きを決める"
-    hash: f2f82729
+    hash: 83a581b0
   - key: "事例5：例外をどこで投げ、どこで受け止めるか"
     hash: bbda31ae
   - key: "段階的に作る計画を立てる"

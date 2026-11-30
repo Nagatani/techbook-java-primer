@@ -7,7 +7,7 @@ sections:
   - key: "詳細なイベント処理の実装"
     hash: 78002893
   - key: "カスタムイベントとObserverパターン"
-    hash: bac76e80
+    hash: c45038c8
   - key: "ドラッグ&ドロップ"
     hash: 5b7be090
   - key: "パフォーマンスの最適化"

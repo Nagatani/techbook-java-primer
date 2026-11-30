@@ -3,15 +3,15 @@ source: manuscripts/chapter05-inheritance-and-polymorphism.md
 summarized: 2026-11-25
 sections:
   - key: "本章の学習目標"
-    hash: 57599bab
+    hash: 995a7557
   - key: "なぜ継承とポリモーフィズムが必要なのか"
-    hash: 22dde6d5
+    hash: d5ee7496
   - key: "継承の基本"
-    hash: 5d54ddcc
+    hash: 46f38f88
   - key: "メソッドのオーバーライド"
-    hash: 07cf1a58
+    hash: 98f95758
   - key: "ポリモーフィズム（多態性）"
-    hash: 2c5f1485
+    hash: 4dc6c2c5
   - key: "`instanceof`演算子とキャスト"
     hash: 3a4899bf
   - key: "`Object`クラスのメソッド（toString・equals・hashCode）"
@@ -23,7 +23,7 @@ sections:
   - key: "まとめ"
     hash: 4c880cb9
   - key: "章末演習"
-    hash: 5b4c55a3
+    hash: ffeea43e
 ---
 
 # 第5章 継承とポリモーフィズム 要約

@@ -3,13 +3,13 @@ source: manuscripts/chapter20-advanced-gui.md
 summarized: 2026-11-25
 sections:
   - key: "本章の学習目標"
-    hash: d089372d
+    hash: 74a05bcd
   - key: "JTableのしくみと基本"
-    hash: 55255344
+    hash: cf0ccc27
   - key: "テーブルのソートとフィルタリング"
     hash: a4cc53df
   - key: "JTreeの実装"
-    hash: 4cf4e432
+    hash: 9fdb4923
   - key: "JListの高度な使用法"
     hash: 8f40a9b7
   - key: "セルの編集に使う部品を変える"

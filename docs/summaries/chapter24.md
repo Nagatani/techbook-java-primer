@@ -5,9 +5,9 @@ sections:
   - key: "本章の学習目標"
     hash: a6f05184
   - key: "データベースを使う準備"
-    hash: 0e2effc2
+    hash: a50763b2
   - key: "SQLの基本"
-    hash: 1b3b2ea6
+    hash: 2ade2a55
   - key: "JDBCのしくみ"
     hash: 5bd52791
   - key: "行を操作する"
@@ -19,7 +19,7 @@ sections:
   - key: "トランザクション"
     hash: ea84b489
   - key: "コネクションプールとバッチ処理"
-    hash: eb5eebb7
+    hash: 1ad94629
   - key: "よくあるエラーと対処法"
     hash: e91fd7f1
   - key: "まとめ"

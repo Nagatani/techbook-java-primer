@@ -5,19 +5,19 @@ sections:
   - key: "本章の学習目標"
     hash: 2f3abcce
   - key: "抽象化の必要性"
-    hash: f3afc3a1
+    hash: 14da7096
   - key: "抽象クラスと抽象メソッド"
     hash: bd9ab340
   - key: "インターフェイス：振る舞いの契約"
-    hash: cc6af698
+    hash: a37be71f
   - key: "抽象クラス vs インターフェイス"
     hash: cfe1b11f
   - key: "Java 8以降のインターフェイス進化"
-    hash: dff47d84
+    hash: c3a289a0
   - key: "高度な設計パターン"
     hash: 14c8ff03
   - key: "Factoryパターン：オブジェクト生成の抽象化"
-    hash: fce9ea9c
+    hash: ae7f837f
   - key: "よくあるエラーと対処法"
     hash: f70a0467
   - key: "まとめ"

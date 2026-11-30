@@ -9,15 +9,15 @@ sections:
   - key: "ボタンクリックの実装"
     hash: 6fe01ff7
   - key: "ラムダ式による簡潔な記述"
-    hash: e4a78c1c
+    hash: 77260d67
   - key: "代表的なイベントの種類"
-    hash: 67e88ffe
+    hash: 0eb35080
   - key: "イベント処理のベストプラクティス"
     hash: 9de8570e
   - key: "よくあるエラーと対処法"
     hash: 1b49ac87
   - key: "まとめ"
-    hash: 434aa192
+    hash: 40e85958
   - key: "章末演習"
     hash: 4de8d186
 ---

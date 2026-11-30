@@ -5,13 +5,13 @@ sections:
   - key: "本章の学習目標"
     hash: e06b2ce6
   - key: "Stream APIによる現代的なコレクション操作"
-    hash: bf97878a
+    hash: 3918f71a
   - key: "Optional型による安全なnull処理"
-    hash: 6582e485
+    hash: 41d5d7b5
   - key: "並列ストリームによるパフォーマンス向上"
-    hash: 87c4d4d4
+    hash: 9ee45baf
   - key: "高度なStream操作"
-    hash: b0362d02
+    hash: cd6d8589
   - key: "よくあるエラーと対処法"
     hash: 92c24189
   - key: "まとめ"

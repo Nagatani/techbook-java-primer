@@ -9,9 +9,9 @@ sections:
   - key: "ネットワークプログラミングの基礎"
     hash: 4d378036
   - key: "ソケットプログラミングの基礎"
-    hash: b796fe3a
+    hash: 322ca161
   - key: "マルチスレッドサーバーの実装"
-    hash: cadedc65
+    hash: e2474717
   - key: "HTTPクライアントの実装"
     hash: 72cd9959
   - key: "UDP通信の実装"
