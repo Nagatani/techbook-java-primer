@@ -21,54 +21,62 @@
       { "file": "BoxExample.java", "from": 1, "to": 15 }
     ]
   },
-  "10-6": {
-    "dir": "10-06",
+  "10-5": {
+    "dir": "10-05",
+    "main": "PairExample",
+    "excerpt": [
+      { "file": "Pair.java", "from": 1, "to": 18 },
+      { "file": "PairExample.java", "from": 1, "to": 10 }
+    ]
+  },
+  "10-7": {
+    "dir": "10-07",
     "main": "GenericMethodExample",
     "excerpt": [
       { "file": "GenericMethodExample.java", "from": 1, "to": 20 }
     ]
   },
-  "10-7": {
-    "dir": "10-07",
+  "10-8": {
+    "dir": "10-08",
     "main": "BoundedTypeExample",
     "excerpt": [
       { "file": "NumericBox.java", "from": 1, "to": 13 },
       { "file": "BoundedTypeExample.java", "from": 1, "to": 14 }
     ]
   },
-  "10-9": {
-    "dir": "10-09",
+  "10-10": {
+    "dir": "10-10",
     "main": "WildcardExample",
     "excerpt": [
       { "file": "WildcardExample.java", "from": 1, "to": 36 }
     ]
   },
-  "10-10": {
-    "dir": "10-10",
+  "10-11": {
+    "dir": "10-11",
     "main": "VarBasicExample",
     "excerpt": [
       { "file": "VarBasicExample.java", "from": 1, "to": 30 }
-    ]
-  },
-  "10-11": {
-    "dir": "10-11",
-    "main": null,
-    "excerpt": [
-      { "file": "VarLimitations.java", "from": 1, "to": 28 }
     ]
   },
   "10-12": {
     "dir": "10-12",
     "main": null,
     "excerpt": [
-      { "file": "VarReadabilityExample.java", "from": 5, "to": 35 }
+      { "file": "VarLimitations.java", "from": 1, "to": 28 }
     ]
   },
   "10-13": {
     "dir": "10-13",
+    "main": null,
+    "excerpt": [
+      { "file": "VarReadabilityExample.java", "from": 5, "to": 35 }
+    ]
+  },
+  "10-14": {
+    "dir": "10-14",
     "main": "VarWithGenericsExample",
     "excerpt": [
-      { "file": "VarWithGenericsExample.java", "from": 7, "to": 45 }
+      { "file": "VarWithGenericsExample.java", "from": 7, "to": 30 }
     ]
   }
 }

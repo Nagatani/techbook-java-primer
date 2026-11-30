@@ -19,10 +19,11 @@ javac -d out *.java
 | [10-2](./10-02/) | CollectionProblem.java | `java -cp out CollectionProblem` |
 | [10-3](./10-03/) | CollectionSolution.java | `java -cp out CollectionSolution` |
 | [10-4](./10-04/) | Box.java<br>BoxExample.java | `java -cp out BoxExample` |
-| [10-6](./10-06/) | GenericMethodExample.java | `java -cp out GenericMethodExample` |
-| [10-7](./10-07/) | BoundedTypeExample.java<br>NumericBox.java | `java -cp out BoundedTypeExample` |
-| [10-9](./10-09/) | WildcardExample.java | `java -cp out WildcardExample` |
-| [10-10](./10-10/) | VarBasicExample.java | `java -cp out VarBasicExample` |
-| [10-11](./10-11/) | VarLimitations.java | （mainメソッドなし） |
-| [10-12](./10-12/) | VarReadabilityExample.java | （mainメソッドなし） |
-| [10-13](./10-13/) | VarWithGenericsExample.java | `java -cp out VarWithGenericsExample` |
+| [10-5](./10-05/) | Pair.java<br>PairExample.java | `java -cp out PairExample` |
+| [10-7](./10-07/) | GenericMethodExample.java | `java -cp out GenericMethodExample` |
+| [10-8](./10-08/) | BoundedTypeExample.java<br>NumericBox.java | `java -cp out BoundedTypeExample` |
+| [10-10](./10-10/) | WildcardExample.java | `java -cp out WildcardExample` |
+| [10-11](./10-11/) | VarBasicExample.java | `java -cp out VarBasicExample` |
+| [10-12](./10-12/) | VarLimitations.java | （mainメソッドなし） |
+| [10-13](./10-13/) | VarReadabilityExample.java | （mainメソッドなし） |
+| [10-14](./10-14/) | VarWithGenericsExample.java | `java -cp out VarWithGenericsExample` |

@@ -202,9 +202,52 @@ Hello Generics
 
 型パラメーターは、`<K, V>`のようにカンマで区切って複数宣言できます。
 第9章で使った`Map`は、標準ライブラリで`public interface Map<K, V>`と宣言されています。
-`K`がキーの型、`V`が値の型を表し、`Map<String, Integer>`と書くと`K`に`String`が、`V`に`Integer`が当てはまります。
+`K`がキーの型、`V`が値の型です。
+`Map<String, Integer>`と書くと、`K`に`String`が、`V`に`Integer`が当てはまります。
 自作のクラスでも、`class Pair<T, U>`のように宣言すれば、2つのフィールドにそれぞれ別の型を持たせられます。
-2つの型パラメーターを持つクラスの例は、本章の「ジェネリクスとvarの組み合わせ」で使います。
+次の`Pair`は、名前と点数のように型の違う2つの値を1組にして持ちます。
+
+<span class="listing-number">**サンプルコード10-5**　Pair.java、PairExample.java</span>
+
+```java
+// TとUという2つの型パラメーターを持つジェネリッククラス
+public class Pair<T, U> {
+    private final T first;
+    private final U second;
+
+    public Pair(T first, U second) {
+        this.first = first;
+        this.second = second;
+    }
+
+    public T getFirst() {
+        return first;
+    }
+
+    public U getSecond() {
+        return second;
+    }
+}
+
+public class PairExample {
+    public static void main(String[] args) {
+        // TにString、UにIntegerを当てはめる
+        Pair<String, Integer> score =
+                new Pair<String, Integer>("Alice", 85);
+        String name = score.getFirst();
+        int point = score.getSecond();
+        IO.println(name + ": " + point + "点");
+    }
+}
+```
+
+実行結果：
+
+```
+Alice: 85点
+```
+
+`getFirst()`は`String`を、`getSecond()`は`Integer`を返すので、取り出すときにキャストは要りません。
 
 ### ダイヤモンド演算子
 
@@ -212,7 +255,7 @@ Hello Generics
 Java 7からは、右辺の型引数を省略できるダイヤモンド演算子（`<>`）<span class="footnote">`<>`の形がひし形（ダイヤモンド）に見えることからの呼び名です。言語仕様上は演算子ではなく、Oracleのチュートリアルでも単に「ダイヤモンド」と呼んでいます。</span>が導入され、より簡潔に記述できるようになりました。コンパイラーが左辺の宣言から型を推論してくれます。
 サンプルコード10-1のように、第9章のコードで右辺の`<>`が空だったのは、このダイヤモンド演算子を使っていたためです。
 
-<span class="listing-number">**サンプルコード10-5**</span>
+<span class="listing-number">**サンプルコード10-6**</span>
 
 ```java
 // Java 7以降の推奨される書き方
@@ -226,7 +269,7 @@ Map<String, List<Integer>> complexMap = new HashMap<>();
 次の`printArray`は、配列の要素を順に表示するジェネリックメソッドです。
 `Integer`の配列用と`String`の配列用に同じ処理のメソッドを2つ書かずに、1つのメソッドで両方の配列を表示できます。
 
-<span class="listing-number">**サンプルコード10-6**　GenericMethodExample.java</span>
+<span class="listing-number">**サンプルコード10-7**　GenericMethodExample.java</span>
 
 ```java
 public class GenericMethodExample {
@@ -263,7 +306,7 @@ String配列: A B C
 
 `<T extends Number>`と書くと、「Tは`Number`クラスまたはそのサブクラス」という制約を課せます。
 
-<span class="listing-number">**サンプルコード10-7**　NumericBox.java、BoundedTypeExample.java</span>
+<span class="listing-number">**サンプルコード10-8**　NumericBox.java、BoundedTypeExample.java</span>
 
 ```java
 // Numberまたはそのサブクラスしか扱えないNumericBox
@@ -307,7 +350,7 @@ public class BoundedTypeExample {
 次の`max`は、`compareTo()`で大小を比べられる型、つまり第9章で触れた`Comparable`インターフェイスを実装した型だけを受け付けるジェネリックメソッドです。
 `Comparable<T>`の`<T>`は、比べる相手の型を表します。
 
-<span class="listing-number">**サンプルコード10-8**　MaxExample.java</span>
+<span class="listing-number">**サンプルコード10-9**　MaxExample.java</span>
 
 ```java
 import java.util.List;
@@ -371,7 +414,7 @@ cherry
 
 </div>
 
-<span class="listing-number">**サンプルコード10-9**　WildcardExample.java</span>
+<span class="listing-number">**サンプルコード10-10**　WildcardExample.java</span>
 
 ```java
 import java.util.ArrayList;
@@ -434,7 +477,7 @@ Java 10で導入されたvar型推論<span class="footnote">提案文書はJEP 2
 
 var型推論は、ローカル変数型推論（Local Variable Type Inference）とも呼ばれ、コンパイラーが変数の初期化式から型を自動的に推論する機能です<span class="footnote">C++の`auto`（C++11）やC#の`var`など、ほかの言語にも同じ機能があります。C言語の`auto`はもともと自動変数を表す記憶域クラス指定子で、型推論の意味が加わったのはC23からです。</span>。これにより、冗長な型宣言を省略できます。
 
-<span class="listing-number">**サンプルコード10-10**　VarBasicExample.java</span>
+<span class="listing-number">**サンプルコード10-11**　VarBasicExample.java</span>
 
 ```java
 import java.util.ArrayList;
@@ -492,7 +535,7 @@ var型推論は、次の場面で使用できます。
 
 一方、以下の場面では使用できません。具体的な例で確認してみましょう。
 
-<span class="listing-number">**サンプルコード10-11**　VarLimitations.java</span>
+<span class="listing-number">**サンプルコード10-12**　VarLimitations.java</span>
 
 ```java
 import java.util.ArrayList;
@@ -530,7 +573,7 @@ public class VarLimitations {
 var型推論は、使いどころを選べば読みやすさを高めますが、使いすぎると逆に読みにくくなります。
 次の例で、よい使い方と悪い使い方を比べてみましょう。
 
-<span class="listing-number">**サンプルコード10-12**　VarReadabilityExample.java（5〜35行目）</span>
+<span class="listing-number">**サンプルコード10-13**　VarReadabilityExample.java（5〜35行目）</span>
 
 ```java
 public class VarReadabilityExample {
@@ -572,9 +615,9 @@ var型推論は、ジェネリクスと組み合わせると効果が大きく�
 長いジェネリック型の宣言を簡潔にできるほか、ジェネリックメソッドの戻り値の型もコンパイラーが推論します。
 `var`で宣言した変数にも型は決まっているので、取り出した値はその型として扱えます。
 
-サンプルの`Pair<T, U>`は、本章の「複数の型パラメーター」で学んだ、2つの型パラメーターを持つジェネリッククラスです。
+`createPair`が返す`Pair<T, U>`は、「複数の型パラメーター」のサンプルと同じ形のクラスです。全文では`VarWithGenericsExample`のなかに入れ子のクラスとして書いています。
 
-<span class="listing-number">**サンプルコード10-13**　VarWithGenericsExample.java（7〜45行目）</span>
+<span class="listing-number">**サンプルコード10-14**　VarWithGenericsExample.java（7〜30行目）</span>
 
 ```java
 public class VarWithGenericsExample {
@@ -601,21 +644,6 @@ public class VarWithGenericsExample {
     public static <T, U> Pair<T, U> createPair(T first, U second) {
         return new Pair<>(first, second);
     }
-
-    // 2つの型パラメーターを持つジェネリッククラス
-    static class Pair<T, U> {
-        private final T first;
-        private final U second;
-
-        public Pair(T first, U second) {
-            this.first = first;
-            this.second = second;
-        }
-
-        public T getFirst() { return first; }
-        public U getSecond() { return second; }
-    }
-}
 ```
 
 実行結果：
