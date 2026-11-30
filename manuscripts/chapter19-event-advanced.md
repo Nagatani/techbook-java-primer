@@ -265,11 +265,13 @@ DocumentListenerは文字数の表示や欄の色、送信ボタンを押せる�
 センサーは「値が変わった」と知らせるだけにし、表示する側が自分で受け取るようにすれば、表示を増やしてもセンサーのクラスは変わりません。
 この形に名前を付けたのがObserverパターンです。
 
-Observerパターンは、あるオブジェクトの状態が変わったことを、それに関心のある複数のオブジェクトへ知らせるためのデザインパターン（よく使われる設計の型）です。
-状態を持ち、変化を知らせる側をSubject（観察される側）、知らせを受け取る側をObserver（観察する側）と呼びます。
+Observerパターンは、デザインパターン（よく使われる設計の型）の1つです。
+あるオブジェクトの状態が変わったことを、それに関心のある複数のオブジェクトへ知らせます。
+状態を持ち、変化を知らせる側がSubject（観察される側）、知らせを受け取る側がObserver（観察する側）です。
 Subjectは、Observerを登録する一覧と、変化があったときに一覧の全員を呼び出す処理を持ちます。
 SubjectはObserverをインターフェイスとしてだけ知っているので、受け取る側の種類が増えてもSubjectのコードは変わりません。
-これまで使ってきた`addActionListener()`などのリスナーのしくみも、ボタンをSubject、リスナーをObserverとするObserverパターンです。
+これまで使ってきた`addActionListener()`などのリスナーのしくみも、実はObserverパターンです。
+ボタンがSubject、リスナーがObserverに当たります。
 
 Swingの部品が用意するイベントだけでなく、独自のイベントを作ってこのしくみを自分のクラスに組み込むこともできます。
 以下のコードは、`EventObject`を継承したカスタムイベントの例です<span class="footnote">標準ライブラリには`java.util.Observer`と`java.util.Observable`もありますが、Java 9で非推奨になりました。独自のイベントは、このように`java.util`の`EventObject`と`EventListener`を使って作ります。</span>。
@@ -360,7 +362,8 @@ public class CustomEventExample {
 
 サンプルコード19-4では、イベントクラス、リスナーインターフェイス、リスナーの一覧をすべて自分で書きました。
 JavaBeansの`java.beans.PropertyChangeSupport`を使うと、リスナーの一覧の管理と通知をこのクラスに任せられます。
-値を変えるメソッドで`firePropertyChange("プロパティ名", 古い値, 新しい値)`を呼ぶと、登録した`PropertyChangeListener`の`propertyChange`が呼ばれ、`PropertyChangeEvent`から名前と新旧の値を取り出せます。
+値を変えるメソッドでは、`firePropertyChange("プロパティ名", 古い値, 新しい値)`を呼ぶだけです。
+すると、登録した`PropertyChangeListener`の`propertyChange`が呼ばれ、`PropertyChangeEvent`から名前と新旧の値を取り出せます。
 株価の変化を複数の表示パネルに通知する例は、付録Fで紹介しています。
 
 ## ドラッグ&ドロップ {.advanced}
