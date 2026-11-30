@@ -183,6 +183,9 @@ The book follows a spiral curriculum model where concepts are introduced at basi
 - `package-lock.json`を手で書き換えない。入れ子の依存の版だけを書き換えると`package.json`と食い違い、`npm ci`が止まる（2026-11-09にCIとデプロイが両方失敗した）
 - 脆弱性の対応は`npm audit fix`で行い、それで直らないものは`package.json`の`overrides`で**同じメジャー版の範囲だけ**上げる。上位パッケージが古いメジャー版を固定しているもの（glob、minimatch、katex、uuid、zod など）は、上位パッケージの更新を待つ
   - これらは本をビルドするための開発用ツールの依存で、本と一緒に配布するものではない
+  - `@vivliostyle/cli`は`puppeteer-core`を版まで固定しているので、`overrides`で同じメジャー版の新しい版に上げている（2026-11-30、25.10.0→25.16.0。zodとchromium-bidiの脆弱性（high）のため）。`@vivliostyle/cli`を更新したら、固定の版が追いついていれば`overrides`から外す
+  - 2026-11-30時点で上位の更新を待っているもの: minimatch・glob（textlint、archiver）、uuid（press-ready）、i18next（@vivliostyle/viewerのi18next-ko）、katex・mermaid（mermaid-cliのv12が必要。v11固定のため上げない）。どれもmoderate以下
+  - 依存の更新でVivliostyleが使うChromeの版が変わると、和欧間のアキや脚注の折り返しがわずかに変わる（2026-11-30、Chrome 155→158。ページ数と目次のページ番号は同じだった）。PDFの文字の取り出しの結果も変わるので、更新の前後は画像で比べる
 - 依存を変えたら`npm ci`、`npm run build4web`、`npm run lint`、`npm run check:structure`、`npm run check:samples -- --no-run`が通ることを確かめる
 - mermaid-cliはv11に固定する。v12へ上げるDependabotのプルリクエスト（katexの更新に伴うものなど）はマージしない。図は変換結果を使い回すため、CIが通っても図の劣化は検出できない
 - Dependabotの設定は`.github/dependabot.yml`。npmは定期的な版の更新を止め（`open-pull-requests-limit: 0`）、セキュリティ更新だけを受け取る。mermaid-cliのメジャー版更新は`ignore`で対象外にしている。GitHub Actionsのアクションは月1回更新を確認する
