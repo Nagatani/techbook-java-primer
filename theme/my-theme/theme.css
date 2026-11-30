@@ -775,6 +775,18 @@ pre code .code-line:nth-of-type(even) {
   background-color: rgba(0, 0, 0, 0.035);
 }
 
+/*
+ * 改ページでコードの1行だけが前後のページに残らないようにする（2026-11-30）
+ * 行はブロックなので、本文のorphans・widowsが効かない。最初の行の後ろと最後の行の前では改ページしない
+ */
+pre code .code-line:first-of-type {
+  break-after: avoid;
+}
+
+pre code .code-line:last-of-type {
+  break-before: avoid;
+}
+
 /* 言語を指定していないブロック（実行結果など）は縞模様を付けない（vfm-code-lines.js が pre.code-plain にする） */
 pre.code-plain code .code-line:nth-of-type(even),
 pre[class*="language-bash"] code .code-line:nth-of-type(even),
@@ -1612,6 +1624,8 @@ blockquote:has(strong.column-section) {
 /* コラムの題（枠の上端に題の行を置く） */
 blockquote:has(strong.column-section) > p:first-child {
   margin-block: 0 0.4em;
+  /* 題だけがページ末に残らないようにする（2026-11-30） */
+  break-after: avoid;
 }
 
 blockquote:has(strong.column-section) > p:first-child > strong.column-section {
