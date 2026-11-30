@@ -70,7 +70,7 @@ C言語の`fopen`と`fgets`に慣れていると、`new BufferedReader(new FileR
 
 `Path.of("data.txt")`のような相対パスは、プログラムを実行したときの作業ディレクトリを基準に探します。
 ファイルが見つからないときは、`IO.println(Path.of("").toAbsolutePath())`で作業ディレクトリを表示し、ファイルの置き場所と比べてください。
-IntelliJ IDEAから実行すると、既定ではプロジェクトのフォルダーが作業ディレクトリになります。
+IntelliJ IDEAから実行すると、既定ではプロジェクトのフォルダーが作業ディレクトリになるので、`data.txt`は`src`フォルダーではなく、プロジェクトのフォルダーの直下に置きます。
 
 ### Scannerクラスによる柔軟な入力処理
 
@@ -316,7 +316,8 @@ public class CharacterEncodingExample {
 
 ## バイナリファイルの高度な処理 {.advanced}
 
-`int`や`double`などのプリミティブ型の値や文字列を、文字列に変換せずバイナリのまま保存するには、`DataOutputStream`で書き、`DataInputStream`で書いたときと同じ順序・同じ型で読み戻します。
+`int`や`double`などのプリミティブ型の値や文字列を、文字列に変換せずバイナリのまま保存するには、`DataOutputStream`で書きます。
+読み戻すときは`DataInputStream`で、書いたときと同じ順序・同じ型で読みます。
 この2つのクラスは、常にビッグエンディアン（上位のバイトから順に並べる順序）で数値を読み書きします。
 `FileInputStream`や`FileOutputStream`に`BufferedInputStream`・`BufferedOutputStream`を重ねると、データをバッファーにまとめてから読み書きするため、OSへの読み書きの要求の回数を減らせます。
 詳しい説明とコード例は付録I「オブジェクト指向と言語機能の発展的な内容」の「バイナリファイルの高度な処理」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`</span>。
@@ -750,7 +751,7 @@ String text = """
 
 `\s`と行末の`\`は使う場面が限られるので、行末の空白を残したくなったときに読めば十分です。
 Text Blocksは行末の空白を取り除くので、空白を残したい行の末尾には`\s`（空白1文字）を書きます。
-この例では`\s`の前の3つの空白も残り、行末に4つの空白が付きます。
+この例では`\s`の前の3つの空白も残るので、行末の空白は4つです。
 行末に`\`を書くと、その行の改行を入れずに次の行とつなげます。
 最後の行を`\`で終えたので、文字列の末尾に改行が付かず、閉じる`'`が同じ行に表示されています。
 
