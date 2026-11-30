@@ -294,7 +294,7 @@ public class CharacterEncodingExample {
 
 > **コラム：文字化けとの長い戦い**{.column-section}
 >
-> 日本語を扱う現場では、文字コードのトラブルはいまも珍しくありません。
+> 日本語のデータを扱うプログラムでは、文字コードのトラブルがいまも起きます。
 > 長く使われてきたWindowsのシステムはShift_JIS系（Windows-31J）でファイルを作り、新しいシステムはUTF-8で作るので、両者がデータをやり取りする境目で問題が起きます。
 > よくある場面は、日本語のWindowsのExcelで「CSV（コンマ区切り）」として保存したファイルを読むときです。
 > この形式はWindows-31Jで保存されるので、UTF-8を前提にした`Files.readAllLines`で読むと`MalformedInputException`になります。
