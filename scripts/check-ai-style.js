@@ -183,8 +183,8 @@ function checkFile(file) {
     // 節の箇条書きの割合
     for (const s of sections) {
         const total = s.prose + s.list;
-        // 学習目標・まとめ（別に見る）・よくあるエラー（方針で箇条書きにしている）は除く
-        if (total < S['min-lines'] || /学習目標|この章で学ぶこと|^まとめ$|よくあるエラー/.test(s.title)) continue;
+        // 学習目標・まとめ（別に見る）・よくあるエラーとよくある失敗（方針で箇条書きにしている）・章末演習（課題の一覧）は除く
+        if (total < S['min-lines'] || /学習目標|この章で学ぶこと|^まとめ$|よくあるエラー|よくある失敗|^章末演習$/.test(s.title)) continue;
         const ratio = s.list / total;
         if (ratio >= S['max-list-ratio']) add(s.line, '箇条書き', `節「${s.title}」の${Math.round(ratio * 100)}%が箇条書き`, '理由・比較・因果のある項目は段落に戻す', -1);
     }

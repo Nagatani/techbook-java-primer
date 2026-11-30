@@ -118,7 +118,31 @@ section:
   min-lines: 10               # これより短い節は割合を見ない
 
 # 直さないと決めた箇所
-exceptions: []
-#  - file: chapter05-inheritance.md
-#    text: "柔軟な設計"
-#    reason: 次の文で具体例を示している
+exceptions:
+  - file: chapter01-introduction.md
+    text: "節「本書のGitHubリポジトリについて」"
+    reason: リポジトリの中身と付録の一覧で、項目どうしに理由や因果がない（2026-11-30）
+  - file: chapter02-getting-started.md
+    text: "節「演算子」"
+    reason: リストはコードの丸数字①〜⑧に1対1で対応する説明（2026-11-30）
+  - file: chapter03-oop-basics.md
+    text: "節「モダンJavaにおけるオブジェクト指向」"
+    reason: 第5・8章で学ぶ3つの機能を1行ずつ紹介して案内する一覧（2026-11-30）
+  - file: chapter05-inheritance-and-polymorphism.md
+    text: "「一種と言えるか」を確かめます"
+    reason: 「一種と言えるか」はis-aの判定の問いそのもので、言い切りの弱さではない（2026-11-30）
+  - file: chapter05-inheritance-and-polymorphism.md
+    text: "「家電製品は商品の一種」と言えるので"
+    reason: is-aの判定を例で示す文（2026-11-30）
+  - file: chapter05-inheritance-and-polymorphism.md
+    text: "（is-a）と言えるかを確かめます"
+    reason: まとめに置いた判断の基準（2026-11-30）
+  - file: chapter24-database-programming.md
+    text: "SQL文の条件が次のようになります"
+    reason: 直後のコードブロックを導く文で、段落の締めではない（2026-11-30）
+  - file: chapter25-integrated-project-design.md
+    text: "どこを変えるかを考える手がかりになります"
+    reason: 書いておくと何の役に立つかを具体的に述べている（2026-11-30）
+  - file: chapter26-integrated-project-technology.md
+    text: "それぞれの長所と短所は次のとおりです"
+    reason: 表のあとで組み込み型のデータベースに絞り、続く節でH2を選んでいる（2026-11-30）
