@@ -9,15 +9,15 @@ sections:
   - key: "テーブルのソートとフィルタリング"
     hash: a4cc53df
   - key: "JTreeの実装"
-    hash: 9fdb4923
+    hash: 42d70457
   - key: "JListの高度な使用法"
     hash: 8f40a9b7
   - key: "セルの編集に使う部品を変える"
-    hash: 420b29f9
+    hash: 5a18982b
   - key: "実践的なアプリケーション例"
-    hash: a5f369a9
+    hash: 69ea9ece
   - key: "よくあるエラーと対処法"
-    hash: d2a7f7f8
+    hash: de4db324
   - key: "まとめ"
     hash: d06d9ef6
   - key: "章末演習"
@@ -31,7 +31,7 @@ sections:
 ## 章の概要
 
 - 表・リスト・ツリーの形でデータを表示するSwingのコンポーネントとして、JTable（モデル・レンダラー・エディター・ソーターの役割分担、ソートとフィルタリング）、JTree（DefaultMutableTreeNodeによる構築）、JList（カスタムモデルとレンダラー）を扱う
-- ツリーの動的な操作とカスタムセルエディターは要点だけを述べ、コード例は付録F（`appendix/f-swing-advanced/`）に置く（2026-11-16）
+- ツリーの動的な操作とカスタムセルエディターは要点だけを述べ、コード例は付録T（`appendix/swing-advanced/`）に置く（2026-11-16）
 - 最後にJSplitPaneで3つを組み合わせたプロジェクト管理アプリ（20-5）を示す
 - 前提は第17章のSwing基礎、第18・19章のイベント処理、第9章のコレクション、第7章のインターフェイス
 - サンプルは20-1〜20-5の5つ
@@ -49,7 +49,7 @@ sections:
 ## 節ごとの要約
 
 - 本章の学習目標（L3–45）
-    + 6項目の目標（JTableと行の選択、TableRowSorter、JTreeとノードの追加・削除、JListのモデルとレンダラー、セルの編集に使う部品（コード例は付録F）、組み合わせたアプリ）
+    + 6項目の目標（JTableと行の選択、TableRowSorter、JTreeとノードの追加・削除、JListのモデルとレンダラー、セルの編集に使う部品（コード例は付録T）、組み合わせたアプリ）
     + JTable・JListの概要とMVC設計の説明。SwingがViewとControllerをまとめた変形のMVCであることと、MVCの由来は第3章で触れたことを脚注で述べる。前提知識に第17〜19章、第9章、第7章、推奨知識に第8章のRecord、MVC、第19章のObserverパターン、第18章のEDT・第19章のSwingWorkerを挙げる
 - JTableのしくみと基本（L46–117）
     + JTableは仕事を部品に分けている（値は`TableModel`、描画は`TableCellRenderer`、編集は`TableCellEditor`、並べ替えと絞り込みは`TableRowSorter`）と文章で述べ、役割分担の図（chapter20-jtable-roles）を示す
@@ -59,18 +59,18 @@ sections:
     + コードのあとで、`RowFilter.regexFilter(正規表現, 列の番号)`、`Pattern.quote`で記号を文字として扱うこと、`(?i)`を説明する。並べ替え・絞り込みをした表では画面とモデルの行の順が違うため、「削除」ボタンでは`getSelectedRow()`の結果を`convertRowIndexToModel()`で変換すると説明する（抜粋に削除ボタンのリスナーを含む）
 - JTreeの実装（L195–247）
     + DefaultMutableTreeNodeでファイルシステム風のツリーを作る基本例（20-3）。子を持つノードにはハンドルが出て、`setShowsRootHandles(true)`はルートにもハンドルを出す指定だと説明する
-    + 表示したあとにノードを追加・削除する: `DefaultTreeModel`の`insertNodeInto`・`removeNodeFromParent`・`nodeChanged`を通すこと（ノードの`add`だけでは表示に反映されないことを脚注で述べる）。右クリックメニューの例は付録Fへ誘導する
+    + 表示したあとにノードを追加・削除する: `DefaultTreeModel`の`insertNodeInto`・`removeNodeFromParent`・`nodeChanged`を通すこと（ノードの`add`だけでは表示に反映されないことを脚注で述べる）。右クリックメニューの例は付録Tへ誘導する
 - JListの高度な使用法（L248–358）
     + 第17章の17-9（文字列の配列とsetSelectionMode）から、モデルとカスタムレンダラーへ進むと述べる。レンダラーが1つの部品をスタンプのように使い回すことを脚注で説明する
     + `TaskListModel`は`AbstractListModel`を継承し`getSize`・`getElementAt`を実装する。変更をリストに知らせる`fireIntervalAdded`・`fireIntervalRemoved`・`fireContentsChanged`、内部で知らせを送るDefaultListModelとの違い
     + Taskクラス、TaskListModel、JPanelベースのListCellRendererで、タイトル・説明・期限・完了状態を表示するタスクリスト（20-4）。中のパネルを`setOpaque(false)`にして選択色を見せ、文字色も部品ごとに切り替える（完了タスクの灰色は選択していないときだけ）。表のセルやツリーのノードも同じ考え方のレンダラー（`TableCellRenderer`・`TreeCellRenderer`）で表示を変えられると述べる。ダブルクリックで完了を切り替える
 - セルの編集に使う部品を変える（L359–366）
-    + `DefaultCellEditor`と`JComboBox`を`TableColumn.setCellEditor`で設定すること、`getColumnClass`で`Boolean.class`を返せばチェックボックスになること、標準にない部品は`AbstractCellEditor`を継承し`TableCellEditor`を実装することを数文で述べる。3種類のエディターの例は付録Fへ誘導する
+    + `DefaultCellEditor`と`JComboBox`を`TableColumn.setCellEditor`で設定すること、`getColumnClass`で`Boolean.class`を返せばチェックボックスになること、標準にない部品は`AbstractCellEditor`を継承し`TableCellEditor`を実装することを数文で述べる。3種類のエディターの例は付録Tへ誘導する
 - 実践的なアプリケーション例（L367–442）
     + JTree・JTable・JListをJSplitPaneで組み合わせ、ツリー選択でタスク表とメンバー一覧を切り替えるプロジェクト管理アプリ（20-5）
     + タスクの表は表示専用で、DefaultTableModelに1行ずつ入れ直す。メニューは「ファイル」（終了）と「表示」（ステータスバーの表示切り替え）。ステータスバーに選択中のプロジェクト名を出す
 - よくあるエラーと対処法（L443–464）
-    + 本文に挙げる問題: 並べ替えた表の行番号の変換（`convertRowIndexToModel()`）、自作のテーブルモデルの変更の通知、JTreeの`insertNodeInto()`、JScrollPaneに入れないと見出しが出ない、編集中の値の確定（`stopCellEditing()`）、レンダラーの選択状態、大量データの7項目。詳細は`appendix/e-common-errors/chapters/chapter20.md`
+    + 本文に挙げる問題: 並べ替えた表の行番号の変換（`convertRowIndexToModel()`）、自作のテーブルモデルの変更の通知、JTreeの`insertNodeInto()`、JScrollPaneに入れないと見出しが出ない、編集中の値の確定（`stopCellEditing()`）、レンダラーの選択状態、大量データの7項目。詳細は`appendix/common-errors/chapters/chapter20.md`
 - まとめ（L465–492）
     + 学習内容5項目（JTable、JTree、JList、MVC、統合アプリ）と次章（ユニットテスト）への導入
 - 章末演習（L493–514）
@@ -83,8 +83,8 @@ sections:
 - 第18章（基本的なイベント処理）: MouseListener、ActionListener、EDTの前提
 - 第19章（高度なイベント処理パターン）: Observerパターン、SwingWorkerの前提
 - 第21章（ユニットテスト）: まとめと章末演習で次章として導入する
-- 付録E: エラー集の詳細を置く
-- 付録F（Swingの発展的な機能）: ツリーの動的な操作とカスタムセルエディターのコード例を置く
+- 付録P: エラー集の詳細を置く
+- 付録T（Swingの発展的な機能）: ツリーの動的な操作とカスタムセルエディターのコード例を置く
 
 ## 校正で見つけた個別の問題
 

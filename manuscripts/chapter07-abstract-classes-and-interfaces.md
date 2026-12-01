@@ -604,7 +604,7 @@ getFirstItemOrDefault(): Item 1
 Java 8のdefaultメソッドにより、インターフェイスを使った設計の幅が広がりました。
 小さな機能を持つインターフェイスをいくつも実装してクラスに機能を足すMixinパターンや、標準ライブラリの`Comparable`インターフェイスのように1つの能力を最小限の抽象メソッドから組み立てるトレイトパターンがその例です。
 使わないメソッドに依存させないようにインターフェイスを役割ごとに分けるインターフェイス分離原則（ISP）や、既存の実装クラスを壊さずにメソッドを足すバージョニングにも使えます。
-詳しい説明とコード例は付録I「オブジェクト指向と言語機能の発展的な内容」の「高度な設計パターン」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`</span>。
+詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「高度な設計パターン」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 
 ## Factoryパターン：オブジェクト生成の抽象化
 
@@ -761,7 +761,7 @@ JDBCは第24章「データベースプログラミング」で学びます。
     + メソッド名や引数の誤りに気づけなくなる。オーバーライドするメソッドには必ず付ける
 
 誤ったコードと修正したコード（コンパイルできる全文を含む）、トラブルシューティングの進め方は、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter07.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter07.md`
 
 ## まとめ
 

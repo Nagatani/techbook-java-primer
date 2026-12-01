@@ -274,7 +274,7 @@ jar cvfm TodoApp.jar manifest.txt -C out .
 ```
 
 Gradleでは、`build.gradle`の`jar`ブロックで、`manifest`の`attributes`に`'Main-Class'`を指定します。
-外部ライブラリを1つのJARにまとめる方法などは、付録Dで扱います。
+外部ライブラリを1つのJARにまとめる方法などは、付録Vで扱います。
 
 ### 外部ライブラリを使うアプリケーションのJAR
 
@@ -285,7 +285,7 @@ Gradleでは、`build.gradle`の`jar`ブロックで、`manifest`の`attributes`
 `Class-Path`のパスは、作ったJARファイルが置かれたディレクトリからの相対パスです。
 配布するときは、JARファイルと同じ場所に`lib`ディレクトリを作り、ライブラリのJARファイルを入れて一緒に渡します。
 まずはこの`Class-Path`と`lib`ディレクトリの形で、ライブラリがどこから読まれるかを確かめます。
-`lib`を渡し忘れると`NoClassDefFoundError`になるので、配る相手が多いときは、ライブラリを1つのJARにまとめるFat JAR（付録D）にします。
+`lib`を渡し忘れると`NoClassDefFoundError`になるので、配る相手が多いときは、ライブラリを1つのJARにまとめるFat JAR（付録V）にします。
 
 ### リソースファイルを含むJARの作成
 
@@ -482,7 +482,7 @@ jpackage --type deb \
     + 別のOS向けのパッケージを作ろうとしているか、OSごとに必要なツールが入っていない
 
 エラーメッセージの例と対処法は、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter23.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter23.md`
 
 ## まとめ
 
@@ -514,8 +514,8 @@ JARはふだん`mvn package`で作ります。
 
 ### 今後の学習に向けて
 
-Maven/Gradleによる自動化、Fat JARの作成、jpackageの高度な活用などは、付録D「高度なビルドとデプロイメント技術」で扱います。<br>
-`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/d-build-and-deploy/`
+Maven/Gradleによる自動化、Fat JARの作成、jpackageの高度な活用などは、付録V「高度なビルドとデプロイメント技術」で扱います。<br>
+`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/build-and-deploy/`
 
 配ったアプリケーションが利用者のデータを扱うようになると、その保存の方法も考えることになります。
 次の第24章では、ファイルの代わりにデータベースへ保存し、検索や複数の更新の確定をデータベースに任せる方法を見ていきます。

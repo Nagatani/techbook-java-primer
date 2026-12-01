@@ -1,6 +1,6 @@
-# <b>付録F</b> <span>Swingの発展的な機能</span> <small>イベントの通知・ドラッグ&ドロップ・ツリーとセルの編集</small>
+# <b>付録T</b> <span>Swingの発展的な機能</span> <small>イベントの通知・ドラッグ&ドロップ・ツリーとセルの編集</small>
 
-## 付録Fについて
+## 付録Tについて
 
 本付録では、第19章と第20章で要点だけを説明したSwingの発展的な機能を、まとまったコード例とともに解説します。
 項目1〜5は演習の基礎課題では使わず、第19章・第20章の発展課題とチャレンジ課題で使う機能です。
@@ -25,4 +25,4 @@
 ### オンライン資料
 
 本付録の解説とコンパイルできる全文は、GitHubリポジトリで公開しています。<br>
-`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/f-swing-advanced/`
+`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/swing-advanced/`

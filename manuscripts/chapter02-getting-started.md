@@ -362,7 +362,7 @@ int bitXor = m ^ n;  // ⑧ 0110 = 6
 1つの式に複数の演算子を並べると、優先順位の高い演算子から結び付き、同じ優先順位なら結合性（左から右か、右から左か）で順序が決まります。
 たとえば`&&`は`||`より先に結び付き、代入の演算子はもっとも後になるので、`x = 3 > 0`は`x = (3 > 0)`と解釈されてコンパイルエラーになります。
 迷う式は括弧を付けて意図を示してください。
-詳しい説明とコード例は付録I「オブジェクト指向と言語機能の発展的な内容」の「演算子の優先順位」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`</span>。
+詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「演算子の優先順位」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 
 ## 型変換
 
@@ -1403,7 +1403,7 @@ public class ImportExample {
 ## よくあるエラーと対処法
 
 基本文法を学び始めると、コンパイルエラーに出会う機会が増えます。
-コンパイラーは誤りを見つけた行番号と内容を表示するので<span class="footnote">javacのメッセージは環境の言語設定で変わります。本書は日本語の環境での表示を載せています。英語の環境では、次に挙げる「';'がありません」は`error: ';' expected`、「シンボルを見つけられません」は`error: cannot find symbol`と表示されます。付録Eは英語の表示で載せています。</span>、表示された行とその直前の行を確認するのが近道です。
+コンパイラーは誤りを見つけた行番号と内容を表示するので<span class="footnote">javacのメッセージは環境の言語設定で変わります。本書は日本語の環境での表示を載せています。英語の環境では、次に挙げる「';'がありません」は`error: ';' expected`、「シンボルを見つけられません」は`error: cannot find symbol`と表示されます。付録Pは英語の表示で載せています。</span>、表示された行とその直前の行を確認するのが近道です。
 とくに多いのは次の2つです。
 
 - セミコロン忘れ
@@ -1415,7 +1415,7 @@ public class ImportExample {
 
 エラーメッセージの例と修正の手順は、GitHubリポジトリにまとめています。
 <br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter02.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter02.md`
 
 ## まとめ
 

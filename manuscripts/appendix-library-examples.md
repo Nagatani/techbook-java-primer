@@ -1,6 +1,6 @@
-# <b>付録G</b> <span>外部ライブラリの使用例</span> <small>Jackson・Apache Commons・OkHttp・Lombok・Guava・HikariCP</small>
+# <b>付録W</b> <span>外部ライブラリの使用例</span> <small>Jackson・Apache Commons・OkHttp・Lombok・Guava・HikariCP</small>
 
-## 付録Gについて
+## 付録Wについて
 
 本付録では、第22章と第24章で要点や表だけを紹介した外部ライブラリについて、依存関係の書き方とコードの例を示します。
 本書の演習では使いませんが、ほかの人のコードを読むときに出会うことの多いライブラリです。
@@ -32,4 +32,4 @@
 ### オンライン資料
 
 本付録の解説とコンパイルできる全文は、GitHubリポジトリで公開しています。<br>
-`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/g-library-examples/`
+`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/library-examples/`

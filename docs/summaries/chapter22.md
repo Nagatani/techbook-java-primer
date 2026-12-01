@@ -7,9 +7,9 @@ sections:
   - key: "Javadocによるドキュメント"
     hash: 22240488
   - key: "外部ライブラリの利用"
-    hash: 82db1c36
+    hash: 1d533e0e
   - key: "よくあるエラーと対処法"
-    hash: ec81e6ec
+    hash: fffb4118
   - key: "まとめ"
     hash: 8aa1c8e5
   - key: "章末演習"
@@ -23,16 +23,16 @@ sections:
 ## 章の概要
 
 - 前半はJavadoc（コメントの書き方、主要タグとインラインタグ、生成方法）、後半は外部ライブラリの利用（クラスパス、Mavenによる依存関係管理、代表的なライブラリの紹介、選定指針、Mavenのコマンド、Gradleの紹介）を扱う
-- 使用例を示すライブラリはGson、Jackson、Apache Commons Lang/IOで、それぞれpom.xmlの依存関係と使用例・実行結果を示す（使用例は`sample-code/chapter22/`の全文を実行した出力）。OkHttp・Lombok・Guavaは役割と標準APIとの関係の表だけを載せ、使用例は付録G（`appendix/g-library-examples/`）へ誘導する
+- 使用例を示すライブラリはGson、Jackson、Apache Commons Lang/IOで、それぞれpom.xmlの依存関係と使用例・実行結果を示す（使用例は`sample-code/chapter22/`の全文を実行した出力）。OkHttp・Lombok・Guavaは役割と標準APIとの関係の表だけを載せ、使用例は付録W（`appendix/library-examples/`）へ誘導する
 - 外部ライブラリとクラスパス、Mavenでの依存関係の書き方を正式に説明する章で、第16章（Jackson）と第21章（JUnit・Mockito）から誘導される
 - 前提は第4章（クラス）、第13章（例外処理）、第14章（ファイルI/O）。第21章（ユニットテスト）は推奨扱い
-- ビルドツールは主にMavenを扱い、「もう1つのビルドツール：Gradle」でbuild.gradle、Gsonの依存関係の例（22-14）、Gradle Wrapper、付録D（`appendix/d-build-and-deploy/`）への誘導を示す
+- ビルドツールは主にMavenを扱い、「もう1つのビルドツール：Gradle」でbuild.gradle、Gsonの依存関係の例（22-14）、Gradle Wrapper、付録V（`appendix/build-and-deploy/`）への誘導を示す
 
 ## 構成上の問題
 
 - 第21章のGradleの例と、本章でGradleを説明しない問題は、第21章をMavenの例にし、本章にGradleの紹介を加えて解消した（2026-11-12に解消）
 - 前提知識の矛盾、章内の内容の重複（トラブルシューティングとエラー集）、「よくあるエラーと対処法」の分量、選定の指針の観点と小見出しの不一致、クラスパスの節に`-cp`の使い方がない問題は、2026-11-09〜11-12に解消した
-- 以下のLombok・OkHttpについての記録は、2026-11-16に両ライブラリの節を付録Gへ移す前のもの
+- 以下のLombok・OkHttpについての記録は、2026-11-16に両ライブラリの節を付録Wへ移す前のもの
 - Lombok（旧22-13〜22-15）がJava 25で動かず、実行結果もコードと別のシミュレーションの出力だった問題は、次のように解消した。JDK 23以降は指定しないと注釈処理が動かないことを本文に書き、22-13に`maven-compiler-plugin`の`<annotationProcessorPaths>`を加えた。22-14・22-15を全文化し（listings.jsonの`processor: true`）、`@Slf4j`をやめて実際の出力に差し替えた。DockerのJDK 25（Maven）で設定の有無による成否を確かめた（2026-11-14に解消）
 - 各ライブラリの冒頭の紹介が2回続いていた結合跡（Jackson、OkHttp、Lombok、Guava）は、1つにまとめて解消した（2026-11-14に解消）
 - pom.xmlの全体構成は示さない。Java 25を対象にする設定は、「実践的な開発フロー」で`archetype:generate`のひな形の`maven.compiler.release`を25に書き換える説明だけで扱う
@@ -55,14 +55,14 @@ sections:
     + Gson: IntelliJ IDEAで「Load Maven Changes」を押して読み込み直す手順、@SerializedName、transientによる除外、GsonBuilderによる整形出力（22-4）
     + Jackson - 多機能なJSONライブラリ: Jackson 3（`tools.jackson`）と本書が使うJackson 2の系列の違い（脚注）、依存関係（22-5）、@JsonProperty、@JsonIgnore、TypeReferenceによるジェネリック型のデシリアライズ（22-6）
     + Apache Commons: Commons Lang（22-7、22-8。文字列、null安全、配列、ランダム文字列、日付の書式化、reflectionToString）とCommons IO（22-9、22-10。第14章の`Files`との比較、temp_dirのサイズなど実行ごとに変わらない出力）
-    + そのほかのよく使われるライブラリ: OkHttp・Lombok・Guavaの役割と標準APIとの関係（第16章の`HttpClient`、第8章のRecord、`List.of`・`String.join`）の表。演習では使わない。使用例は付録G
+    + そのほかのよく使われるライブラリ: OkHttp・Lombok・Guavaの役割と標準APIとの関係（第16章の`HttpClient`、第8章のRecord、`List.of`・`String.join`）の表。演習では使わない。使用例は付録W
     + 外部ライブラリ選定の指針: 目的に合うか（機能と試作）、成熟度と信頼性、ライセンス（22-11、Apache 2.0・MIT・GPL・LGPL。MITは著作権表示とライセンスの文を残せば改変・商用利用ができると説明）、testスコープとpropertiesによるバージョン一元管理（22-12。JUnitは第21章と同じ6.1.3）、OWASP Dependency-Checkの説明と`mvn verify`での実行、NVDのAPIキー（脚注）（22-13）、よく使われる組み合わせの表（Spring Boot 4に合わせ`spring-boot-starter-webmvc`とJackson 3の`tools.jackson.core:jackson-databind`。その理由を表の後に書く）
     + 指針の最後に「大きさ・Javaの版・取り替えやすさ」を置く。第26章の観点の表（8つ）がすべて第22章にそろうように、2026-11-23に「目的に合うか」とあわせて加えた
     + 実践的な開発フロー: `archetype:generate`（`-DarchetypeVersion=1.5`と`-DinteractiveMode=false`の理由、`maven.compiler.release`を25にする、または`-DjavaCompilerVersion=25`を付ける）、`mvn compile`、`mvn package`、dependency:tree/analyze、versions、purge-local-repository
-    + もう1つのビルドツール：Gradle: build.gradle/build.gradle.kts、Gsonの依存関係（22-14）、implementation/testImplementation、Gradle Wrapper、gradlewのコマンド、付録D「高度なビルドとデプロイメント技術」への誘導
+    + もう1つのビルドツール：Gradle: build.gradle/build.gradle.kts、Gsonの依存関係（22-14）、implementation/testImplementation、Gradle Wrapper、gradlewのコマンド、付録V「高度なビルドとデプロイメント技術」への誘導
     + コラム「Log4Shell――ライブラリ1つで世界中が慌てた日」（2026-11-19）。CVE-2021-44228（NVD登録2021-12-10、CVSS 10.0）、ログに書かせるだけで攻撃できたこと、推移的な依存で使っているかがわからなかったこと、dependency:treeとDependency-Checkの役割、著者がフリーランスの仕事で対応に追われ更新漏れの確認が大変だったこと（2026-12-01、著者の答え）
 - よくあるエラーと対処法（L826–849）
-    + 本文に挙げるエラー: Javadocの生成エラー、依存関係の競合（dependency:treeとexclusions）、バージョン管理の問題（22-12・22-13を参照）、APIの非互換性、クラスパスの問題、設定ファイルの読み込みと型変換、ライブラリの組み合わせ。詳細は`appendix/e-common-errors/chapters/chapter22.md`
+    + 本文に挙げるエラー: Javadocの生成エラー、依存関係の競合（dependency:treeとexclusions）、バージョン管理の問題（22-12・22-13を参照）、APIの非互換性、クラスパスの問題、設定ファイルの読み込みと型変換、ライブラリの組み合わせ。詳細は`appendix/common-errors/chapters/chapter22.md`
 - まとめ（L850–902）
     + 本章で学んだ技術の核心: Javadoc、外部ライブラリ、依存関係管理（Gradleを含む）、エコシステム
     + ドキュメント化の技術的価値（効果を4つ挙げる）
@@ -76,9 +76,9 @@ sections:
 - 第16章（ネットワーク）: 16-11がJacksonを使い、本章へ誘導する
 - 第21章（ユニットテスト）: JUnit・Mockitoの導入を本章へ誘導する。22-12の前でJUnit・Mockitoをtestスコープで加えると述べる
 - 第8章（Record）・第16章（`HttpClient`）: そのほかのライブラリの表でLombok・OkHttpとの関係として触れる
-- 付録G（外部ライブラリの使用例）: OkHttp・Lombok・Guavaの使用例を扱う
+- 付録W（外部ライブラリの使用例）: OkHttp・Lombok・Guavaの使用例を扱う
 - 第23章（ビルドとデプロイ）: クラスパスの節からJARの作り方へ誘導する。第23章の「外部ライブラリを使うアプリケーションのJAR」が本章のGsonを例に`Class-Path`を説明し、まとめが`mvn package`に触れる
-- 付録D（高度なビルドとデプロイメント技術）: Maven/Gradleによる自動化を扱う。Gradleの節から誘導する
+- 付録V（高度なビルドとデプロイメント技術）: Maven/Gradleによる自動化を扱う。Gradleの節から誘導する
 - 第14章（ファイルI/O）: Gsonのtransientの脚注と、Commons IOの説明（`Files.readAllLines`・`writeString`との比較）で参照する
 
 ## 校正で見つけた個別の問題

@@ -30,7 +30,7 @@ IntelliJ IDEAは、2025.3（2025年12月8日公開）からCommunity EditionとU
 ### オンライン資料
 
 本付録の解説は、GitHubリポジトリで公開しています。<br>
-`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/a-environment-setup/`
+`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/environment-setup/`
 
 SDKMANが示すJDKの識別子やIDEの版は、更新のたびに変わります。
 手順どおりに進まないときは、リポジトリの解説の日付と、実際の画面の表示を見比べてください。

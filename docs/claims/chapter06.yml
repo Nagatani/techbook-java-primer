@@ -119,12 +119,12 @@ claims:
     text: いまのJVMは、実行中にサブクラスが読み込まれていなければ、finalのないクラスでも同じようにメソッド呼び出しを最適化します
     verify:
       kind: run
-      probe: ../../../appendix/b04-virtual-method-table/verify/ClassHierarchy.java
+      probe: ../../../appendix/virtual-method-table/verify/ClassHierarchy.java
       jvm: ['-XX:+PrintCompilation']
       expect:
         - '--- サブクラスを読み込む ---[\s\S]*ClassHierarchy::sum .*made not entrant: marked for deoptimization'
       attempts: 3
-      note: 付録B.04のcha-deoptと同じ観察
+      note: 付録Gのcha-deoptと同じ観察
 
   - id: smart-resolver-month-end
     claim: DateTimeFormatter.ofPatternの既定の読み取り（SMART）は、2月30日を月末（2月28日）に丸める。STRICTでは例外になる

@@ -1070,7 +1070,7 @@ s1.equals(s3): false
 親クラスの`final`のメソッドで処理の流れ（検証、外部サービスの呼び出し、記録）を決め、流れのなかで呼ぶメソッドだけを子クラスにオーバーライドさせる設計を、テンプレートメソッドパターンといいます。
 決済手段ごとの違いは子クラスに閉じ込められ、新しい決済手段を加えても処理の順序は崩れません。
 第7章で学ぶ抽象クラスを使わなくても、親クラスがデフォルトの実装を持つ具象クラスなら、この形を作れます。
-詳しい説明とコード例は付録I「オブジェクト指向と言語機能の発展的な内容」の「継承設計の実践例：決済システム」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`</span>。
+詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「継承設計の実践例：決済システム」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 
 ### 段階的リファクタリング：重複コードから継承へ
 
@@ -1575,7 +1575,7 @@ class Square implements Shape {
 能力の組み合わせごとに子クラスを作ると、能力が増えるたびにクラスの数が倍に増えます。
 複数の能力は、第7章で学ぶインターフェイスで表し、必要な能力だけを実装します（能力の組み合わせの問題は、第25章「統合プロジェクトの設計」の「継承か合成か」でも取り上げます）。
 
-本章で学んだオーバーライドとポリモーフィズムの内部のしくみは、付録B.04「仮想メソッドテーブル」で解説しています<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/b04-virtual-method-table/`</span>。
+本章で学んだオーバーライドとポリモーフィズムの内部のしくみは、付録G「仮想メソッドテーブル」で解説しています<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/virtual-method-table/`</span>。
 
 ## よくあるエラーと対処法
 
@@ -1589,7 +1589,7 @@ class Square implements Shape {
     + 実際の型と互換性のない型へキャストすると実行時に発生する。`instanceof`で型を確かめてからキャストする
 
 エラーの例と修正したコード、継承階層を確かめるデバッグのヒントは、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter05.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter05.md`
 
 ## まとめ
 

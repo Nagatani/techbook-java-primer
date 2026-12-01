@@ -1,6 +1,6 @@
 # 第15章の主張と、その確かめ方（node scripts/check-claims.js ch15）
 # 章全体の事実の主張を台帳にした（2026-11-19）。観察用のプログラムは docs/claims/chapter15/
-# 付録B.14の観察（StopFlag・LostUpdates）は、相対パスでそのまま使う
+# 付録Rの観察（StopFlag・LostUpdates）は、相対パスでそのまま使う
 # simplified: true は、入門書として意図して簡略化した説明。正確な事実を note に書く
 jdk: 25
 claims:
@@ -238,7 +238,7 @@ claims:
     text:
       - ①のcount++は1行で書けますが、CPUが実行するときには次の3つの操作に分かれます。
     simplified: true
-    note: 3つに分かれるのはバイトコードの段階。JITコンパイラーはx64でadd命令1つにまとめることもあるが、lockの接頭辞のない読み・足し・書きはほかのコアから割り込まれうるので、原子的でないことは変わらない（JLS 25 17.4の並べ替えの規則と、B.14の観察を参照）
+    note: 3つに分かれるのはバイトコードの段階。JITコンパイラーはx64でadd命令1つにまとめることもあるが、lockの接頭辞のない読み・足し・書きはほかのコアから割り込まれうるので、原子的でないことは変わらない（JLS 25 17.4の並べ替えの規則と、付録Rの観察を参照）
     verify:
       kind: javap
       probe: UnsafeCounter.java
@@ -346,7 +346,7 @@ claims:
         anchor: A write to a volatile field (§8.3.1.4) happens-before every subsequent read of that field.
     verify:
       kind: run
-      probe: ../../../appendix/b14-java-memory-model/verify/StopFlag.java
+      probe: ../../../appendix/java-memory-model/verify/StopFlag.java
       args: [volatile]
       expect: ['^volatileのフラグ: ワーカーは止まった$']
 
@@ -359,7 +359,7 @@ claims:
         anchor: The compiler is free to read the field this.done just once
     verify:
       kind: run
-      probe: ../../../appendix/b14-java-memory-model/verify/StopFlag.java
+      probe: ../../../appendix/java-memory-model/verify/StopFlag.java
       args: [plain]
       expect: ['^plainのフラグ: ワーカーは2秒待っても止まらない$']
       attempts: 3
@@ -374,7 +374,7 @@ claims:
     verify:
       kind: manual
       checked: 2026-11-19
-      note: JLS 25の17.4（17.4.4・17.4.5）は、同期の順序とhappens-beforeの関係だけで読み込みが見てよい書き込みを決め、時間の上限を定めていないことを確かめた（付録B.14のhb-not-time-orderと同じ）
+      note: JLS 25の17.4（17.4.4・17.4.5）は、同期の順序とhappens-beforeの関係だけで読み込みが見てよい書き込みを決め、時間の上限を定めていないことを確かめた（付録Rのhb-not-time-orderと同じ）
 
   - id: volatile-not-compound
     claim: volatileで原子的になるのは1回の読み書きだけで、count++のような読み取り→計算→書き込みは原子的にならない。4つのスレッドが100万回ずつvolatile intのcount++をすると更新が失われる
@@ -387,7 +387,7 @@ claims:
         anchor: Writes and reads of volatile long and double values are always atomic.
     verify:
       kind: run
-      probe: ../../../appendix/b14-java-memory-model/verify/LostUpdates.java
+      probe: ../../../appendix/java-memory-model/verify/LostUpdates.java
       expect:
         - '^volatile intのcount\+\+: 400万より少ない（更新が失われた）$'
         - '^synchronizedの中のcount\+\+: 400万（正しい）$'

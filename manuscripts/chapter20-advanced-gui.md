@@ -213,7 +213,7 @@ public class SortableTableExample {
 選択肢から選ばせる列には`new DefaultCellEditor(new JComboBox<>(選択肢))`を、`TableColumn`の`setCellEditor`で設定します。
 列の型が`Boolean`なら、`getColumnClass`で`Boolean.class`を返すだけで、チェックボックスで編集できます。
 色を選ぶダイアログのように、標準にない部品で編集する場合は、`AbstractCellEditor`を継承し`TableCellEditor`を実装したクラスを作ります。
-3種類のエディターを組み合わせた例は、付録Fで紹介しています。
+3種類のエディターを組み合わせた例は、付録Tで紹介しています。
 
 ## JTreeの実装
 
@@ -262,7 +262,7 @@ public class BasicTreeExample {
 表示したあとのツリーにノードを追加・削除するときは、`DefaultMutableTreeNode`を直接変えずに、`DefaultTreeModel`のメソッドを通します。
 `insertNodeInto(新しいノード, 親, 位置)`と`removeNodeFromParent(ノード)`は、ノードを変えたうえで、変更をツリーの表示に知らせます<span class="footnote">`DefaultMutableTreeNode`の`add`で直接ノードを足すと、モデルが変更を知らないため、画面のツリーに反映されません。その場合は、`DefaultTreeModel`の`reload`などで変更を伝えます。</span>。
 ノードの名前を変えたときは`nodeChanged(ノード)`で知らせます。
-右クリックのメニューからノードを追加・削除できるツリーの例は、付録Fで紹介しています。
+右クリックのメニューからノードを追加・削除できるツリーの例は、付録Tで紹介しています。
 
 ## JListの高度な使用法
 
@@ -382,7 +382,7 @@ public class AdvancedListExample {
 表・リスト・ツリーは、第17章で学んだ`JSplitPane`で画面を分けて並べると、左のツリーで選んだ項目の中身を右の表やリストに出す画面になります。
 選ばれたノードは、`addTreeSelectionListener`で登録したリスナーのなかで`getLastSelectedPathComponent()`を呼んで受け取ります。
 そのノードに対応するデータで、`DefaultTableModel`なら`setRowCount(0)`で空にしてから`addRow`で、`DefaultListModel`なら`clear()`のあと`addElement()`で中身を入れ直します。
-プロジェクトを選ぶとタスクの表とメンバーの一覧が切り替わる例を使った詳しい説明とコード例は、付録F「Swingの発展的な機能」の「統合型データ管理アプリケーション」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/f-swing-advanced/`</span>。
+プロジェクトを選ぶとタスクの表とメンバーの一覧が切り替わる例を使った詳しい説明とコード例は、付録T「Swingの発展的な機能」の「統合型データ管理アプリケーション」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/swing-advanced/`</span>。
 
 ## よくあるエラーと対処法
 
@@ -404,7 +404,7 @@ public class AdvancedListExample {
     + データをそろえてからモデルに1回で設定するか、表示に必要な行だけを読み込むモデルにする
 
 問題のあるコードと修正したコード（コンパイルできる全文を含む）、行番号やモデルの変更の知らせを確かめるデバッグのヒントは、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter20.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter20.md`
 
 ## まとめ
 

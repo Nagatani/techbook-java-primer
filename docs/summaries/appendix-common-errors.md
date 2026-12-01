@@ -1,27 +1,27 @@
 ---
-source: manuscripts/appendix-e-common-errors.md
+source: manuscripts/appendix-common-errors.md
 summarized: 2026-11-18
 sections:
-  - key: "付録Eについて"
-    hash: 93b744b8
+  - key: "付録Pについて"
+    hash: f8e52a20
 ---
 
-# 付録F Javaのよくあるエラーと対処法 要約
+# 付録T Javaのよくあるエラーと対処法 要約
 
-行番号の正確な対応は `docs/book-index/appendix-f-common-errors.md` を参照する。
+行番号の正確な対応は `docs/book-index/appendix-common-errors.md` を参照する。
 
 ## 概要
 
-- 旧付録H。題名を各章末の節名にそろえた（旧「Java共通エラーガイド」）。本体は`appendix/f-common-errors/`、章ごとのファイルは`chapters/chapterXX.md`
+- 旧付録S。題名を各章末の節名にそろえた（旧「Java共通エラーガイド」）。本体は`appendix/common-errors/`、章ごとのファイルは`chapters/chapterXX.md`
 - 第25章（設計の章）を除く全章の章ごとのファイルがある（2026-11-16に第18・23・24・26章を作った）
 
 ## 節ごとの要約
 
-- 付録Fについて（L3–26）
+- 付録Tについて（L3–26）
     + 本文の「よくあるエラーと対処法」との分担、内容4項目、関連する章（第25章を除く全章、例外のしくみは第13章。第25章は本文の「設計でよくある失敗」が代わりになる）、資料の場所
 
 ## 2026-11-16の再編
 
-- 付録D（統合プロジェクト）と付録E（データベース）を本文の第24〜26章へ移し、残りの付録をA・B・C・D（java.time）・E（ビルド）・F（エラー）に振り直した。GitHubのディレクトリ名も`d-java-time-api`・`e-build-and-deploy`・`f-common-errors`に改めた
+- 付録V（統合プロジェクト）と付録P（データベース）を本文の第24〜26章へ移し、残りの付録をA・B・C・D（java.time）・E（ビルド）・F（エラー）に振り直した。GitHubのディレクトリ名も`d-java-time-api`・`e-build-and-deploy`・`f-common-errors`に改めた
 - すべての付録のページを同じ形（付録Xについて／内容／関連する章／オンライン資料）にそろえた。中身の少ない「学習のポイント」「実践への応用」と、各ページに繰り返していた「問題や質問がある場合」を削り、問い合わせ先は付録一覧に1か所だけ置いた
 - 2026-11-16: 付録Fから付録Eへ振り直した。ディレクトリは`appendix/e-common-errors/`。第18・23・24・26章の章ごとのファイルを作った（第25章は設計の章なので作らない）

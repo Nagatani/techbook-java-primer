@@ -14,7 +14,7 @@
     - 値が見つからないことのある戻り値を`Optional`で表し、`map`や`orElse`で値を決められる
     - `Optional`を戻り値に使い、フィールドや引数には使わない理由を説明できる
 4. 並列ストリーム
-    - 並列ストリームが速くなりやすい条件を挙げられる（内部のしくみと、時間を測って効果を確かめる例は付録Iで学べる）
+    - 並列ストリームが速くなりやすい条件を挙げられる（内部のしくみと、時間を測って効果を確かめる例は付録Cで学べる）
 
 ### この章を始める前に
 
@@ -828,7 +828,7 @@ IO.println("並列処理の結果: " + sumParallel);
 並列ストリームの内部では、Fork/Joinフレームワークが動いています。
 Fork/JoinフレームワークはJava 7で加わったしくみで、データを小さなチャンクに分割し、各チャンクを共通のスレッドプール（`ForkJoinPool.commonPool()`）のスレッドで処理して、最後に結果を統合します。
 並列にして速くなったかどうかは、処理の前後で`System.nanoTime()`の値を取り、直列のストリームとかかった時間を比べて確かめます。
-詳しい説明とコード例は付録I「オブジェクト指向と言語機能の発展的な内容」の「並列ストリームの内部動作」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`</span>。
+詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「並列ストリームの内部動作」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 
 ### 並列ストリームの注意点
 
@@ -1163,7 +1163,7 @@ public class ToArrayExample {
 
 実際のアプリケーションでは、`filter`で絞り込んだ要素を`Collectors.groupingBy`でグループに分け、`collectingAndThen`と`maxBy`でグループごとの最高得点者の名前を求める、といった処理を1つのパイプラインに組み立てます。
 forループで書くとグループごとの途中の結果を覚えておく`Map`が要る処理も、段階を上から順に並べた式として読めます。
-詳しい説明とコード例は付録I「オブジェクト指向と言語機能の発展的な内容」の「複雑な処理パイプラインの実装」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`</span>。
+詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「複雑な処理パイプラインの実装」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 
 ## よくあるエラーと対処法
 
@@ -1183,7 +1183,7 @@ Stream APIのエラーは、コンパイルエラーよりも、実行はでき�
     + `Files.readString()`のような例外をスローするメソッドは、そのままではStreamのなかで使えない
 
 エラーの例と問題点、修正したコード、共通の対処戦略は、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter12.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter12.md`
 
 ## まとめ
 

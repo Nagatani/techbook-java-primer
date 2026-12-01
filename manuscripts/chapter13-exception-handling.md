@@ -508,7 +508,7 @@ public class RetryableOperation {
 失敗が一定の回数続いたら、しばらくは相手を呼ばずにすぐ例外を投げます。
 時間をおいてから試しに呼び直すこの設計を、サーキットブレーカーと呼びます<span class="footnote">名前は、電流が流れすぎると回路を切る電気のブレーカー（circuit breaker）に由来します。</span>。
 多数のサービスがネットワーク越しに呼び合うシステムで使われます。
-3つの状態（通常・遮断・試行）を切り替える実装の例は、付録Hで紹介しています。
+3つの状態（通常・遮断・試行）を切り替える実装の例は、付録Sで紹介しています。
 
 ### 例外の集約と報告
 
@@ -729,7 +729,7 @@ public class ExceptionLogging {
 
 多数のサーバーのログを集めて検索・集計する本番環境では、例外のログを文章ではなく、操作名・例外の型・メッセージ・状況を項目に分けたJSON形式の1行として記録すると、例外の件数を機械で数えられます。
 `java.util.logging`では、`LogRecord`にこのメッセージと例外を入れて`Logger`の`log`メソッドに渡します。
-詳しい説明とコード例は付録I「オブジェクト指向と言語機能の発展的な内容」の「例外情報の構造化記録」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`</span>。
+詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「例外情報の構造化記録」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 
 ## 業務アプリケーションでの例外設計
 
@@ -859,7 +859,7 @@ public class ErrorResponse {
 
 口座間の送金処理のような業務の処理では、入力の誤りや残高不足などのビジネス例外はログに記録してそのまま呼び出し元に伝え、それ以外の予期しない例外は原因を保ったまま非検査例外に包んで投げ直します。
 包む先を`SystemException`を継承したクラスにすると、エラーIDや発生時刻もあわせて記録できます。
-詳しい説明とコード例は付録I「オブジェクト指向と言語機能の発展的な内容」の「例外処理戦略の実装例」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`</span>。
+詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「例外処理戦略の実装例」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 
 ## 例外処理のベストプラクティス
 
@@ -871,7 +871,7 @@ public class ErrorResponse {
 ユーザーにはわかりやすいメッセージとエラーIDを示し、ログには原因究明のための詳細な情報（スタックトレースなど）を記録します。
 
 どの心がけも、例外を握りつぶさず、失敗した事実と原因を呼び出し元に届けるためのものです。
-例外を投げるコストなど、例外処理の性能面の詳細は、付録B.12「例外処理のパフォーマンス」で扱います<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/b12-exception-performance/`</span>。
+例外を投げるコストなど、例外処理の性能面の詳細は、付録O「例外処理のパフォーマンス」で扱います<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/exception-performance/`</span>。
 
 ## よくあるエラーと対処法
 
@@ -894,7 +894,7 @@ public class ErrorResponse {
     + 別スレッドの例外は呼び出し元のcatchでは捕まえられない（スレッドは第15章で学ぶ）
 
 誤ったコードと修正したコード（コンパイルできる全文を含む）、デバッグのヒントは、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter13.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter13.md`
 
 ## まとめ
 

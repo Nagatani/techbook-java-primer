@@ -275,7 +275,7 @@ public class AuthenticationService {
 
 `authenticate()`は、入力を確かめてから実際の認証を行うという手順を決めているメソッドです。
 `final`を付けたので、サブクラスは`doAuthenticate()`で認証の方法を変えられますが、入力の確認を飛ばすように`authenticate()`を書き換えることはできません。
-第5章で紹介したテンプレートメソッドパターン（例は付録I）で、処理の流れを決めるメソッドに`final`を付けるのと同じ形です。
+第5章で紹介したテンプレートメソッドパターン（例は付録C）で、処理の流れを決めるメソッドに`final`を付けるのと同じ形です。
 
 メソッドに`final`を付けるのは、このように処理の順序や確認の手順をサブクラスに崩されたくないときです。
 すべてのメソッドに付けると、サブクラスで振る舞いを変える余地がなくなるので、守りたい手順を決めるメソッドに絞って付けます。
@@ -288,7 +288,7 @@ public class AuthenticationService {
 `class MyString extends String { }`と書いて継承しようとしても、コンパイルエラーになります。
 
 サンプルコード6-3の`ImmutablePoint`も、`public final class ImmutablePoint`と宣言しました。
-`class ColoredPoint extends ImmutablePoint { }`のように継承しようとすると、コンパイラーは次のエラーを報告します<span class="footnote">javacのメッセージは環境の言語設定で変わります。英語の環境では`error: cannot inherit from final ImmutablePoint`と表示されます。付録Eは英語の表示で載せています。</span>。
+`class ColoredPoint extends ImmutablePoint { }`のように継承しようとすると、コンパイラーは次のエラーを報告します<span class="footnote">javacのメッセージは環境の言語設定で変わります。英語の環境では`error: cannot inherit from final ImmutablePoint`と表示されます。付録Pは英語の表示で載せています。</span>。
 
 ```
 ColoredPoint.java:1: エラー: final ImmutablePointからは継承できません
@@ -1152,7 +1152,7 @@ BigInteger: 9223372036854775807 + 1 → 9223372036854775808
     + `add`の戻り値を受け取らないと値は変わらない。`double`の値から`new BigDecimal(0.1)`で作ると誤差を受け継ぎ、`equals`は`2.0`と`2.00`を等しくないと判定する
 
 誤ったコードと修正したコード（コンパイルできる全文を含む）、不変性を確かめるデバッグのヒントは、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter06.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter06.md`
 
 ## まとめ
 
@@ -1189,4 +1189,4 @@ BigInteger: 9223372036854775807 + 1 → 9223372036854775808
 
 基礎課題が完了したら、第7章「抽象クラスとインターフェイス」に進みましょう。
 
-本章の発展的な内容については、付録B.05「不変性の設計パターン」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/b05-immutability-patterns/`</span>。
+本章の発展的な内容については、付録H「不変性の設計パターン」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/immutability-patterns/`</span>。

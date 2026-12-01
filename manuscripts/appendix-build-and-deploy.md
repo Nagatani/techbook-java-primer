@@ -1,6 +1,6 @@
-# <b>付録D</b> <span>高度なビルドとデプロイメント技術</span> <small>Maven・Gradle・jpackageの応用</small>
+# <b>付録V</b> <span>高度なビルドとデプロイメント技術</span> <small>Maven・Gradle・jpackageの応用</small>
 
-## 付録Dについて
+## 付録Vについて
 
 本付録では、第23章で学んだ実行可能JARとjpackageの基本を発展させ、ビルドツールによる自動化と、配布の形の選び方を解説します。
 第22章で要点だけを紹介したGradleの基本も、本付録で説明します。
@@ -23,6 +23,6 @@
 ### オンライン資料
 
 本付録の解説とサンプルプロジェクトは、GitHubリポジトリで公開しています。<br>
-`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/d-build-and-deploy/`
+`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/build-and-deploy/`
 
 リポジトリには、解説（README.md）、Maven（pom.xml）とGradle（build.gradle）の設定例、jpackageのスクリプト例、そのままビルドできるサンプルプロジェクト（`sample-projects/`）があります。

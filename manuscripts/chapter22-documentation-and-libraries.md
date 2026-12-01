@@ -258,7 +258,7 @@ Mavenが必要なJARファイルをMaven Central Repositoryなどのリポジト
 Mavenを使うには、プロジェクトをMavenの形で作ります。
 IntelliJ IDEAでは、新しいプロジェクトを作るときにビルドシステムとして「Maven」を選ぶと、`pom.xml`とMavenの規約どおりのディレクトリ（ソースは`src/main/java`、テストは`src/test/java`）を持つプロジェクトができます。
 IntelliJ IDEAはMavenを内蔵しているので、IDEのなかで使うだけならMavenを別にインストールする必要はありません。
-コマンドラインで`mvn`コマンドを使うときは、付録Aの手順でMavenをインストールします<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/a-environment-setup/`</span>。
+コマンドラインで`mvn`コマンドを使うときは、付録Aの手順でMavenをインストールします<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/environment-setup/`</span>。
 コマンドラインでプロジェクトを作る方法は、本章の「実践的な開発フロー」で紹介します。
 
 #### `pom.xml`での依存関係の記述
@@ -400,14 +400,14 @@ Loaded Task: プログラミング
 Jacksonは、Gsonと並んで広く使われているJSONライブラリで、Spring Frameworkなどを使う業務アプリケーションでよく出会います。
 本書の第16章と演習では、依存が1つで設定なしに使えるGsonを使います。
 Jacksonでは`ObjectMapper`の`writeValueAsString`と`readValue`で変換し、JSONの名前を`@JsonProperty`で、除くフィールドを`@JsonIgnore`で指定するなど、Gsonと書き方が異なります。
-Gsonとの書き方の違いについて、詳しい説明とコード例は付録G「外部ライブラリの使用例」の「Jackson - 多機能なJSONライブラリ」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/g-library-examples/`</span>。
+Gsonとの書き方の違いについて、詳しい説明とコード例は付録W「外部ライブラリの使用例」の「Jackson - 多機能なJSONライブラリ」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/library-examples/`</span>。
 
 ### Apache Commons - ユーティリティライブラリ集 {.advanced}
 
 Apache Commonsは、Javaの標準APIを補うユーティリティのライブラリ群で、文字列の操作のCommons Lang、ファイルとストリームの操作のCommons I/Oなど、目的ごとに分かれています。
 `null`を渡しても例外をスローしない`StringUtils`や、ディレクトリの大きさを1行で求める`FileUtils`など、標準APIでは何行も要る処理を短く書けます。
 ただし、ファイル全体の読み書きのように第14章の`Files`クラスで足りる処理なら、標準APIで書きます。
-詳しい説明とコード例は付録G「外部ライブラリの使用例」の「Apache Commons - ユーティリティライブラリ集」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/g-library-examples/`</span>。
+詳しい説明とコード例は付録W「外部ライブラリの使用例」の「Apache Commons - ユーティリティライブラリ集」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/library-examples/`</span>。
 
 ### そのほかのよく使われるライブラリ
 
@@ -420,7 +420,7 @@ Gson・Jackson・Apache Commonsのほかにも、Javaでよく使われるライ
 | Lombok | `@Getter`などのアノテーションで、getterやコンストラクターをコンパイル時に生成する | データを運ぶだけのクラスは第8章のRecordで簡潔に書ける |
 | Guava | 標準にないコレクション（`Multimap`・`BiMap`など）、キャッシュ、文字列の分割と結合 | 不変コレクションや文字列の結合などは、標準の`List.of`や`String.join`でもできる |
 
-これらのライブラリの依存関係の書き方と使用例も、JacksonやApache Commonsと同じく付録Gで紹介しています。
+これらのライブラリの依存関係の書き方と使用例も、JacksonやApache Commonsと同じく付録Wで紹介しています。
 
 ### 外部ライブラリ選定の指針
 
@@ -629,7 +629,7 @@ Gradleも、Mavenと同じく依存関係の管理とビルドを行うツール
 本書では、ビルドツールの例としてMavenを使います。
 設定が`pom.xml`のXMLにそのまま書かれていて、何を指定しているかを読み取れるからです。
 Gradleの書き方は、Androidアプリの開発に進んでGradleに出会ったときに覚えれば間に合います。
-`build.gradle`の書き方とGradle Wrapperについて、詳しい説明とコード例は付録D「高度なビルドとデプロイメント技術」の「Gradleの基本」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/d-build-and-deploy/`</span>。
+`build.gradle`の書き方とGradle Wrapperについて、詳しい説明とコード例は付録V「高度なビルドとデプロイメント技術」の「Gradleの基本」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/build-and-deploy/`</span>。
 
 ## よくあるエラーと対処法
 
@@ -653,7 +653,7 @@ Gradleの書き方は、Androidアプリの開発に進んでGradleに出会っ�
     + 複数のログフレームワークやJSONライブラリが混在すると、動作が不安定になる
 
 エラーの例とエラーメッセージ、修正したコードや設定（コンパイルできる全文を含む）は、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter22.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter22.md`
 
 ## まとめ
 

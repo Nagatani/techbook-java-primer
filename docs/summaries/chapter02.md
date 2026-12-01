@@ -9,7 +9,7 @@ sections:
   - key: "変数の宣言と初期化"
     hash: c4a53118
   - key: "演算子"
-    hash: 81ec0660
+    hash: 4f92a50a
   - key: "型変換"
     hash: bb2ce246
   - key: "コンソール入出力"
@@ -25,7 +25,7 @@ sections:
   - key: "import文の使い方"
     hash: 4e3a1bff
   - key: "よくあるエラーと対処法"
-    hash: baf738d1
+    hash: b3d77054
   - key: "まとめ"
     hash: 4bb587d4
   - key: "章末演習"
@@ -106,7 +106,7 @@ sections:
     + パッケージに分かれた標準ライブラリと、java.lang以外のクラスにimportが要ることを説明（2026-11-11）
     + java.util.Arraysをimportし、IO.readlnで読んだ整数を並べ替える例（2-42）とコードのポイント。パッケージのしくみは第4章へ誘導
 - よくあるエラーと対処法（L1443–1459）
-    + 本文には出会いやすいエラーと原因の要点のリストとGitHubのURL（`appendix/e-common-errors/chapters/chapter02.md`）だけを残す
+    + 本文には出会いやすいエラーと原因の要点のリストとGitHubのURL（`appendix/common-errors/chapters/chapter02.md`）だけを残す
     + 本文に挙げるエラー: セミコロン忘れ、大文字・小文字の間違い（「シンボルを見つけられません」）。クラス名とファイル名の不一致などの手順のエラーは第1章へ委ねる（2026-11-11）
 - まとめ（L1460–1477）
     + 型安全性（静的型付け）、メソッドによる構造化、文字列処理の安全性の3点を挙げる

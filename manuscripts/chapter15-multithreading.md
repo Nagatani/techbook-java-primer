@@ -287,7 +287,7 @@ class UnsafeCounter {
 }
 ```
 
-①の`count++`は1行で書けますが、CPUが実行するときには次の3つの操作に分かれます<span class="footnote">3つに分かれるのはバイトコードの段階での説明です。JITコンパイラーが1つの命令にまとめることもありますが、ほかのコアから割り込まれうるので、アトミックでないことは変わりません（付録B.14で観察します）。</span>。
+①の`count++`は1行で書けますが、CPUが実行するときには次の3つの操作に分かれます<span class="footnote">3つに分かれるのはバイトコードの段階での説明です。JITコンパイラーが1つの命令にまとめることもありますが、ほかのコアから割り込まれうるので、アトミックでないことは変わりません（付録Rで観察します）。</span>。
 
 1. メモリからcountの現在値を読み込む
 2. レジスターで値を1増やす
@@ -406,9 +406,9 @@ class BankAccount {
 
 `volatile`キーワードは、あるスレッドが変数に書き込んだ値を、そのあとでその変数を読むほかのスレッドが必ず見られることを保証します（メモリの可視性）<span class="footnote">C言語にも`volatile`がありますが、意味は異なります。Cの`volatile`はコンパイラーが読み書きを省く最適化を止めるもので、スレッド間で値が見えることまでは保証しません。</span>。
 `volatile`でない変数では、ほかのスレッドが書き込んだ値がいつまでも見えないことがあります。
-仕様が決めているのは書き込みと読み取りの順序で、何ナノ秒で見えるかという時間ではありません（詳しくは付録B.14で扱います）。
+仕様が決めているのは書き込みと読み取りの順序で、何ナノ秒で見えるかという時間ではありません（詳しくは付録Rで扱います）。
 主な用途は、スレッド間でのフラグの共有です。
-`volatile`は`synchronized`より軽量ですが、できることも限られます<span class="footnote">一般にそう言われる、という意味です。どちらが速いかは使い方と実行環境で変わるので、必要なら実際に測って比べます（メモリモデルの詳細は付録B.14）。</span>。
+`volatile`は`synchronized`より軽量ですが、できることも限られます<span class="footnote">一般にそう言われる、という意味です。どちらが速いかは使い方と実行環境で変わるので、必要なら実際に測って比べます（メモリモデルの詳細は付録R）。</span>。
 アトミックになるのは単純な読み書きだけで、読み取り→計算→書き込みのような複合操作は保証しません。
 
 <span class="listing-number">**サンプルコード15-7**　VolatileDemo.java</span>
@@ -455,7 +455,7 @@ public class VolatileDemo {
 
 ### Atomicクラスによるロックフリーなアトミック操作
 
-`java.util.concurrent.atomic`パッケージは、ロックを使わずにアトミックな操作を実現するクラス群を提供します。これらは内部でCAS（Compare-And-Swap）操作を使い、ロックを取得するために待つことなく値を更新します<span class="footnote">`compareAndSet`や`updateAndGet`はCASを使います。`incrementAndGet`のような加算は、JITコンパイラーによってCPUの不可分な加算の命令に置き換わることもあります（付録B.14）。</span>。
+`java.util.concurrent.atomic`パッケージは、ロックを使わずにアトミックな操作を実現するクラス群を提供します。これらは内部でCAS（Compare-And-Swap）操作を使い、ロックを取得するために待つことなく値を更新します<span class="footnote">`compareAndSet`や`updateAndGet`はCASを使います。`incrementAndGet`のような加算は、JITコンパイラーによってCPUの不可分な加算の命令に置き換わることもあります（付録R）。</span>。
 
 主なAtomicクラスは次のとおりです。
 
@@ -1029,7 +1029,7 @@ synchronized(lock) {
 範囲が大きければ2つに分け、片方を別のスレッドに任せ（`fork`）、もう片方を自分で計算してから結果を待って合わせます（`join`）。
 第12章の並列ストリームや`Arrays.parallelSort`も、内部ではこのしくみを使っています。
 
-このほか、Fork/Joinによる合計の計算と並列ソートの時間の比較、スレッドセーフなシングルトンの書き方、段階に分けたデータ処理のパイプライン、複数のスレッドから使えるリトライとサーキットブレーカーの例を、付録Hで紹介しています。
+このほか、Fork/Joinによる合計の計算と並列ソートの時間の比較、スレッドセーフなシングルトンの書き方、段階に分けたデータ処理のパイプライン、複数のスレッドから使えるリトライとサーキットブレーカーの例を、付録Sで紹介しています。
 
 ## 新しい並行処理のしくみ
 
@@ -1074,7 +1074,7 @@ Java 25の`StructuredTaskScope`は、まだプレビュー機能（正式にな�
     + `shutdown()`を呼ばないと、スレッドプールが残ってプログラムが終了しない
 
 エラーの例と修正したコード（コンパイルできる全文を含む）、デッドロックの検出などのデバッグのヒントは、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter15.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter15.md`
 
 ## まとめ
 
@@ -1114,4 +1114,4 @@ Java 25の`StructuredTaskScope`は、まだプレビュー機能（正式にな�
 
 基礎課題が完了したら、第16章「ネットワークプログラミング」に進みましょう。
 
-本章の高度な内容については、付録B.14「Javaメモリモデル」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/b14-java-memory-model/`</span>。
+本章の高度な内容については、付録R「Javaメモリモデル」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/java-memory-model/`</span>。

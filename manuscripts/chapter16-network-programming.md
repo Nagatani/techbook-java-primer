@@ -515,7 +515,7 @@ Response: {"login":"github","id":9919,"node_id":"MDEyOk9yZ2FuaXphdGlvbjk5MTk=","
 Java 11で標準になったHTTPクライアントAPI（`java.net.http`パッケージ）の`HttpClient`は、レスポンスを待つ`send`に加えて、待たずにすぐ戻る非同期の`sendAsync`も備えています。
 `sendAsync`は第15章で学んだ`CompletableFuture`を返すので、レスポンスを受け取ったあとの処理をつなげて書け、複数のリクエストを並行して送れます。
 本章の節「JSON APIクライアントの実装」では、待つほうの`send`を使います。
-詳しい説明とコード例は付録H「並行処理とネットワークの発展的なパターン」の「非同期HTTPクライアント」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/h-advanced-patterns/`</span>。
+詳しい説明とコード例は付録S「並行処理とネットワークの発展的なパターン」の「非同期HTTPクライアント」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/advanced-patterns/`</span>。
 
 ## UDP通信の実装
 
@@ -947,7 +947,7 @@ Connection: close
 同時に接続するクライアントが数千に増えると、スレッドの数とメモリが足りなくなります。
 `java.nio`パッケージの、待たずにすぐ戻る（ノンブロッキング）チャネルと`Selector`を使うと、1つのスレッドで多数の接続を扱えます。
 `Selector`が、接続の受け付けや読み取りができるようになったチャネルを教えてくれるので、準備のできた接続だけを順に処理します。
-`Selector`を使ったエコーサーバーの例は、付録Hで紹介しています。
+`Selector`を使ったエコーサーバーの例は、付録Sで紹介しています。
 Java 21以降は、第15章の節「新しい並行処理のしくみ」で紹介した仮想スレッドを使い、接続ごとに軽いスレッドを割り当てる方法もあります。
 
 ## よくあるエラーと対処法
@@ -964,7 +964,7 @@ Java 21以降は、第15章の節「新しい並行処理のしくみ」で紹�
     + ソケットやストリームはtry-with-resources文で確実に閉じる
 
 エラーの例と修正したコード、接続を診断するデバッグのヒントは、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter16.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter16.md`
 
 ## まとめ
 

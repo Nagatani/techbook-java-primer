@@ -364,14 +364,14 @@ public class CustomEventExample {
 JavaBeansの`java.beans.PropertyChangeSupport`を使うと、リスナーの一覧の管理と通知をこのクラスに任せられます。
 値を変えるメソッドでは、`firePropertyChange("プロパティ名", 古い値, 新しい値)`を呼ぶだけです。
 すると、登録した`PropertyChangeListener`の`propertyChange`が呼ばれ、`PropertyChangeEvent`から名前と新旧の値を取り出せます。
-株価の変化を複数の表示パネルに通知する例は、付録Fで紹介しています。
+株価の変化を複数の表示パネルに通知する例は、付録Tで紹介しています。
 
 ## ドラッグ&ドロップ {.advanced}
 
 Swingの部品どうしのドラッグ&ドロップは、`TransferHandler`で実装します。
 `JList`や`JTextArea`などの部品は`setDragEnabled(true)`でドラッグを始められ、受け取る側の`TransferHandler`が、ドロップされたデータを受け入れるか（`canImport`）と、どう取り込むか（`importData`）を決めます。
 デスクトップからのファイルのドロップは、`DropTarget`で受け付けます。
-2つのリストの間でアイテムを移動し、ファイルのドロップを受け付ける例は、付録Fで紹介しています。
+2つのリストの間でアイテムを移動し、ファイルのドロップを受け付ける例は、付録Tで紹介しています。
 
 ## パフォーマンスの最適化
 
@@ -387,7 +387,7 @@ Swingの部品どうしのドラッグ&ドロップは、`TransferHandler`で実
 
 操作が止まってからの1回で足りるならデバウンス、マウスの追跡のように動いているあいだも一定の間隔で反応させたいならスロットルを選びます。
 デバウンスは、第18章で学んだ`javax.swing.Timer`を`setRepeats(false)`にし、イベントのたびに`restart()`すれば実現できます。
-マウスの移動に両方を実装した例は、付録Fで紹介しています。
+マウスの移動に両方を実装した例は、付録Tで紹介しています。
 
 ### SwingWorkerによる非同期処理
 
@@ -505,10 +505,10 @@ public class SwingWorkerExample {
     + 不要になったリスナーを削除しないと、オブジェクトがガベージコレクションで回収されない
     + 本書の演習の規模では起きにくく、画面を何度も作っては捨てる大きなアプリケーションで問題になる
 - ドロップが受け入れられない
-    + 受け取る側の`TransferHandler`の`canImport`が`false`を返している。受け取るデータの形式を確かめる条件が、ドラッグ元のデータと合っているかを確かめる（`DropTarget`を使う場合の注意は付録Fの例にある）
+    + 受け取る側の`TransferHandler`の`canImport`が`false`を返している。受け取るデータの形式を確かめる条件が、ドラッグ元のデータと合っているかを確かめる（`DropTarget`を使う場合の注意は付録Tの例にある）
 
 問題のあるコードと修正したコード、EDT違反の検出などのデバッグのヒントは、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter19.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter19.md`
 
 ## まとめ
 

@@ -19,9 +19,9 @@ sections:
   - key: "トランザクション"
     hash: ea84b489
   - key: "コネクションプールとバッチ処理"
-    hash: 1ad94629
+    hash: 5422296c
   - key: "よくあるエラーと対処法"
-    hash: e91fd7f1
+    hash: 77324588
   - key: "まとめ"
     hash: 72f6486d
   - key: "章末演習"
@@ -37,7 +37,7 @@ sections:
 - 2026-11-16に、付録E「データベースプログラミング」（GitHubのREADMEが約1,200行で、実質1章分だった）を本文に移して新設した章（著者の指示「重要度とページ数を見て本文に入れられる付録は入れる」）
 - H2（2.5.252）のメモリ上のデータベースで、SQLの基本、JDBCの接続、PreparedStatementによるCRUD、SQLインジェクション、DAOパターン、java.timeとの連携、トランザクション、HikariCP、バッチ処理を扱う
 - 開発実践編（第21〜24章。2026-11-23に「実践編」から改めた）の最後に置いた。JDBCドライバーのJARをクラスパスやMavenで加えるので、第22章のあとが自然。第25・26章の統合プロジェクトの前提になる
-- サンプル: 24-1（pom.xml）・24-2（DDL）・24-3（DML）は本文だけ。24-4〜24-12は全文を`sample-code/chapter24/`に置き、実行結果を照合している（24-7と24-8は同じDAOの全文を2つのディレクトリに置いた）。演習は旧付録E（`appendix/e-database-programming/exercises/`）のものを`exercises/chapter24/`へ移した
+- サンプル: 24-1（pom.xml）・24-2（DDL）・24-3（DML）は本文だけ。24-4〜24-12は全文を`sample-code/chapter24/`に置き、実行結果を照合している（24-7と24-8は同じDAOの全文を2つのディレクトリに置いた）。演習は旧付録P（`appendix/database-programming/exercises/`）のものを`exercises/chapter24/`へ移した
 
 ## 節ごとの要約
 
@@ -61,7 +61,7 @@ sections:
 - コネクションプールとバッチ処理（L599–702）
     + HikariCP 7.1.0（24-11、SLF4Jの警告を実行結果に含めた。closeが切断でなくプールへ返すことをコメントで示す）、バッチ（24-12、抜粋は18〜39行目、MySQLのrewriteBatchedStatementsは脚注）
 - よくあるエラーと対処法（L703–722）
-    + 6項目。詳しい内容は付録E（Javaのよくあるエラーと対処法）の`appendix/e-common-errors/chapters/chapter24.md`（2026-11-16に作成）
+    + 6項目。詳しい内容は付録P（Javaのよくあるエラーと対処法）の`appendix/common-errors/chapters/chapter24.md`（2026-11-16に作成）
 - まとめ（L723–748）・章末演習（L749–766）
 
 ## 他章との関係
@@ -69,7 +69,7 @@ sections:
 - 第14章: ファイルへの保存との違いから入る
 - 第22章: ドライバーのJARとMaven
 - 第25・26章: DAO（本章）とリポジトリ（第25章）、SQLiteとH2の比較（第26章）
-- 第6章: java.timeのクラスの使い方（旧付録Dから第6章へ移した）
+- 第6章: java.timeのクラスの使い方（旧付録Vから第6章へ移した）
 - 2026-11-16: java.timeの脚注を第6章への誘導にし、「よくあるエラーと対処法」に付録Eの章ごとのファイル（chapter24.md、H2の実際のメッセージ）への案内を加えた
 - 2026-11-17: 金額をBigDecimalで扱う脚注に、第6章で学んだ旨を添えた
 

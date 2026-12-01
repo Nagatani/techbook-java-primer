@@ -690,7 +690,7 @@ for (Map.Entry<String, String> entry : map.entrySet()) {
 ### イテレーターの基本
 
 イテレーター（Iterator）は、コレクションの要素を順次アクセスするための統一されたインターフェイスです。
-付録Iで匿名クラスとして自作したイテレーター（第8章で案内しました）と同じ考え方のものが、標準の`Iterator`です。
+付録Cで匿名クラスとして自作したイテレーター（第8章で案内しました）と同じ考え方のものが、標準の`Iterator`です。
 for-each文も内部ではイテレーターを使っています。
 走査中に要素を削除するときは、イテレーターを直接使います。
 
@@ -795,7 +795,7 @@ HashSetとHashMapのO(1)は平均の値です。
 `poll`は、要素がないときに例外ではなく`null`を返します。
 `LinkedList`も`Queue`として使えますが、本書では待ち行列に`ArrayDeque`を使います<span class="footnote">`ArrayDeque`のAPIの説明には、待ち行列として使うと`LinkedList`より速いだろうと書かれています。`ArrayDeque`には`null`を入れられません。</span>。
 
-本章の高度な内容については、付録B.06「コレクションの内部実装」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/b06-collection-internals/`</span>。
+本章の高度な内容については、付録L「コレクションの内部実装」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/collection-internals/`</span>。
 
 ## 今後の学習へ向けて
 
@@ -886,7 +886,7 @@ Java 21では、要素の並び順が決まっているコレクションに共�
     + 独自クラスを`HashSet`の要素や`HashMap`のキーに使うときは、両方を一貫した形でオーバーライドする（第5章）
 
 エラーの例と修正したコード、デバッグのコツは、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter09.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter09.md`
 
 ## まとめ
 

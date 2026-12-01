@@ -7,13 +7,13 @@ sections:
   - key: "なぜビルドと配布が必要か"
     hash: 89891709
   - key: "実行可能JARファイルの作成"
-    hash: 0b223b73
+    hash: 85eaa1f7
   - key: "jpackageによるネイティブアプリケーション化"
     hash: c9911a66
   - key: "よくあるエラーと対処法"
-    hash: fde5e426
+    hash: b82cfe28
   - key: "まとめ"
-    hash: 7f2a6f98
+    hash: 8d24429e
   - key: "章末演習"
     hash: 54adf871
 ---
@@ -26,7 +26,7 @@ sections:
 
 - 開発したJavaアプリケーションを、開発環境を持たない人に配布する方法を扱う最終章
 - 内容は2本立てで、`javac`→マニフェスト→`jar cvfm`→`java -jar`による実行可能JARの作成と、`jpackage`によるランタイム同梱のネイティブアプリ化
-- 外部ライブラリを使うアプリのJARは、マニフェストの`Class-Path`だけを文章で説明する。Maven、Fat JAR、GraalVM、コンテナー、CI/CDはまとめで名前を挙げるだけで、詳細は付録D「高度なビルドとデプロイメント技術」（`appendix/d-build-and-deploy/`）に委ねる
+- 外部ライブラリを使うアプリのJARは、マニフェストの`Class-Path`だけを文章で説明する。Maven、Fat JAR、GraalVM、コンテナー、CI/CDはまとめで名前を挙げるだけで、詳細は付録V「高度なビルドとデプロイメント技術」（`appendix/build-and-deploy/`）に委ねる
 - 450行と短く、コードはほぼコマンド例。サンプルアプリはSwing（第17章の内容）
 
 ## 構成上の問題
@@ -59,9 +59,9 @@ sections:
     + jpackageは実行しているOS向けのものしか作れないこと（クロスビルド不可）を述べたうえで、Windows・macOS・Linux向けの例。インストーラーにはWiX Toolset・dpkg-deb・fakeroot・rpmbuildなどの追加ツールが要ること（脚注。2026-11-14に、Linuxではapp-imageを作るときにもobjcopy（binutils）が要ることを追加）、app-imageはインストーラーでないことを述べる
     + コラム「「自分のPCでは動くのに」をなくす工夫」（2026-11-19）。クラスファイルの版の違い（69と65）とUnsupportedClassVersionError、改行・パス・文字コードの差、著者の講義でもJavaの版の違いで提出されたJARが動かないことがよくあり、絶対パスで動かない提出物も毎年数人出ること（2026-12-01、著者の答え）、maven.compiler.release・CI・jpackage・コンテナで差を減らすこと
 - よくあるエラーと対処法（L383–401）
-    + メイン・マニフェスト属性がない（Main-Classの欠落、最終行の改行）、`NoClassDefFoundError`（`java -jar`では`-cp`が無視される）、`getResource`や`getResourceAsStream`が`null`を返す、`UnsupportedClassVersionError`、jpackageのエラー。詳細は`appendix/e-common-errors/chapters/chapter23.md`
+    + メイン・マニフェスト属性がない（Main-Classの欠落、最終行の改行）、`NoClassDefFoundError`（`java -jar`では`-cp`が無視される）、`getResource`や`getResourceAsStream`が`null`を返す、`UnsupportedClassVersionError`、jpackageのエラー。詳細は`appendix/common-errors/chapters/chapter23.md`
 - まとめ（L402–433）
-    + 発展技術としてビルド自動化ツール（第22章で紹介したMaven、`mvn package`）、Fat JAR（Maven Shade Plugin、Spring Bootのプラグインなど）、GraalVMネイティブイメージ、コンテナー化、CI/CD（第21章のGitHub Actions）を列挙し、付録Dへ誘導する。「今後の学習に向けて」で第24章と第25・26章へ案内する
+    + 発展技術としてビルド自動化ツール（第22章で紹介したMaven、`mvn package`）、Fat JAR（Maven Shade Plugin、Spring Bootのプラグインなど）、GraalVMネイティブイメージ、コンテナー化、CI/CD（第21章のGitHub Actions）を列挙し、付録Vへ誘導する。「今後の学習に向けて」で第24章と第25・26章へ案内する
 - 章末演習（L434–450）
     + `exercises/chapter23/`へのリンク。基礎（実行可能JAR）・発展（リソース込みJAR）・チャレンジ（各OS向けインストーラー）の3課題
 
@@ -70,16 +70,16 @@ sections:
 - 第1章: javac/javaコマンドとIntelliJ IDEAの導入。本章のIntelliJ手順はその延長
 - 第17章: サンプルアプリ（JFrame、JList、DefaultListModel、SwingUtilities.invokeLater）の前提
 - 第21章: まとめのCI/CDでGitHub Actionsに触れる
-- 第22章: クラスパスとJAR、Mavenを扱い、本章の冒頭・外部ライブラリのJARの節・まとめから参照する。Fat JARの作り方はどちらの章も扱わず、付録Dに委ねる
-- 付録D（高度なビルドとデプロイメント技術）: 原稿はGitHubへの誘導だけの最小構成。学習内容（Maven/Gradle自動化、Fat JAR、jpackageの高度な活用）はまとめの列挙とほぼ同じ
+- 第22章: クラスパスとJAR、Mavenを扱い、本章の冒頭・外部ライブラリのJARの節・まとめから参照する。Fat JARの作り方はどちらの章も扱わず、付録Vに委ねる
+- 付録V（高度なビルドとデプロイメント技術）: 原稿はGitHubへの誘導だけの最小構成。学習内容（Maven/Gradle自動化、Fat JAR、jpackageの高度な活用）はまとめの列挙とほぼ同じ
 
 ## 校正で見つけた個別の問題
 
 - L263: 「（Windowsなら`.exe`、Macなら`.app`）」と書くが、23-10の`app-image`はWindowsでは`.exe`を含むフォルダーで、`.exe`のインストーラーとは別物。L313の見出し「Windows向け（.exeまたは.msi）」と合わせて読むと紛らわしい（2026-11-12に解消）
 - L267–270: 1文を読点で4行に分けている（紙面への影響はない）（2026-11-12に解消）
 - L362: 「主な高度な技術は次の通りです。」の直前のL360と内容が重なる（2026-11-12に解消）
-- L381–382: 付録Eへの誘導を「※」で始め、URLを括弧で次の行に置いている（ほかの章の誘導の書き方と異なる）（2026-11-12に解消）
-- 23-1・23-2・23-6の架空の実行結果、jpackageのインストーラーの説明、まとめの重複した文と付録Eへの二重の誘導、擬似見出しの行、余分な空行は、2026-11-09〜11-11の修正で解消した
+- L381–382: 付録Pへの誘導を「※」で始め、URLを括弧で次の行に置いている（ほかの章の誘導の書き方と異なる）（2026-11-12に解消）
+- 23-1・23-2・23-6の架空の実行結果、jpackageのインストーラーの説明、まとめの重複した文と付録Pへの二重の誘導、擬似見出しの行、余分な空行は、2026-11-09〜11-11の修正で解消した
 - 2026-11-14の校閲で、ビルド・パッケージング・配布の定義の混同、23-3の抜粋がコンストラクターを省いて`TodoApp::new`の動きが読めない点、jpackageのクロスビルド不可の記述漏れ、まとめの「第22章で学んだMaven」（第22章はJARの作成を扱っていなかった）、「推奨される知識：」の形、ディレクトリ図の罫線の混在を直した
 - 2026-11-16: 「今後の学習に向けて」の末尾に、第25章からの統合プロジェクトへの案内を1文加えた
 - 2026-11-16: 「今後の学習に向けて」の案内を、第24章（データベース）と第25・26章（統合プロジェクト）の2文にした

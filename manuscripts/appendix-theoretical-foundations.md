@@ -1,6 +1,6 @@
-# <b>付録C</b> <span>ソフトウェア工学の理論的基盤</span> <small>設計原則と品質メトリクス</small>
+# <b>付録F</b> <span>ソフトウェア工学の理論的基盤</span> <small>設計原則と品質メトリクス</small>
 
-## 付録Cについて
+## 付録Fについて
 
 本付録では、本文で使ってきた設計の考え方の背後にある理論を、解説とJavaの実装例で示します<span class="footnote">ソフトウェア工学（software engineering）という言葉は、1968年に西ドイツのガルミッシュで開かれたNATOの会議の名前に使われて広まりました。この会議では「ソフトウェア危機」も大きな話題になりました。</span>。
 なぜ特定の書き方が勧められるのかを、理論が生まれた背景と、動くコードの両方から確かめることを目的としています。
@@ -32,11 +32,11 @@ GitHubリポジトリの解説と実装例は、次の7つの項目に分かれ�
 - 第25章
     + 責務の割り当て、継承と合成、層の分け方（項目2〜4）
 
-付録B.03「ソフトウェア設計原則」（SOLID原則）と付録B.14「Javaメモリモデル」は、本付録の項目3・7の実装寄りの解説です。
+付録E「ソフトウェア設計原則」（SOLID原則）と付録R「Javaメモリモデル」は、本付録の項目3・7の実装寄りの解説です。
 
 ### オンライン資料
 
 本付録の解説と実装例は、GitHubリポジトリで公開しています。<br>
-`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/c-theoretical-foundations/`
+`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/theoretical-foundations/`
 
 リポジトリには、項目ごとの解説（`docs/`フォルダー）、項目と実装の対応表とコンパイル・実行の手順（README.md）、すべてのデモを呼び出す`Main.java`があります。

@@ -15,13 +15,13 @@ sections:
   - key: "Map インターフェイス"
     hash: 37de5ba2
   - key: "イテレーターとfor-each文"
-    hash: 80468a2b
+    hash: 02dfce72
   - key: "コレクションの選択指針"
-    hash: c74eddb9
+    hash: 6fa6bee9
   - key: "今後の学習へ向けて"
     hash: 9faeafb8
   - key: "よくあるエラーと対処法"
-    hash: dd0d37c6
+    hash: 9840f6c5
   - key: "まとめ"
     hash: f22a216e
   - key: "章末演習"
@@ -74,13 +74,13 @@ sections:
     + Iteratorでの走査中の安全な削除（9-16）とイテレーターの利点
     + 拡張for文（9-17）の特徴と、走査中に削除できない制約（例外が発生するか、要素が飛ばされる）。拡張for文・イテレーター・従来のforループの使い分け
 - コレクションの選択指針（L755–809）
-    + 6実装の計算量表（HashSet・HashMapとArrayListの末尾への追加は平均である旨を注記）と、実装ごとの使用場面・実例。付録B.06への参照
+    + 6実装の計算量表（HashSet・HashMapとArrayListの末尾への追加は平均である旨を注記）と、実装ごとの使用場面・実例。付録Lへの参照
 - 今後の学習へ向けて（L810–875）
     + 拡張for文とStream APIの書き比べ（9-18）。ラムダ式・メソッド参照の読み方を短く説明し、第11章・第12章へ誘導する
     + `List.of`などの不変コレクション（9-19）
     + 小見出し「順序を持つコレクションの共通メソッド」で、Java 21のSequencedCollection・SequencedSet・SequencedMap（JEP 431は脚注）を紹介する。Listの実装、LinkedHashSet・TreeSet・LinkedHashMap・TreeMapなどが実装し、HashSet・HashMapは実装しない。`getFirst()`・`getLast()`、`removeFirst()`・`removeLast()`、`reversed()`（逆順のビュー）をリストで挙げ、空のときの`NoSuchElementException`と、SequencedMapの`firstEntry()`・`lastEntry()`に触れる。コードのサンプルはない
 - よくあるエラーと対処法（L876–897）
-    + 出会いやすい例外・誤り7点（NullPointerException、ClassCastException（第10章へ誘導）、UnsupportedOperationException、ConcurrentModificationException、IndexOutOfBoundsException、存在しないキー、equalsとhashCodeの不整合（第5章））の要点と、付録E（`appendix/e-common-errors/chapters/chapter09.md`）のURL
+    + 出会いやすい例外・誤り7点（NullPointerException、ClassCastException（第10章へ誘導）、UnsupportedOperationException、ConcurrentModificationException、IndexOutOfBoundsException、存在しないキー、equalsとhashCodeの不整合（第5章））の要点と、付録P（`appendix/common-errors/chapters/chapter09.md`）のURL
 - まとめ（L898–909）
     + List・Set・Mapの比較表（Setは「重複NG、順序は実装による」、代表的な実装にTreeSetを含める）。次章のジェネリクスへの導入
 - 章末演習（L910–927）
@@ -93,7 +93,7 @@ sections:
 - 第11章・第12章（ラムダ式・Stream API）: 本章の「今後の学習へ向けて」で予告している
 - 第12章: 「データ構造の選択」が本章の選択指針と重複していた（2026-11-11に解消。第12章の節が消えた）
 - 第13章（例外処理）: 本章のエラー集で扱う例外の体系的な説明がある
-- 付録B.06「コレクションの内部実装」: `appendix/b06-collection-internals/`と一致（2026-11-09に解消。Issue #011）
+- 付録L「コレクションの内部実装」: `appendix/collection-internals/`と一致（2026-11-09に解消。Issue #011）
 
 ## 校正で見つけた個別の問題
 

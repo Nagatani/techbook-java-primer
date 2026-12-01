@@ -13,11 +13,11 @@ sections:
   - key: "パッケージシステムとクラスの組織化"
     hash: 596f0da9
   - key: "コンストラクターとthisキーワード"
-    hash: e0730869
+    hash: e5c6b4ee
   - key: "設計上やってしまいやすい問題とその解決方法"
     hash: 23f2ecac
   - key: "よくあるエラーと対処法"
-    hash: b2cbaf0f
+    hash: 5047948c
   - key: "まとめ"
     hash: d2fbb10c
   - key: "章末演習"
@@ -80,7 +80,7 @@ sections:
     + 機械的なgetter/setterと意味のある操作メソッド（4-31、4-32）、getter/setter設計のベストプラクティス
     + 防御的コピーの欠如（4-33 Team）と、コピーを作って保存・返す対策の要点（2026-11-11に解決例のコードとメリット・デメリットを削除し、第6章へ誘導）
 - よくあるエラーと対処法（L1496–1511）
-    + 本文には要点のリストとGitHubのURL（`appendix/e-common-errors/chapters/chapter04.md`）だけを残す
+    + 本文には要点のリストとGitHubのURL（`appendix/common-errors/chapters/chapter04.md`）だけを残す
     + 本文に挙げるエラー: コンストラクターに関するエラー、NullPointerException、メソッドのオーバーロードの問題（呼び出しを1つに決められない例として`m(null)`を挙げる）、参照の共有による意図しない変更
 - まとめ（L1512–1545）
     + 5項目の振り返りと第5章への導入
@@ -94,7 +94,7 @@ sections:
 - 第6章: 不変性、final、防御的コピー、ビルダーパターンを体系的に扱う。本章は防御的コピー（4-13、4-33）とビルダー（4-24）から第6章へ誘導する（2026-11-11）
 - 第9章: 本章で先行使用するList・Mapを正式に扱う（初出の箇所に誘導あり）
 - 第13章: 例外処理。本章のIllegalArgumentExceptionの送出やNullPointerExceptionの扱いを体系化する（カプセル化の節に章参照あり）
-- 付録E: 「よくあるエラーと対処法」から`appendix/e-common-errors/chapters/chapter04.md`を参照している
+- 付録P: 「よくあるエラーと対処法」から`appendix/common-errors/chapters/chapter04.md`を参照している
 
 ## 校正で見つけた個別の問題
 

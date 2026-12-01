@@ -15,11 +15,11 @@ sections:
   - key: "Java 8以降のインターフェイス進化"
     hash: c3a289a0
   - key: "高度な設計パターン"
-    hash: 14c8ff03
+    hash: 30beaeb7
   - key: "Factoryパターン：オブジェクト生成の抽象化"
     hash: ae7f837f
   - key: "よくあるエラーと対処法"
-    hash: f70a0467
+    hash: 488172ad
   - key: "まとめ"
     hash: 4dd2712b
   - key: "章末演習"
@@ -49,7 +49,7 @@ sections:
     + `Function`を拡張する旧7-15は外し、第11章で扱う旨の誘導にした。バージョニング（7-15）から`CompletableFuture`を外した
     + 7-11の`Optional`は呼び出し側が指定した既定値を返す形にし、`Optional`は第12章へ誘導する
     + `List`と`Map`は「Java 8以降のインターフェイス進化」の冒頭で第9章へ誘導している
-- 章内の重複（ダイヤモンド問題、使い分け）がエラー集と重なっていた（2026-11-09に解消。エラー集の詳細は当時の付録F、現在の付録Eへ移した）
+- 章内の重複（ダイヤモンド問題、使い分け）がエラー集と重なっていた（2026-11-09に解消。エラー集の詳細は当時の付録T、現在の付録Pへ移した）
 - 同名の型の定義が節ごとに食い違う（2026-11-12に解消。7-5を`TextDocument`、7-12を`Memo`に改名し、7-16の`Shape`は7-1とは別に定義し直したものだと本文に書いた。7-17の`Document`は図があるので名前を残した）（2026-11-12に再度解消。7-16を`Figure`・`CircleFigure`・`RectangleFigure`・`TriangleFigure`・`FigureFactory`に改名し、図も直した。7-17の`Document`は7-5・7-12の改名で章内に1つだけになったので残した）
     + `Shape`は7-1で抽象クラス、7-16でインターフェイス
     + `Document`は7-5で`Exportable`と`Archivable`を実装するクラス、7-12で`Timestamped`などを実装する別のクラス、7-17でインターフェイス
@@ -89,7 +89,7 @@ sections:
     + 利点（結合度の低減、拡張性、生成ロジックの隠蔽、一貫性）を文章で説明する
     + MySQL/PostgreSQLの接続を切り替える`DatabaseConnectionFactory`（7-18）。脚注で、JDBCの`DriverManager.getConnection()`もファクトリの一種であり、JDBCは第24章で学ぶと添える
 - よくあるエラーと対処法（L1017–1036）
-    + 出会いやすい誤り6点（抽象クラスのインスタンス化、実装忘れ、ダイヤモンド問題、defaultとstaticの混同、使い分けの誤り、@Overrideの省略）の要点と、付録E（`appendix/e-common-errors/chapters/chapter07.md`）のURL
+    + 出会いやすい誤り6点（抽象クラスのインスタンス化、実装忘れ、ダイヤモンド問題、defaultとstaticの混同、使い分けの誤り、@Overrideの省略）の要点と、付録P（`appendix/common-errors/chapters/chapter07.md`）のURL
 - まとめ（L1037–1054）
     + 抽象クラス、インターフェイス、Java 8以降のインターフェイス、設計パターンの4項目と、第8章（列挙型・レコード・内部クラス）への導入
 - 章末演習（L1055–1077）

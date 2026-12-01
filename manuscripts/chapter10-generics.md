@@ -677,7 +677,7 @@ Javaを学びはじめたうちは、変数の型をコードを見て確かめ�
 `var`を使っても、変数の型はコンパイル時に決まり、型安全性は変わりません。
 省けるのは型を書く手間だけなので、読み手が型を判断しにくくなる場面では型を明示します。
 
-型消去のしくみなど、ジェネリクスの高度な内容については、付録B.07「型消去とジェネリクス」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/b07-type-erasure-patterns/`</span>。
+型消去のしくみなど、ジェネリクスの高度な内容については、付録M「型消去とジェネリクス」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/type-erasure-patterns/`</span>。
 
 ## よくあるエラーと対処法
 
@@ -697,7 +697,7 @@ Javaを学びはじめたうちは、変数の型をコードを見て確かめ�
     + 初期化子のない宣言や`null`での初期化では型を推論できない
 
 エラーの例とエラーメッセージ、修正したコード（コンパイルできる全文を含む）、共通の対処戦略は、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter10.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter10.md`
 
 ## まとめ
 

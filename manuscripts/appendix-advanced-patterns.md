@@ -1,6 +1,6 @@
-# <b>付録H</b> <span>並行処理とネットワークの発展的なパターン</span> <small>サーキットブレーカー・Fork/Join・NIO</small>
+# <b>付録S</b> <span>並行処理とネットワークの発展的なパターン</span> <small>サーキットブレーカー・Fork/Join・NIO</small>
 
-## 付録Hについて
+## 付録Sについて
 
 本付録では、第13章・第15章・第16章で考え方だけを説明した発展的なパターンを、まとまったコード例とともに解説します。
 本書の演習では使いませんが、規模の大きいシステムのコードを読むときに出会うことのあるパターンです。
@@ -27,4 +27,4 @@
 ### オンライン資料
 
 本付録の解説とコンパイルできる全文は、GitHubリポジトリで公開しています。<br>
-`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/h-advanced-patterns/`
+`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/advanced-patterns/`

@@ -938,20 +938,20 @@ public class Book {
 
 コンストラクターで引数を検証し、条件を満たさない値なら`IllegalArgumentException`を投げると、不正な状態のオブジェクトは作られません。
 検証を、前の節のように`this(...)`で呼ばれる引数のもっとも多いコンストラクターに集めると、どのコンストラクターで作っても同じ検証を通ります。
-詳しい説明とコード例は付録I「オブジェクト指向と言語機能の発展的な内容」の「高度なコンストラクター設計」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`</span>。
+詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「高度なコンストラクター設計」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 
 ### thisキーワードの高度な活用 {.advanced}
 
 `this`はメソッドを呼び出されたオブジェクト自身を指すので、値として返したり、ほかのオブジェクトへ渡したりできます。
 メソッドが`this`を返すと、`builder.to(...).subject(...)`のように呼び出しをつなげて書けます（流暢なインターフェイス）。
 `EventManager.register(this)`のように自分自身を渡すと、あとで呼び戻してもらうコールバックを作れます。
-詳しい説明とコード例は付録I「オブジェクト指向と言語機能の発展的な内容」の「thisキーワードの高度な活用」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`</span>。
+詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「thisキーワードの高度な活用」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 
 ### 高度なメソッドオーバーロード設計 {.advanced}
 
 引数の少ないメソッドが省いた引数にデフォルト値を補って引数の多いメソッドを呼ぶようにすると、利用者は必要な引数だけを渡せ、実際の処理は1か所にまとまります。
 ただし、`log(String, String)`と`log(String, Object...)`のように引数の型が重なるオーバーロードは、意図と違うメソッドが選ばれる原因になるので、名前を分けます。
-詳しい説明とコード例は付録I「オブジェクト指向と言語機能の発展的な内容」の「高度なメソッドオーバーロード設計」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`</span>。
+詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「高度なメソッドオーバーロード設計」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 
 ## 設計上やってしまいやすい問題とその解決方法
 
@@ -1233,7 +1233,7 @@ getterでも、内部のリストではなくコピーを返します。
     + 配列やリストなどの参照をそのまま受け渡すと、外部から内部の状態を書き換えられてしまう。防御的コピーで防ぐ
 
 エラーの例と修正したコード、`NullPointerException`の調べ方などのデバッグのヒントは、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter04.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter04.md`
 
 ## まとめ
 

@@ -762,7 +762,7 @@ public class TimerExample {
     + ディスプレイのない環境（サーバーやコンテナー）で画面を開こうとしている
 
 エラーメッセージの例と修正したコード（コンパイルできる全文を含む）は、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter18.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter18.md`
 
 ## まとめ
 

@@ -7,7 +7,7 @@ sections:
   - key: "不変性の概念と重要性"
     hash: bba4c048
   - key: "finalキーワードの3つの用途"
-    hash: 016b021e
+    hash: de3658fc
   - key: "不変オブジェクトの設計パターン"
     hash: 7ad94afc
   - key: "防御的コピーとビルダーパターン"
@@ -17,11 +17,11 @@ sections:
   - key: "数値の正確な計算（BigDecimal）"
     hash: 3b431312
   - key: "よくあるエラーと対処法"
-    hash: efda4df4
+    hash: 5a874dd8
   - key: "まとめ"
     hash: 689f5cd5
   - key: "章末演習"
-    hash: 9ca83113
+    hash: 68ddbf2c
 ---
 
 # 第6章 不変性とfinal 要約
@@ -79,11 +79,11 @@ sections:
     + 使い分け（BigDecimal・最小単位のlong・BigInteger・double）と、第24章のDECIMAL型への案内
     + コラム「お金の計算は「型」より「決まりごと」が難しい」（2026-11-19）。品目ごとか合計かで税額が変わる例（27円と29円）、丸め方と丸める場所は業務の決まりで、担当者に確かめて仕様書に書くこと
 - よくあるエラーと対処法（L1076–1097）
-    + 出会いやすい誤り7点（final変数の再代入と未初期化、可変なフィールドの露出、防御的コピーの実装忘れ、final配列・コレクションの誤解、継承による不変性の破綻、不必要な防御的コピー、BigDecimalの扱いの誤り）の要点と、付録E（`appendix/e-common-errors/chapters/chapter06.md`）のURL
+    + 出会いやすい誤り7点（final変数の再代入と未初期化、可変なフィールドの露出、防御的コピーの実装忘れ、final配列・コレクションの誤解、継承による不変性の破綻、不必要な防御的コピー、BigDecimalの扱いの誤り）の要点と、付録P（`appendix/common-errors/chapters/chapter06.md`）のURL
 - まとめ（L1098–1121）
     + 学習内容6点を列挙する（不変性の利点は1項目にまとめた）
 - 章末演習（L1122–1143）
-    + `exercises/chapter06/`へのリンクと、基礎・発展・チャレンジ課題の概要。第7章への案内と付録B.05への参照
+    + `exercises/chapter06/`へのリンクと、基礎・発展・チャレンジ課題の概要。第7章への案内と付録Hへの参照
 
 ## 他章との関係
 
@@ -93,14 +93,14 @@ sections:
 - 第8章（Javaの特殊なクラス形式）: Recordの本格的な説明と静的ネストクラス。本章の6-8と6-10から誘導する。8-22のMoneyは本章のBigDecimalを使う
 - 第2章（基本データ型）・第4章・第5章: BigDecimalへの言及から本章の「数値の正確な計算（BigDecimal）」へ誘導する。第24章はDECIMAL型の列をBigDecimalで扱う
 - 第9章（コレクション）、第11章（ラムダ式）、第15章（マルチスレッド）: 本章のサンプルで先取りして使い、初出で読み方を案内している
-- 付録B.05「不変性の設計パターン」: `appendix/b05-immutability-patterns/`と一致
-- 付録E（`appendix/e-common-errors/chapters/chapter06.md`）: エラー集の詳細
+- 付録H「不変性の設計パターン」: `appendix/immutability-patterns/`と一致
+- 付録P（`appendix/common-errors/chapters/chapter06.md`）: エラー集の詳細
 
 ## 校正で見つけた個別の問題
 
 - 「不変オブジェクトの利点。」「finalクラスの利点。」の不自然な導入文、まとめの全角スペースと矢印（2026-11-11に解消。文章に書き直した）
 - 6-6で標準の`String`を再定義するように読めるコード（2026-11-11に解消。文中で宣言を示す形にした）
-- エラー集の旧サンプル（`List`のimport漏れ、`IneffientImmutableClass`の綴り、不要なunmodifiableListの包み直し、根拠の弱いダブルチェックロッキング）（2026-11-11に解消。当時の付録F、現在の付録Eで修正済み）
+- エラー集の旧サンプル（`List`のimport漏れ、`IneffientImmutableClass`の綴り、不要なunmodifiableListの包み直し、根拠の弱いダブルチェックロッキング）（2026-11-11に解消。当時の付録T、現在の付録Pで修正済み）
 - 6-2: `Employee`の`location`を初期化しておらず、`loc.setX(100)`で`NullPointerException`になっていた（2026-11-12に解消。`new MutablePoint(0, 0)`で初期化した）
 - 6-5: クラス名`SecurityManager`が`java.lang.SecurityManager`（削除予定の非推奨API）と同名で、標準のクラスを隠していた（2026-11-12に解消。`AuthenticationService`に変えた）
 - 6-1・6-2の導入の段落が1行に複数の文を詰めていた（2026-11-12に解消。1文ごとに改行した）

@@ -167,7 +167,7 @@ javacは「ラムダ式から参照されるローカル変数は、finalまた�
 - 複数のスレッドから同時に呼び出しても、共有している状態を壊さない（第15章）
 
 ラムダ式で計算した結果は、外の変数に書き込まず、戻り値として返します。
-外のリストに追加する書き方と、結果を新しいリストとして受け取る書き方を比べた例は、付録I「オブジェクト指向と言語機能の発展的な内容」の「関数型プログラミングの実践例」で紹介しています。
+外のリストに追加する書き方と、結果を新しいリストとして受け取る書き方を比べた例は、付録C「オブジェクト指向と言語機能の発展的な内容」の「関数型プログラミングの実践例」で紹介しています。
 
 ### `Comparator`による並べ替え
 
@@ -855,7 +855,7 @@ isValidUser: true, false
 
 振る舞いを関数として受け取る高階関数を使えば、Strategyパターンやファクトリのような設計パターンも、振る舞いごとのクラスを作らずに書けます。
 ラムダ式が深く入れ子になったら名前を付けたメソッドに分けてメソッド参照で渡し、外の変数を書き換えずに結果を戻り値で返すと、処理を読みやすく保てます。
-詳しい説明とコード例は付録I「オブジェクト指向と言語機能の発展的な内容」の「関数型プログラミングの実践例」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`</span>。
+詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「関数型プログラミングの実践例」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 付録では、ラムダ式が`invokedynamic`命令でオブジェクトになるしくみも扱います。
 
 ## よくあるエラーと対処法
@@ -876,7 +876,7 @@ isValidUser: true, false
     + 参照するメソッドの引数や戻り値が、関数型インターフェイスの抽象メソッドと合わない
 
 エラーの例とエラーメッセージ、修正したコード（コンパイルできる全文を含む）、共通の対処戦略は、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter11.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter11.md`
 
 ## まとめ
 
@@ -891,7 +891,7 @@ isValidUser: true, false
 
 第12章のStream APIでは、`filter`に`Predicate`を、`map`に`Function`を渡してコレクションを処理するので、この章のラムダ式とメソッド参照がそのまま部品になります。
 
-本章の高度な内容については、付録B.02「プログラミングパラダイム」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/b02-programming-paradigms/`</span>。
+本章の高度な内容については、付録D「プログラミングパラダイム」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/programming-paradigms/`</span>。
 
 ## 章末演習
 

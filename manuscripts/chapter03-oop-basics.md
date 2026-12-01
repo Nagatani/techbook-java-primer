@@ -134,7 +134,7 @@ void withdraw_money(struct BankAccount* acc, double amount) {
 
 この章では、C言語での開発経験を活かしながら、オブジェクト指向がどのようにこれらの課題を解決するかを実践的に学びます。
 
-ソフトウェア危機からオブジェクト指向が生まれるまでの歴史は、付録B.02「プログラミングパラダイム」で解説しています<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/b02-programming-paradigms/`です。</span>。
+ソフトウェア危機からオブジェクト指向が生まれるまでの歴史は、付録D「プログラミングパラダイム」で解説しています<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/programming-paradigms/`です。</span>。
 
 ## オブジェクト指向とは
 
@@ -1008,7 +1008,7 @@ public int add(int a, int b, int c) { return a + b + c; }
 
 引数の型にぴったり合うメソッドがないとき、コンパイラーは完全一致、プリミティブ型の拡大変換、オートボクシング、可変長引数の順に候補を探して、呼び出すメソッドを1つに決めます。
 なお、戻り値の型だけが異なるメソッドはオーバーロードできません。
-詳しい説明とコード例は付録I「オブジェクト指向と言語機能の発展的な内容」の「オーバーロードの解決規則」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`</span>。
+詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「オーバーロードの解決規則」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 
 ##### コンストラクターのオーバーロード
 
@@ -1915,7 +1915,7 @@ Java 16以降には、本章で学んだクラスを簡潔に、安全に書く�
 
 誤ったコードと修正したコード、エラーに出会ったときの基本的な対処の手順は、GitHubリポジトリにまとめています。
 <br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter03.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter03.md`
 
 ## まとめ
 
@@ -1956,4 +1956,4 @@ getterとsetterはすべてのフィールドに機械的に作らず、外か�
 課題が完了したら、第4章「カプセル化とクラス設計」に進みましょう。
 第4章では、より高度なクラス設計と、複数クラスの連携について学びます。
 
-本章の高度な内容については、付録B.03「ソフトウェア設計原則」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/b03-software-design-principles/`です。</span>。
+本章の高度な内容については、付録E「ソフトウェア設計原則」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/software-design-principles/`です。</span>。

@@ -648,7 +648,7 @@ H2では確定していない変更は接続を閉じると消えるので、「
 処理のたびに接続を作り直さず、作っておいた接続を使い回すしくみをコネクションプールと呼びます。
 Javaでは、ライブラリのHikariCPがよく使われます。
 プールから借りた接続の`close`は接続を切らずにプールへ返す動作になるので、使う側のコードはこれまでと同じtry-with-resourcesのままで済みます。
-詳しい説明とコード例は付録G「外部ライブラリの使用例」の「HikariCP - コネクションプール」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/g-library-examples/`</span>。
+詳しい説明とコード例は付録W「外部ライブラリの使用例」の「HikariCP - コネクションプール」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/library-examples/`</span>。
 
 ### バッチ処理
 
@@ -713,7 +713,7 @@ Javaでは、ライブラリのHikariCPがよく使われます。
     + try-with-resourcesを使わずに`Connection`や`ResultSet`を作り、資源が残り続ける
 
 エラーメッセージの例と修正したコード（コンパイルできる全文を含む）は、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter24.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter24.md`
 
 ## まとめ
 

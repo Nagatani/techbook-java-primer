@@ -1,6 +1,6 @@
-# <b>付録I</b> <span>オブジェクト指向と言語機能の発展的な内容</span> <small>設計パターン・言語機能のしくみ・入出力の応用</small>
+# <b>付録C</b> <span>オブジェクト指向と言語機能の発展的な内容</span> <small>設計パターン・言語機能のしくみ・入出力の応用</small>
 
-## 付録Iについて
+## 付録Cについて
 
 本付録では、第2〜14章で「発展」の印を付けて要点だけを残した節を、詳しい説明とまとまったコード例とともに解説します。
 本書の基礎課題では使いません。
@@ -37,4 +37,4 @@
 ### オンライン資料
 
 本付録の解説とコンパイルできる全文は、GitHubリポジトリで公開しています。<br>
-`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`
+`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`

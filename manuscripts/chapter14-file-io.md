@@ -11,7 +11,7 @@
     - CSVファイルを1行ずつ読み、壊れた行を読み飛ばして集計し、結果を書き出せる
     - 文字コードを指定して読み書きし、文字化けが起きるしくみを説明できる
 3. バイナリファイルと直列化
-    - 数値をバイナリのまま保存する`DataOutputStream`と、オブジェクトを保存する直列化が、どんなときに要るかを説明できる（コード例と`transient`の使い方は付録Iで学べる）
+    - 数値をバイナリのまま保存する`DataOutputStream`と、オブジェクトを保存する直列化が、どんなときに要るかを説明できる（コード例と`transient`の使い方は付録Cで学べる）
 4. ファイルとフォルダーの操作
     - `Path.of`と`Files`で、フォルダーの作成やファイルのコピー・削除を書ける
 5. Text Blocks
@@ -322,7 +322,7 @@ public class CharacterEncodingExample {
 読み戻すときは`DataInputStream`で、書いたときと同じ順序・同じ型で読みます。
 この2つのクラスは、常にビッグエンディアン（上位のバイトから順に並べる順序）で数値を読み書きします。
 `FileInputStream`や`FileOutputStream`に`BufferedInputStream`・`BufferedOutputStream`を重ねると、データをバッファーにまとめてから読み書きするため、OSへの読み書きの要求の回数を減らせます。
-詳しい説明とコード例は付録I「オブジェクト指向と言語機能の発展的な内容」の「バイナリファイルの高度な処理」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`</span>。
+詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「バイナリファイルの高度な処理」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 
 ## オブジェクトの直列化（シリアライズ） {.advanced}
 
@@ -331,7 +331,7 @@ public class CharacterEncodingExample {
 パスワードのように保存したくないフィールドには`transient`を付けます。
 ただし、クラスを書き換えると以前に保存したデータを読めなくなることがあり、信頼できないデータを非直列化すると危険なので、本書では新しく作る保存処理に直列化を使いません。
 既存のコードを読むために知っておき、自分で保存の形式を決めるときはCSVか、第22章で学ぶGsonによるJSONを使います。
-詳しい説明とコード例（信頼できないデータを非直列化する危険も含む）は付録I「オブジェクト指向と言語機能の発展的な内容」の「オブジェクトの直列化（シリアライズ）」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`</span>。
+詳しい説明とコード例（信頼できないデータを非直列化する危険も含む）は付録C「オブジェクト指向と言語機能の発展的な内容」の「オブジェクトの直列化（シリアライズ）」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 
 ## ファイルシステムの操作（NIO.2）
 
@@ -408,7 +408,7 @@ public class FileSystemExample {
 ファイルとディレクトリを削除しました。
 ```
 
-ファイルの変更の監視（`WatchService`）や非同期のファイル入出力など、NIO.2のより進んだ使い方は、付録B.13「NIO.2の高度な機能」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/b13-nio2-advanced/`</span>。
+ファイルの変更の監視（`WatchService`）や非同期のファイル入出力など、NIO.2のより進んだ使い方は、付録Q「NIO.2の高度な機能」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/nio2-advanced/`</span>。
 
 ## 実践的なファイル処理例
 
@@ -760,7 +760,7 @@ Text Blocksは行末の空白を取り除くので、空白を残したい行の
 ### 実践例：構造化データの生成と保存 {.advanced}
 
 Text BlocksでJSONやXML、SQL、HTMLのひな形を書き、`formatted()`で値を埋め込んで`Files.writeString`で保存すると、構造化データのファイルを作れます。
-詳しい説明とコード例は付録I「オブジェクト指向と言語機能の発展的な内容」の「構造化データの生成と保存」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`</span>。
+詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「構造化データの生成と保存」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 
 ### Text Blocksのベストプラクティス
 
@@ -791,7 +791,7 @@ Text Blocksがもっとも役に立つのは、JSON、XML、SQL、HTMLのよう�
     + 作成した一時ファイルを削除しないと、ディスクを圧迫する
 
 問題のあるコードと修正したコード、デバッグのヒントは、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter14.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter14.md`
 
 ## まとめ
 

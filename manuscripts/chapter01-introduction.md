@@ -209,30 +209,32 @@ Javaで身につけた知識と経験は、Python、JavaScript、Go、Rustなど
     + 演習課題の参考解答とポイント解説
 
 #### 付録資料
+
+付録は、関連する章の順に並べています。
+
 - 付録A　開発環境の構築
-- 付録B　技術的な詳細解説（Deep Dive、15節）
-    + B.01: JVMアーキテクチャとバイトコード
-    + B.02: プログラミングパラダイム
-    + B.03: ソフトウェア設計原則
-    + B.04: 仮想メソッドテーブル
-    + B.05: 不変性の設計パターン
-    + B.06: コレクションの内部実装
-    + B.07: 型消去とジェネリクス
-    + B.08: Stream APIの内部実装
-    + B.09: インターフェイスの進化
-    + B.10: レコードとデータ指向プログラミング
-    + B.11: Enumの高度な活用
-    + B.12: 例外処理のパフォーマンス
-    + B.13: NIO.2の高度な機能
-    + B.14: Javaメモリモデル
-    + B.15: テスト戦略
-- 付録C　ソフトウェア工学の理論的基盤
-- 付録D　高度なビルドとデプロイメント技術
-- 付録E　Javaのよくあるエラーと対処法
-- 付録F　Swingの発展的な機能
-- 付録G　外部ライブラリの使用例
-- 付録H　並行処理とネットワークの発展的なパターン
-- 付録I　オブジェクト指向と言語機能の発展的な内容
+- 付録B　JVMアーキテクチャとバイトコード
+- 付録C　オブジェクト指向と言語機能の発展的な内容
+- 付録D　プログラミングパラダイム
+- 付録E　ソフトウェア設計原則
+- 付録F　ソフトウェア工学の理論的基盤
+- 付録G　仮想メソッドテーブル
+- 付録H　不変性の設計パターン
+- 付録I　インターフェイスの進化
+- 付録J　レコードとデータ指向プログラミング
+- 付録K　Enumの高度な活用
+- 付録L　コレクションの内部実装
+- 付録M　型消去とジェネリクス
+- 付録N　Stream APIの内部実装
+- 付録O　例外処理のパフォーマンス
+- 付録P　Javaのよくあるエラーと対処法
+- 付録Q　NIO.2の高度な機能
+- 付録R　Javaメモリモデル
+- 付録S　並行処理とネットワークの発展的なパターン
+- 付録T　Swingの発展的な機能
+- 付録U　テスト戦略
+- 付録V　高度なビルドとデプロイメント技術
+- 付録W　外部ライブラリの使用例
 
 ### サンプルコードの全文について
 
@@ -478,7 +480,7 @@ Javaの開発のための製品なので、拡張機能を選んで入れなく�
 
 開発環境の構築手順は、時期によって頻繁に変わる可能性があるため、下記リンク先を参照してください。
 <br>
-`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/a-environment-setup/`
+`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/environment-setup/`
 
 ## 最初のJavaプログラム
 
@@ -540,7 +542,7 @@ IntelliJ IDEAでは、実行ボタンを押すと、この2つの手順をまと
 そこで手が止まる原因の多くは、Javaではなく、ターミナルの使い方やPATHとは何かといった基礎知識です。
 コマンドが見つからないと言われたときは、付録Aの手順で設定を見直してください。
 最初のHello Worldを動かせたら、そのあとはIDEに任せてかまいません。
-環境ごとの詳しい手順と、IDEでの実行の方法は付録Aにあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/a-environment-setup/`</span>。
+環境ごとの詳しい手順と、IDEでの実行の方法は付録Aにあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/environment-setup/`</span>。
 
 ## Javaプログラムの基本構文
 
@@ -960,7 +962,7 @@ Javaを始めたばかりの段階でつまずくのは、プログラムの中�
 
 エラーメッセージの例と対処の手順に加えて、IntelliJ IDEAでのプロジェクト設定、コマンドラインでのコンパイル・実行の手順、`println()`を使ったデバッグの基本は、GitHubリポジトリにまとめています。
 <br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter01.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter01.md`
 
 ## まとめ
 
@@ -1001,4 +1003,4 @@ Javaを始めたばかりの段階でつまずくのは、プログラムの中�
 基礎課題が完了したら、第2章「Java基本文法」に進みましょう。
 第2章では、変数・演算子・制御構造・配列・メソッドといったJavaの基本文法を学びます。
 
-本章の高度な内容については、付録B.01「JVMアーキテクチャとバイトコード」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/b01-jvm-architecture/`</span>。
+本章の高度な内容については、付録B「JVMアーキテクチャとバイトコード」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/jvm-architecture/`</span>。

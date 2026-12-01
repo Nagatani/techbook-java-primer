@@ -813,7 +813,7 @@ GUIプログラムでは、例外が発生するよりも、画面が思った�
     + `JTextArea`の行数の指定や、レイアウトマネージャーごとのサイズの扱いを確かめる
 
 問題のあるコードと修正したコード、コンポーネントの境界やEDTを確かめるデバッグのヒントは、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter17.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter17.md`
 
 ## まとめ
 

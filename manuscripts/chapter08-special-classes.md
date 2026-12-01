@@ -255,7 +255,7 @@ x = 6.0, y = 2.0
 
 enumの列挙子はプログラムのなかで1つずつしか作られないので、列挙子を1つだけ持つenumを書くと、インスタンスをプログラム全体で1つに限るSingletonパターンを簡潔に実装できます。
 クラスで書くときに必要な、コンストラクターを隠す工夫や複数のスレッドへの配慮を、enumのしくみが代わりに引き受けます。
-詳しい説明とコード例は付録I「オブジェクト指向と言語機能の発展的な内容」の「enumを使ったデザインパターン」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`</span>。
+詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「enumを使ったデザインパターン」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 
 ただし、シングルトンはテストで差し替えにくく、状態を隠し持つので、本書の課題では使いません。
 1つで足りるオブジェクトも、`main`で作って引数で渡します（第21章）。
@@ -685,7 +685,7 @@ public class LocalRecordExample {
 
 Recordのコンポーネントには別のRecordも使えるので、住所を持つ会社、その会社を持つ従業員のように、入れ子のデータ構造を表せます。
 内側の値は`company.headquarters().city()`のようにアクセサーをつないで取り出し、自動で作られる`toString()`や`equals()`も内側のRecordまで含めて働きます。
-詳しい説明とコード例は付録I「オブジェクト指向と言語機能の発展的な内容」の「ネストされたRecord」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`</span>。
+詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「ネストされたRecord」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 
 ### Recordの実践的な使用例
 
@@ -1091,7 +1091,7 @@ public class AnonymousClassExample {
 匿名内部クラスは、外側のクラスのフィールドを直接参照できます。
 この性質を使うと、独自のリストが自分の配列から要素を1つずつ順に取り出すオブジェクト（イテレーター）を、匿名内部クラスで作って返せます。
 標準ライブラリの`Iterator`インターフェイスも同じ考え方で、第9章で学ぶコレクションはこれを返すことで拡張for文に対応しています。
-詳しい説明とコード例は付録I「オブジェクト指向と言語機能の発展的な内容」の「実践的な使用例：イテレーターパターン」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/i-language-advanced/`</span>。
+詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「実践的な使用例：イテレーターパターン」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 
 ### 内部クラスのベストプラクティス
 
@@ -1122,7 +1122,7 @@ public class AnonymousClassExample {
 列挙型を対象にした`switch`文の`case`には、`ACTIVE`のように定数名だけを書くのが一般的です<span class="footnote">Java 20以前は、`case Status.ACTIVE:`のように型名を付けるとコンパイルエラーになりました。Java 21からは型名を付けても書けます。</span>。
 
 エラーの例と修正したコードは、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter08.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter08.md`
 
 ## まとめ
 

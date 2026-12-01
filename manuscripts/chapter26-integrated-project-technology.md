@@ -702,7 +702,7 @@ SQLiteは`jdbc:sqlite::memory:`でメモリ上にデータベースを作れま�
     + データの移し方を決め、設計判断記録に残してから変える
 
 SQLiteのドライバーやネイティブアクセスの警告、BOMによる見出しの不一致など、ライブラリを組み込むときのエラーメッセージの例と対処法は、GitHubリポジトリにまとめています。<br>
-`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter26.md`
+`https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/common-errors/chapters/chapter26.md`
 
 ## まとめ
 

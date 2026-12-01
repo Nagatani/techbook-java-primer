@@ -1,6 +1,6 @@
-# <b>付録E</b> <span>Javaのよくあるエラーと対処法</span> <small>エラーメッセージの読み方とデバッグ</small>
+# <b>付録P</b> <span>Javaのよくあるエラーと対処法</span> <small>エラーメッセージの読み方とデバッグ</small>
 
-## 付録Eについて
+## 付録Pについて
 
 本付録では、Javaのプログラムで出会いやすいエラーを、エラーの種類ごとに集めて解説します。
 各章末の「よくあるエラーと対処法」は、本文ではエラーと原因の要点だけを挙げています。
@@ -22,7 +22,7 @@
 ### オンライン資料
 
 本付録の内容は、GitHubリポジトリで公開しています。<br>
-`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/e-common-errors/`
+`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/common-errors/`
 
 章ごとのファイルは`chapters/chapterXX.md`（XXは章の番号）です。
 コンパイルできる全文を用意した章では、全文を`chapters/chapterXX-code/`に置いています。

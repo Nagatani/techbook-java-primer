@@ -13,7 +13,7 @@ sections:
   - key: "マルチスレッドサーバーの実装"
     hash: e2474717
   - key: "HTTPクライアントの実装"
-    hash: 72cd9959
+    hash: 2524c04c
   - key: "UDP通信の実装"
     hash: f96bab6b
   - key: "実践的な例：チャットアプリケーション"
@@ -23,13 +23,13 @@ sections:
   - key: "セキュリティの考慮事項"
     hash: 499cf216
   - key: "多数の接続を1つのスレッドで扱う"
-    hash: 0a72ac19
+    hash: 17a97f5d
   - key: "まとめ"
     hash: 0fd72525
   - key: "章末演習"
     hash: 0434a479
   - key: "よくあるエラーと対処法"
-    hash: 6f3cfa37
+    hash: 00aa7d1b
 ---
 
 # 第16章 ネットワークプログラミング 要約
@@ -38,7 +38,7 @@ sections:
 
 ## 章の概要
 
-- TCPのSocket/ServerSocketによるエコーサーバーから始め、スレッドプールによるマルチクライアント化、HTTP、UDP、チャット、JSON API、SSLまでを一通り示す。NIOのSelectorは考え方だけを述べ、コード例は付録Hに置く
+- TCPのSocket/ServerSocketによるエコーサーバーから始め、スレッドプールによるマルチクライアント化、HTTP、UDP、チャット、JSON API、SSLまでを一通り示す。NIOのSelectorは考え方だけを述べ、コード例は付録Sに置く
 - HTTPはソケット直書き、HttpURLConnection、Java 11のHttpClient（非同期）の3段階で扱う
 - REST・WebSocketは独立した節をやめ、まとめの「次のステップ」で説明する（2026-11-11）
 - 前提は第14章のストリームと第15章のExecutorService・CompletableFuture
@@ -52,7 +52,7 @@ sections:
     + 学習目標のUDPブロードキャスト・ファイル転送を本文で扱っていなかった（2026-11-12に学習目標から外した）
     + 「REST API実装の基礎」「WebSocketクライアントの基礎」の短い節（2026-11-11にまとめの「次のステップ」へ統合）
     + 16-11がJacksonを導入方法なしで使っていた（2026-11-11に外部ライブラリであることと第22章で学ぶことを本文で断った）
-    + NIOのサーバー（旧16-13）は演習で使わないため、2026-11-16に付録Hへ移し、節「多数の接続を1つのスレッドで扱う」で考え方だけを述べる形にした
+    + NIOのサーバー（旧16-13）は演習で使わないため、2026-11-16に付録Sへ移し、節「多数の接続を1つのスレッドで扱う」で考え方だけを述べる形にした
 
 ## 節ごとの要約
 
@@ -92,14 +92,14 @@ sections:
     + 入力検証・暗号化・認証・タイムアウト・リソース制限の5対策
     + SSLSocketFactoryによるTLSクライアント（16-12）。プロトコルをTLS 1.2以上に限り（JDK 25の既定と同じ）、`setEndpointIdentificationAlgorithm("HTTPS")`でホスト名の検証を有効にする。SSLSocketは既定ではホスト名を検証しないこと、HttpClient・HttpURLConnectionでは自動で行われることを説明する
 - 多数の接続を1つのスレッドで扱う（L983–990）
-    + 接続ごとにスレッドを使うと、数千の接続でスレッドとメモリが足りなくなる。`java.nio`のノンブロッキングのチャネルと`Selector`で、準備のできた接続だけを1つのスレッドで順に処理できる。エコーサーバーの例は付録Hにあると案内する
+    + 接続ごとにスレッドを使うと、数千の接続でスレッドとメモリが足りなくなる。`java.nio`のノンブロッキングのチャネルと`Selector`で、準備のできた接続だけを1つのスレッドで順に処理できる。エコーサーバーの例は付録Sにあると案内する
 - まとめ（L991–1023）
-    + 重要なポイント5点（パフォーマンスはNIOのSelector、コード例は付録H）
+    + 重要なポイント5点（パフォーマンスはNIOのSelector、コード例は付録S）
     + 次のステップでREST（リソース、HTTPメソッド、ステートレス、Spring Boot・JAX-RS）とWebSocket（双方向通信、`HttpClient.newWebSocketBuilder()`）を説明し、gRPC、マイクロサービスを挙げる
 - 章末演習（L1024–1044）
     + 演習リンクは`exercises/chapter16/`。最後の文で第17章へ誘導する（「次のステップ：」の見出し語は2026-11-18に除いた）
 - よくあるエラーと対処法（L1045–1059）
-    + 本文に挙げるエラー: 接続のエラー、データの送受信のエラー、HTTPのステータスコードの確認漏れ（`HttpClient`は例外を投げない、`HttpURLConnection`は`getInputStream()`が例外を投げる）、リソースの解放漏れ。詳細は`appendix/e-common-errors/chapters/chapter16.md`
+    + 本文に挙げるエラー: 接続のエラー、データの送受信のエラー、HTTPのステータスコードの確認漏れ（`HttpClient`は例外を投げない、`HttpURLConnection`は`getInputStream()`が例外を投げる）、リソースの解放漏れ。詳細は`appendix/common-errors/chapters/chapter16.md`
 
 ## 他章との関係
 
@@ -107,8 +107,8 @@ sections:
 - 第15章（マルチスレッド）: ExecutorServiceとCompletableFutureを前提とし、16-3と16-6で再利用する
 - 第22章（ドキュメントと外部ライブラリ）: Gsonの導入方法と使い方を扱う。16-11から誘導している
 - 第17章: 章末演習の最後の文で誘導する
-- 付録E: エラー集の詳細を置く
-- 付録H: NIOのSelectorによるエコーサーバーを置く
+- 付録P: エラー集の詳細を置く
+- 付録S: NIOのSelectorによるエコーサーバーを置く
 
 ## 校正で見つけた個別の問題
 
@@ -118,7 +118,7 @@ sections:
 - 2026-11-14の校閲で見つけ、同日に解消したもの
     + 16-9: `Collections.synchronizedSet`をロックなしで反復していた。集合に加えてから`out`を作るため、NullPointerExceptionの競合があった
     + 16-12: SSLSocketがホスト名を検証していなかった。「最新のTLSを明示的に指定」は事実と違っていた（指定はTLS 1.2と1.3で既定と同じ）
-    + 旧16-13: 切断（`read()`が-1）を扱わず、selectが空回りしていた。「NIO（Non-blocking I/O）」は「New I/O」の誤り（このサンプルは2026-11-16に付録Hへ移した）
+    + 旧16-13: 切断（`read()`が-1）を扱わず、selectが空回りしていた。「NIO（Non-blocking I/O）」は「New I/O」の誤り（このサンプルは2026-11-16に付録Sへ移した）
     + 16-4・16-12: HTTPの行末を`println`で書いていた（CRLFにならない）
     + 16-3: 「どのクライアントも待たされずに」が、スレッドプールの上限と矛盾していた
     + 16-11: 本文は「200以外はエラー」だが、`post`はステータスを確かめていなかった

@@ -3,17 +3,17 @@ source: manuscripts/chapter12-advanced-collections.md
 summarized: 2026-11-25
 sections:
   - key: "本章の学習目標"
-    hash: e06b2ce6
+    hash: 66609853
   - key: "Stream APIによる現代的なコレクション操作"
     hash: f3aa0250
   - key: "Optional型による安全なnull処理"
     hash: d7d632ca
   - key: "並列ストリームによるパフォーマンス向上"
-    hash: 9ee45baf
+    hash: 9483b14d
   - key: "高度なStream操作"
-    hash: ff206eb3
+    hash: 7473106f
   - key: "よくあるエラーと対処法"
-    hash: 92c24189
+    hash: 39535dc3
   - key: "まとめ"
     hash: f80afada
   - key: "章末演習"
@@ -75,7 +75,7 @@ sections:
     + 早期終了操作allMatch・anyMatch・limit（12-21、`peek`の説明あり）、toArray（12-22、引数なしは`Object[]`を返す旨と`String[]::new`）
     + groupingBy＋collectingAndThen・averagingIntの複合パイプライン（12-23）。返すMapの種類は仕様で決まっておらず（現在の実装はHashMap）表示順が保証されない注意と`TreeMap::new`
 - よくあるエラーと対処法（L1203–1222）
-    + 中間操作の順序の誤り、終端操作の書き忘れ、並列ストリームでの共有データの変更、Optionalの誤用、同じ処理の繰り返しによる性能の低下、ラムダ式のなかでの検査例外の要点と、`appendix/e-common-errors/chapters/chapter12.md`のURL
+    + 中間操作の順序の誤り、終端操作の書き忘れ、並列ストリームでの共有データの変更、Optionalの誤用、同じ処理の繰り返しによる性能の低下、ラムダ式のなかでの検査例外の要点と、`appendix/common-errors/chapters/chapter12.md`のURL
 - まとめ（L1223–1238）
     + Stream API（第11章のComparatorを`sorted`に渡す点を含む）、Optional（値がない場合があることを型で示し、扱い忘れによるNPEを減らす）、並列ストリーム（データが多く時間のかかる処理を複数のコアで分担し、効果は時間を測って確かめる）、高度なStream操作の4項目
 - 章末演習（L1239–1256）
@@ -85,9 +85,9 @@ sections:
 
 - 第9章（コレクション）: 実装クラスの選び方は第9章「コレクションの選択指針」へ誘導（2026-11-11に重複を解消）
 - 第11章（ラムダ式）: Comparatorは第11章が正式に説明し、本章は`sorted`に渡すだけ（2026-11-11に重複を解消）。第11章の実践例の節がStreamを先取りする（案内あり）
-- 第13章（例外処理）・第14章（ファイルI/O）: エラー一覧で`Files.readString`の検査例外に触れる（詳細は付録E）
+- 第13章（例外処理）・第14章（ファイルI/O）: エラー一覧で`Files.readString`の検査例外に触れる（詳細は付録P）
 - 第15章（マルチスレッド）: 並列ストリームのスレッドセーフティを先取り（案内あり）。第15章の並列ストリームの説明は本章へ寄せた
-- 付録B.08（Stream APIの内部実装）: 本章からは参照していない
+- 付録N（Stream APIの内部実装）: 本章からは参照していない
 
 ## 校正で見つけた個別の問題
 
@@ -98,7 +98,7 @@ sections:
 - L342、L558: 「…する方法。」「…ベストプラクティス。」の体言止めの断片文（2026-11-12に解消）
 - 12-9: Userのフィールドを`Optional<String>`にしており、12-12の「フィールドにOptionalを使うのはアンチパターン」とする説明と矛盾する。L415のコメント「getUserは…」はコードに存在しないメソッドを指している（2026-11-12に解消。フィールドは`String`にして`getEmail`で`Optional`を返し、コメントも直した）
 - 12-17、12-32、12-38の変数の二重宣言（2026-11-11に解消。番号は旧番号）
-- 当時の付録F（現在の付録E、`appendix/e-common-errors/chapters/chapter12.md`）に、コメント「非同期安全でない」（L88）、ArrayListへの並列追加でConcurrentModificationExceptionが出るという不正確な説明（L97）、合計を変数`count`に代入する例（L184）が残る。エラーメッセージはjavac形式に直っている（2026-11-12に解消）
+- 当時の付録T（現在の付録P、`appendix/common-errors/chapters/chapter12.md`）に、コメント「非同期安全でない」（L88）、ArrayListへの並列追加でConcurrentModificationExceptionが出るという不正確な説明（L97）、合計を変数`count`に代入する例（L184）が残る。エラーメッセージはjavac形式に直っている（2026-11-12に解消）
 - 2026-11-14の校閲で直したもの
     + 並列化のオーバーヘッドを「スレッドの作成」としていた説明、並列では順序が保てないように読める説明と条件4
     + 12-14の実行結果が環境で変わる断りがない問題（倍率を小数1桁にし、脚注を付けた）
