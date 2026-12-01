@@ -8,7 +8,11 @@
   <div class="cover-titles">
     <p class="cover-subtitle">大学2年生のための実践的プログラミング入門</p>
     <h1 class="cover-title">オブジェクト指向言語<br><span class="cover-title-en">Java</span></h1>
-    <p class="cover-lead">クラスの設計からGUI、並行処理、テストまで</p>
+    <p class="cover-volume volume-1">上巻<span>言語とオブジェクト指向編</span></p>
+    <p class="cover-volume volume-2">下巻<span>アプリケーション開発編</span></p>
+    <p class="cover-lead volume-all">クラスの設計からGUI、並行処理、テストまで</p>
+    <p class="cover-lead volume-1">文法、クラスの設計から例外処理まで</p>
+    <p class="cover-lead volume-2">ファイル、並行処理、GUI、テスト、データベースまで</p>
   </div>
 
   <div class="cover-main"><img src="images/cover-motif.svg" alt=""></div>

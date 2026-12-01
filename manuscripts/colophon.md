@@ -2,7 +2,7 @@
 
 ## 奥付
 
-<p class="colophon-title">大学2年生のための実践的プログラミング入門<br><span class="colophon-subtitle">オブジェクト指向言語 Java</span></p>
+<p class="colophon-title">大学2年生のための実践的プログラミング入門<br><span class="colophon-subtitle">オブジェクト指向言語 Java<span class="volume-1">　上巻　言語とオブジェクト指向編</span><span class="volume-2">　下巻　アプリケーション開発編</span></span></p>
 
 <p class="colophon-date edition-alpha"><span data-build-date></span>　ALPHA版（Web配布版）</p>
 
