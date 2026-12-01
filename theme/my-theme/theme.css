@@ -117,10 +117,10 @@
   --vs-footnote--area-before-margin-inline: 0 70%;
   --vs-footnote--area-margin-block: var(--vs-spacing-rlh) 0;
 
-  --vs-page--margin-top: 25mm;
-  --vs-page--margin-bottom: 25mm;
-  --vs-page--margin-inner: 22mm;
-  --vs-page--margin-outer: 22mm;
+  --vs-page--margin-top: 15mm;
+  --vs-page--margin-bottom: 18mm;
+  --vs-page--margin-inner: 20mm;
+  --vs-page--margin-outer: 15mm;
 
   --vs-prism--inline-code-padding: 0.1em 0.3em;
   --vs-prism--text-shadow: none;
@@ -232,10 +232,15 @@ nav[role='doc-toc'] {
   }
 }
 
+/*
+ * 版面（2026-12-01〜）: 天15mm・地18mm・のど20mm・小口15mmで、本文の幅は141mm。
+ * ページ数を抑えるため、天地と左右の余白を詰めた（以前は天20mm・地25mm・左右20〜22mmで幅132〜134mm）。
+ * KDPののどの最小値（501〜700ページで19.1mm）は kdp-theme.css で満たす。
+ */
 /* 左ページ（偶数ページ）のスタイル */
 @page:left {
-  margin-block: 20mm 25mm;
-  margin-inline: 20mm 22mm;
+  margin-block: 15mm 18mm;
+  margin-inline: 15mm 20mm;
   
   @top-left {
     content: none;
@@ -251,8 +256,8 @@ nav[role='doc-toc'] {
 
 /* 右ページ（奇数ページ）のスタイル */
 @page:right {
-  margin-block: 20mm 25mm;
-  margin-inline: 22mm 20mm;
+  margin-block: 15mm 18mm;
+  margin-inline: 20mm 15mm;
   
   @top-right {
     content: string(section);
@@ -279,8 +284,8 @@ nav[role='doc-toc'] {
 }
 
 body {
-  font-size: 13Q;
-  line-height: 21Q;
+  font-size: 12.5Q;
+  line-height: 19.5Q;
   font-family: var(--vs-font-family);
   font-weight: 400;
   text-spacing: auto;
@@ -432,10 +437,10 @@ h1 small::after {
 h2 {
   font-size: 22Q;
   line-height: 30Q;
-  margin-block-start: 1.6em;
-  margin-block-end: 0.8em;
+  margin-block-start: 1em;
+  margin-block-end: 0.5em;
   margin-inline: 0;
-  padding: 0.6em 0.9em 0.7em;
+  padding: 0.3em 0.7em 0.35em;
   position: relative;
   
   /* 改ページを防ぐ */
@@ -562,8 +567,8 @@ h6 {
 h3 {
   font-size: 17Q;
   line-height: 24Q;
-  margin-block-start: 1.4em;
-  margin-block-end: 0.5em;
+  margin-block-start: 1em;
+  margin-block-end: 0.3em;
   padding: 0 0 0 0.5em;
   border-left: 4px solid #3498db;
   color: #2c3e50;
@@ -573,8 +578,8 @@ h3 {
 h4 {
   font-size: 15Q;
   line-height: 22Q;
-  margin-block-start: 1.2em;
-  margin-block-end: 0.35em;
+  margin-block-start: 0.8em;
+  margin-block-end: 0.2em;
   padding: 0;
   color: #2c7fb8;
 }
@@ -600,8 +605,8 @@ h6::before {
 }
 
 p {
-  font-size: 13Q;
-  line-height: 21Q;
+  font-size: 12.5Q;
+  line-height: 19.5Q;
   text-indent: 1em;
   text-align: justify;
   /* 段落の頭は字下げで示すので、段落間の余白は小さくする */
@@ -621,6 +626,12 @@ a:not([href^='http']) {
 .footnote,
 a[href^='http']::before {
   text-indent: 0;
+}
+
+/* 脚注の文字は本文（12.5Q）より小さくする（2026-12-01〜。以前は本文と同じ大きさだった） */
+.footnote {
+  font-size: 9.5Q;
+  line-height: 14.5Q;
 }
 
 /* 段落を含むリスト項目（空行で区切ったリスト）は、段落の字下げと余白を付けない */
@@ -645,7 +656,7 @@ ol {
   margin-block: 0.5lh;
   margin-inline: 0 1.5em;
   padding-left: 1.5em !important;
-  line-height: 20Q;
+  line-height: 19Q;
 }
 
 /* リスト項目の間隔（項目の切れ目が分かる程度）
@@ -1978,7 +1989,7 @@ section:has(h1:contains("目次")) {
   
   pre code {
     font-size: 7.5pt !important;
-    line-height: 1.3 !important;
+    line-height: 1.2 !important;
     /* 印刷時の強制改行 */
     white-space: pre-wrap !important;
     word-break: break-word !important;

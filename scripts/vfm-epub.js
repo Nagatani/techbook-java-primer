@@ -15,7 +15,7 @@
  *   aside（epub:type="footnote"）に分ける。Kindleではリンクを押すと脚注がポップアップする
  * - コードの1行（span.code-line[data-line]）の頭に行番号の span.code-line-number を入れる
  * - 図（images/diagrams/*.svg）をPNG（images/epub/diagrams/*.png、scripts/epub-assets.js が作る）に替え、
- *   紙面での幅を本文の幅（132mm）に対する割合で指定する。Mermaidの図は文字をforeignObjectで描いており、
+ *   紙面での幅を本文の幅（141mm）に対する割合で指定する。Mermaidの図は文字をforeignObjectで描いており、
  *   KindleではSVGのままだと文字が出ない
  * - 表のセルの align 属性を text-align のスタイルに替える（EPUB 3では align を使えない）
  */
@@ -24,7 +24,7 @@ const { layoutForSrc } = require('./diagram-size.js');
 
 const TARGETS = ['pdf', 'kdp', 'epub'];
 // 本文の幅（mm）。図の幅を本文の幅に対する割合にするときに使う
-const TEXT_WIDTH_MM = 132;
+const TEXT_WIDTH_MM = 141;
 
 function currentTarget() {
   const target = process.env.BOOK_TARGET || 'pdf';
