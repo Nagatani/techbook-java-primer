@@ -8,7 +8,8 @@
  * - 並べ替えたり付録を足したりしたら `node scripts/appendix.js renumber` を動かす。原稿の見出し（<b>付録X</b>）に
  *   書かれたいまの文字と、この表から決まる新しい文字を比べ、本文・付録・演習・docs の「付録X」を書き換える
  * - `npm run check:structure` が、原稿の見出し・GitHubのREADMEの見出し・本文の「付録X「題名」」・目次が
- *   この表と合っているかを検査し、相互参照ガイドをこの表の関連する章から作る
+ *   この表と合っているかを検査し、相互参照ガイドをこの表の関連する章から作る。関連する章の本文には、
+ *   その付録への案内（「付録X」の注釈など）が必要で、本文が案内している章は関連する章に入れる
  *
  * 項目:
  *   slug       ディレクトリ名（appendix/<slug>/）と原稿のファイル名（manuscripts/appendix-<slug>.md）
@@ -16,6 +17,7 @@
  *   volume     載せる巻（1: 上巻、2: 下巻、'both': 両方）
  *   chapters   関連する章（相互参照ガイドと、並び順の目安に使う）
  *   deepDive   JDKの内部を観察して確かめる付録（claims.yml と verify/ を持ち、check:deep-dive の対象）
+ *   allChapters  全章から案内する付録（よくあるエラー）。相互参照ガイドの章ごとの一覧には出さず、本文の案内の検査から外す
  */
 const APPENDICES = [
   // 上巻（第1〜13章）
@@ -35,7 +37,7 @@ const APPENDICES = [
   { slug: 'stream-api-internals', title: 'Stream APIの内部実装', volume: 1, chapters: [12], deepDive: true },
   { slug: 'exception-performance', title: '例外処理のパフォーマンス', volume: 1, chapters: [13], deepDive: true },
   // 両方の巻（上巻の最後、下巻の最初）
-  { slug: 'common-errors', title: 'Javaのよくあるエラーと対処法', volume: 'both', chapters: [] },
+  { slug: 'common-errors', title: 'Javaのよくあるエラーと対処法', volume: 'both', chapters: [], allChapters: true },
   // 下巻（第14〜26章）
   { slug: 'nio2-advanced', title: 'NIO.2の高度な機能', volume: 2, chapters: [14], deepDive: true },
   { slug: 'java-memory-model', title: 'Javaメモリモデル', volume: 2, chapters: [15], deepDive: true },

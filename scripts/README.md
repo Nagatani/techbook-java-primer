@@ -6,7 +6,7 @@
 
 | スクリプト | npmスクリプト | 役割 |
 |---|---|---|
-| `check-structure.js` | `check:structure`、`crossref` | 章・演習・付録・用語集・相互参照ガイドの食い違いを検査する（付録は登録表`appendices.js`と、原稿とREADMEの見出し・目次・付録一覧の表・本文の「付録X「題名」」を比べる）。`crossref`で相互参照ガイドを生成する |
+| `check-structure.js` | `check:structure`、`crossref` | 章・演習・付録・用語集・相互参照ガイドの食い違いを検査する（付録は登録表`appendices.js`と、原稿とREADMEの見出し・目次・付録一覧の表・本文の「付録X「題名」」を比べ、登録表の関連する章の本文に付録への案内があるかを両方向で確かめる）。`crossref`で相互参照ガイドを生成する |
 | `appendices.js` | なし（ほかのスクリプトが読む） | 付録の登録表。付録の並び（文字はこの順で決まる）・題名・載せる巻・関連する章・Deep Diveかどうかの正 |
 | `appendix.js` | `appendix:list`、`appendix:renumber` | 付録の一覧を出す。登録表の並びを変えたあとに、本文・付録・演習・docsの「付録X」を新しい文字に書き換える |
 | `check-claude-md-compliance.js` | `check:compliance` | CLAUDE.mdの表記ルール（リストのコロン、太字の見出し的使用など）への違反を検出する |

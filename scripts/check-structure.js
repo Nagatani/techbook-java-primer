@@ -124,6 +124,19 @@ function check() {
   for (const f of fs.readdirSync(MS).filter((f) => /^appendix-.*\.md$/.test(f) && f !== 'appendix-index.md')) {
     if (!APPENDICES.some((a) => a.file === f)) problems.push(`manuscripts/${f}: 付録の登録表（scripts/appendices.js）にない`);
   }
+  // 本文と付録の相互参照: 登録表で関連する章にした章の本文は、その付録を「付録X」かURL（appendix/<slug>/）で案内する。
+  // 逆に、本文が案内している付録の登録表には、その章を関連する章として入れる（相互参照ガイドはこの表から作る）。
+  // 第1章（付録をひととおり紹介する）と、全章から案内する付録（登録表の allChapters。よくあるエラー）は対象から外す
+  for (const c of chs) {
+    const text = read(`manuscripts/${c.file}`);
+    for (const a of APPENDICES) {
+      const linked = new RegExp(`付録${a.letter}(?![A-Za-z])|appendix/${a.slug}/`).test(text);
+      if (a.chapters.includes(c.n) && !linked) problems.push(`${c.file}: 付録${a.letter}「${a.title}」の関連する章なのに、本文に案内がない（関係する箇所に「付録${a.letter}」の注釈か案内を書くか、scripts/appendices.js の chapters から外す）`);
+      if (a.allChapters) continue;
+      if (linked && !a.chapters.includes(c.n) && c.n !== 1) problems.push(`${c.file}: 本文が付録${a.letter}「${a.title}」を案内しているのに、scripts/appendices.js の chapters にこの章がない`);
+    }
+  }
+
   // 目次と付録一覧の表が、登録表の並びと合っている
   const toc = read('manuscripts/table-of-contents.md');
   const tocList = [...toc.matchAll(/\[付録([A-Z])　(.+?)\]\((appendix-[a-z0-9-]+\.md)\)/g)].map((m) => `${m[1]} ${m[2]} ${m[3]}`);
