@@ -3,9 +3,9 @@
  * 書籍の構成（章・付録・演習・用語集）のあいだの食い違いを検査する。
  *
  * 章番号と章タイトルの正は manuscripts/chapterXX-*.md の1行目、
- * 付録Bの節番号の正は appendix/bXX-* のディレクトリ名とする。
- * ほかの場所（演習ディレクトリ、本文中の「第N章「…」」、付録Bへの参照、用語集、相互参照ガイド）は
- * これに合っているかを検査するか、ここから生成する。
+ * 付録の文字・題名・並び・関連する章の正は付録の登録表（scripts/appendices.js）とする。
+ * ほかの場所（演習ディレクトリ、本文中の「第N章「…」」「付録X「…」」、付録の原稿とGitHubのREADMEの見出し、
+ * 目次と付録一覧、用語集、相互参照ガイド）は、これに合っているかを検査するか、ここから生成する。
  * あわせて、本文・付録・演習・サンプルコードに絵文字がないことも検査する（CLAUDE.mdの表記ルール）。
  *
  *   node scripts/check-structure.js            検査する（問題があれば終了コード1）
@@ -13,6 +13,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { APPENDICES, byLetter } = require('./appendices.js');
 
 const ROOT = path.join(__dirname, '..');
 const MS = path.join(ROOT, 'manuscripts');
@@ -44,59 +45,26 @@ function chapterNumbers(text) {
   return [...out];
 }
 
-/** 付録Bの節: 原稿の一覧（appendix-b-index-revised.md）から番号・題名・ディレクトリ・関連章を読む */
-function appendixB() {
-  const text = read('manuscripts/appendix-b-index-revised.md');
-  const blocks = text.split(/^#### /m).slice(1);
-  return blocks.map((b) => {
-    const [, num, title] = b.match(/^B\.(\d+)\s+(.+)/);
-    const dir = (b.match(/appendix\/(b\d\d-[a-z0-9-]+)\//) || [])[1];
-    const rel = (b.match(/関連章\n\s*\+\s*(.+)/) || [])[1] || '';
-    return { n: Number(num), title: title.trim(), dir, chapters: chapterNumbers(rel) };
-  });
-}
-
-/** B以外の付録と、関連する章（各付録の「前提知識」「関連する章」の記載に合わせて保守する） */
-const OTHER_APPENDICES = [
-  { id: 'A', file: 'appendix-a-environment-setup.md', chapters: [1, 2] },
-  { id: 'C', file: 'appendix-c-theoretical-foundations.md', chapters: [3, 4, 5, 7, 13, 15, 25] },
-  { id: 'D', file: 'appendix-d-build-and-deploy.md', chapters: [22, 23] },
-  { id: 'F', file: 'appendix-f-swing-advanced.md', chapters: [19, 20] },
-  { id: 'G', file: 'appendix-g-library-examples.md', chapters: [22, 24, 26] },
-  { id: 'H', file: 'appendix-h-advanced-patterns.md', chapters: [13, 15, 16] },
-  { id: 'I', file: 'appendix-i-language-advanced.md', chapters: [2, 3, 4, 5, 7, 8, 11, 12, 13, 14] },
-];
-const appendixTitle = (file) => stripTags(read(`manuscripts/${file}`).split('\n')[0]).replace(/^付録[A-Z]\s*/, '');
-
 /* ---------- 相互参照ガイドの生成 ---------- */
 
 function crossrefGuide() {
   const chs = chapters();
-  const bs = appendixB();
-  const others = OTHER_APPENDICES.map((a) => ({ ...a, title: appendixTitle(a.file) }));
   const L = [
     '# 章と付録の相互参照ガイド', '',
     '各章を読み終えたあとに、より深く学ぶための付録をまとめました。',
-    'このページは`scripts/check-structure.js crossref`で、各章の見出しと付録の一覧から生成しています。', '',
-    '付録Bの各節は、GitHubリポジトリの`appendix/`のディレクトリ（b01〜b15）で提供しています。',
-    '各章の「よくあるエラーと対処法」の詳しい内容は、付録E（`appendix/e-common-errors/chapters/`）にあります。', '',
+    'このページは`scripts/check-structure.js crossref`で、各章の見出しと付録の登録表（`scripts/appendices.js`）から生成しています。', '',
+    '付録の本体は、GitHubリポジトリの`appendix/`の下に付録ごとのディレクトリで提供しています。',
+    `各章の「よくあるエラーと対処法」の詳しい内容は、付録${APPENDICES.find((a) => a.slug === 'common-errors').letter}（\`appendix/common-errors/chapters/\`）にあります。`, '',
     '## 章ごとの関連付録', '',
   ];
   for (const c of chs) {
-    const rel = [
-      ...bs.filter((b) => b.chapters.includes(c.n)).map((b) => `付録B.${pad(b.n)}「${b.title}」`),
-      ...others.filter((a) => a.chapters.includes(c.n)).map((a) => `付録${a.id}「${a.title}」`),
-    ];
+    const rel = APPENDICES.filter((a) => a.chapters.includes(c.n)).map((a) => `付録${a.letter}「${a.title}」`);
     L.push(`### 第${c.n}章 ${c.title}`, '');
     if (rel.length) L.push(...rel.map((r) => `- ${r}`));
     else L.push('- 関連する付録はありません');
     L.push('');
   }
-  L.push('## 付録Bの節と関連する章', '');
-  for (const b of bs) {
-    L.push(`- 付録B.${pad(b.n)}「${b.title}」`, `    + ${b.chapters.map((n) => `第${n}章`).join('・') || '関連章なし'}`);
-  }
-  return L.join('\n') + '\n';
+  return L.join('\n').replace(/\n+$/, '') + '\n';
 }
 
 /* ---------- 検査 ---------- */
@@ -115,8 +83,6 @@ function check() {
   const problems = [];
   const chs = chapters();
   const byN = new Map(chs.map((c) => [c.n, c]));
-  const bs = appendixB();
-  const byB = new Map(bs.map((b) => [b.n, b]));
 
   // 1. 演習ディレクトリ: exercises/chapterXX は章番号と一致し、READMEの見出しが章タイトルと一致する
   for (const c of chs) {
@@ -137,17 +103,40 @@ function check() {
     }
   }
 
-  // 2. 付録B: 原稿の一覧の番号・ディレクトリ・READMEの見出しが一致する
-  const bdirs = fs.readdirSync(path.join(ROOT, 'appendix')).filter((d) => /^b\d\d-/.test(d));
-  for (const b of bs) {
-    if (!b.dir) { problems.push(`付録B.${pad(b.n)}: 原稿の一覧にディレクトリのURLがない`); continue; }
-    if (b.dir.slice(1, 3) !== pad(b.n)) problems.push(`付録B.${pad(b.n)}: 原稿の一覧が appendix/${b.dir} を指している`);
-    if (!bdirs.includes(b.dir)) problems.push(`付録B.${pad(b.n)}: appendix/${b.dir} がない`);
-    else if (!read(`appendix/${b.dir}/README.md`).startsWith(`# 付録B.${pad(b.n)} `)) problems.push(`appendix/${b.dir}/README.md: 見出しを「# 付録B.${pad(b.n)} …」にする`);
+  // 2. 付録: 登録表（scripts/appendices.js）と、原稿の見出し・GitHubのディレクトリとREADMEの見出しが一致する
+  for (const a of APPENDICES) {
+    if (!exists(`manuscripts/${a.file}`)) { problems.push(`付録${a.letter}: manuscripts/${a.file} がない`); continue; }
+    const h1 = read(`manuscripts/${a.file}`).split('\n')[0];
+    const m = h1.match(/^# <b>付録([A-Z])<\/b> <span>(.+?)<\/span>/);
+    if (!m) problems.push(`manuscripts/${a.file}:1: 見出しを「# <b>付録${a.letter}</b> <span>${a.title}</span>」の形にする`);
+    else {
+      if (m[1] !== a.letter) problems.push(`manuscripts/${a.file}:1: 付録${m[1]}になっている（登録表では付録${a.letter}。node scripts/appendix.js renumber で直す）`);
+      if (m[2] !== a.title) problems.push(`manuscripts/${a.file}:1: 題名が「${m[2]}」（登録表では「${a.title}」）`);
+    }
+    if (!exists(`${a.dir}/README.md`)) problems.push(`付録${a.letter}: ${a.dir}/README.md がない`);
+    else if (!read(`${a.dir}/README.md`).startsWith(`# 付録${a.letter} `)) problems.push(`${a.dir}/README.md: 見出しを「# 付録${a.letter} …」にする`);
+    if (Boolean(a.deepDive) !== exists(`${a.dir}/claims.yml`)) problems.push(`${a.dir}: deepDive（登録表）と claims.yml の有無が合っていない`);
   }
-  for (const d of bdirs) if (!byB.has(Number(d.slice(1, 3)))) problems.push(`appendix/${d}: 付録Bの原稿の一覧にない`);
+  const NOT_APPENDIX = ['java-time-api'];
+  for (const d of fs.readdirSync(path.join(ROOT, 'appendix'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {
+    if (!NOT_APPENDIX.includes(d) && !APPENDICES.some((a) => a.slug === d)) problems.push(`appendix/${d}: 付録の登録表（scripts/appendices.js）にない`);
+  }
+  for (const f of fs.readdirSync(MS).filter((f) => /^appendix-.*\.md$/.test(f) && f !== 'appendix-index.md')) {
+    if (!APPENDICES.some((a) => a.file === f)) problems.push(`manuscripts/${f}: 付録の登録表（scripts/appendices.js）にない`);
+  }
+  // 目次と付録一覧の表が、登録表の並びと合っている
+  const toc = read('manuscripts/table-of-contents.md');
+  const tocList = [...toc.matchAll(/\[付録([A-Z])　(.+?)\]\((appendix-[a-z0-9-]+\.md)\)/g)].map((m) => `${m[1]} ${m[2]} ${m[3]}`);
+  const want = APPENDICES.map((a) => `${a.letter} ${a.title} ${a.file}`);
+  if (tocList.join('\n') !== want.join('\n')) problems.push(`manuscripts/table-of-contents.md: 付録の項目を登録表の並びにする（「- [付録A　${APPENDICES[0].title}](${APPENDICES[0].file})」の形）`);
+  const VOL = { 1: '上巻', 2: '下巻', both: '両巻' };
+  const index = read('manuscripts/appendix-index.md');
+  const rows = [...index.matchAll(/^\| ([A-Z]) \| (.+?) \|.*\| (上巻|下巻|両巻) \|$/gm)].map((m) => `${m[1]} ${m[2]} ${m[3]}`);
+  if (rows.join('\n') !== APPENDICES.map((a) => `${a.letter} ${a.title} ${VOL[a.volume]}`).join('\n')) {
+    problems.push('manuscripts/appendix-index.md: 付録の構成の表（文字・題名・掲載の巻）を登録表の並びにする');
+  }
 
-  // 3. 参照: 「付録B.NN」「第N章「タイトル」」が実在し、題名が一致する
+  // 3. 参照: 「付録X「題名」」「第N章「タイトル」」が実在し、題名が一致する
   const files = [
     ...walk('manuscripts', (p) => p.endsWith('.md')),
     ...walk('appendix', (p) => p.endsWith('README.md') || p.endsWith('.md')),
@@ -157,10 +146,11 @@ function check() {
     const lines = read(f).split('\n');
     lines.forEach((line, i) => {
       const where = `${f}:${i + 1}`;
-      for (const m of line.matchAll(/付録B\.(\d+)(?:\s*「([^」]+)」)?/g)) {
-        const b = byB.get(Number(m[1]));
-        if (!b || m[1].length !== 2) { problems.push(`${where}: 付録B.${m[1]} は存在しない（B.01〜B.${pad(bs.length)}）`); continue; }
-        if (m[2] && !b.title.includes(m[2]) && !m[2].includes(b.title)) problems.push(`${where}: 付録B.${m[1]}の題名は「${b.title}」（「${m[2]}」と書いている）`);
+      for (const m of line.matchAll(/付録([A-Z])(\.\d+)?(?![A-Za-z])(?:\s*「([^」]+)」)?/g)) {
+        const a = byLetter.get(m[1]);
+        if (m[2]) { problems.push(`${where}: 付録${m[1]}${m[2]} は旧い番号（付録Bの節番号）。付録の文字だけで書く`); continue; }
+        if (!a) { problems.push(`${where}: 付録${m[1]} は存在しない（付録A〜${APPENDICES[APPENDICES.length - 1].letter}）`); continue; }
+        if (m[3] && !a.title.includes(m[3]) && !m[3].includes(a.title)) problems.push(`${where}: 付録${m[1]}の題名は「${a.title}」（「${m[3]}」と書いている）`);
       }
       for (const m of line.matchAll(/第(\d+)章「([^」]+)」/g)) {
         const c = byN.get(Number(m[1]));
@@ -207,7 +197,7 @@ function check() {
     console.log(`\n問題: ${problems.length}件`);
     process.exit(1);
   }
-  console.log(`構成の検査: 問題なし（章 ${chs.length}、付録B ${bs.length}節）`);
+  console.log(`構成の検査: 問題なし（章 ${chs.length}、付録 ${APPENDICES.length}）`);
 }
 
 /** 用語集の見出し語から、本文を探す検索語を作る（「Builder パターン」→ Builder パターン、Builderパターン、Builder） */
@@ -250,4 +240,4 @@ if (require.main === module) {
   } else check();
 }
 
-module.exports = { chapters, appendixB, crossrefGuide };
+module.exports = { chapters, crossrefGuide };

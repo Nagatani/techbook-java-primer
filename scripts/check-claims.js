@@ -1,21 +1,21 @@
 #!/usr/bin/env node
 /**
- * 本文の各章と付録B（Deep Dive）の主張を、JDKで実際に確かめる。
+ * 本文の各章とDeep Diveの付録（JDKの内部を観察して確かめる付録。登録表 scripts/appendices.js の deepDive）の主張を、JDKで実際に確かめる。
  *
- *   node scripts/check-claims.js                 本文の章と付録Bの節の台帳をすべて検証する
- *   node scripts/check-claims.js --appendix      付録Bの節だけ（npm run check:deep-dive）
+ *   node scripts/check-claims.js                 本文の章とDeep Diveの付録の台帳をすべて検証する
+ *   node scripts/check-claims.js --appendix      Deep Diveの付録だけ（npm run check:deep-dive）
  *   node scripts/check-claims.js --chapters      本文の章だけ（npm run check:claims）
- *   node scripts/check-claims.js b04 ch09        指定した節・章だけ（ch09 は chapter09 の意味）
+ *   node scripts/check-claims.js virtual-method-table ch09   指定した付録（ディレクトリ名の先頭）・章だけ（ch09 は chapter09 の意味）
  *   node scripts/check-claims.js --static        Javaを動かさず、台帳と本文の対応・書式・フラグ名だけを検査する（pre-commit）
- *   node scripts/check-claims.js --update        検証の出力を付録BのREADMEの<!-- output: id -->の欄に書き込む
+ *   node scripts/check-claims.js --update        検証の出力を付録のREADMEの<!-- output: id -->の欄に書き込む
  *   node scripts/check-claims.js --online        出典のURLが開けるか、anchorの文字がページにあるかも確かめる
- *   node scripts/check-claims.js --report        集計を docs/analysis/deep-dive-claims.md（付録B）と manuscript-claims.md（本文）に書く
+ *   node scripts/check-claims.js --report        集計を docs/analysis/deep-dive-claims.md（付録）と manuscript-claims.md（本文）に書く
  *   node scripts/check-claims.js --verbose       検証の出力と、検証していない主張の候補をすべて表示する
  *   node scripts/check-claims.js ch15 --only=id1,id2   指定した主張だけを検証する（各主張の所要時間も表示する）
  *
  * しくみ（詳しくは docs/guides/claim-verification.md）
- *   - 付録Bの節: appendix/bXX-（題名）/claims.yml に主張（claim）と確かめ方（verify）を書き、
- *     README.md などの主張を述べた段落の直後に <!-- claim: id --> を置く。観察用のプログラムは節の verify/
+ *   - Deep Diveの付録: appendix/<slug>/claims.yml に主張（claim）と確かめ方（verify）を書き、
+ *     README.md などの主張を述べた段落の直後に <!-- claim: id --> を置く。観察用のプログラムは付録の verify/
  *   - 本文の章: docs/claims/chapterXX.yml に主張を書き、本文の文の一部を text に引用して対応づける（原稿には印を置かない）。
  *     観察用のプログラムは docs/claims/chapterXX/（probe はこのディレクトリからの相対パス）。本文の文を書き換えて text が見つからなくなるとエラーになる
  *   - 確かめ方の種類
@@ -25,7 +25,7 @@
  *       since   プローブが --release N ではコンパイルでき、N-1 ではできないこと（「Java Nから」の主張）
  *       flag    JVMのフラグが実在し、既定値が value と一致するか
  *       manual  機械では確かめられない主張。sources（出典）と checked（確かめた日）を必須にする
- *   - 検証していない主張の候補（注意）: 付録Bは、印のない段落で数値・Javaの版・性能の言い回しを含むもの。
+ *   - 検証していない主張の候補（注意）: 付録は、印のない段落で数値・Javaの版・性能の言い回しを含むもの。
  *     本文は、Javaの版を述べた行で、台帳のどの text も含まないもの
  *   - 解説とプローブに出てくる -XX: のフラグは、台帳に書かなくても実在を確かめる
  */
@@ -33,6 +33,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
+const { APPENDICES } = require('./appendices.js');
 const yaml = require('js-yaml');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -41,7 +42,7 @@ const MANUSCRIPTS = path.join(ROOT, 'manuscripts');
 const CLAIMS_DIR = path.join(ROOT, 'docs', 'claims');
 const LIB_CACHE = path.join(ROOT, '.cache', 'sample-code-libs');
 const REPORTS = {
-  appendix: { file: path.join(ROOT, 'docs', 'analysis', 'deep-dive-claims.md'), title: '付録Bの主張の検証状況', cmd: 'npm run check:deep-dive -- --report' },
+  appendix: { file: path.join(ROOT, 'docs', 'analysis', 'deep-dive-claims.md'), title: 'Deep Diveの付録の主張の検証状況', cmd: 'npm run check:deep-dive -- --report' },
   chapter: { file: path.join(ROOT, 'docs', 'analysis', 'manuscript-claims.md'), title: '本文の主張の検証状況', cmd: 'npm run check:claims -- --report' },
 };
 const KINDS = ['javac', 'javap', 'run', 'since', 'flag', 'manual'];
@@ -64,8 +65,8 @@ const opt = {
 };
 // どちらも指定しなければ両方。節・章を指定したときは、その種類だけ
 if (!opt.appendix && !opt.chapters) {
-  const hasB = opt.filters.some((f) => /^b\d/.test(f));
   const hasCh = opt.filters.some((f) => /^ch\d/.test(f));
+  const hasB = opt.filters.some((f) => !/^ch\d/.test(f));
   opt.appendix = hasB || !hasCh;
   opt.chapters = hasCh || !hasB;
 }
@@ -73,15 +74,15 @@ if (!opt.appendix && !opt.chapters) {
 // ---------------------------------------------------------------- 節と文書
 
 /**
- * 検査の単位（付録Bの節と本文の章）。
+ * 検査の単位（Deep Diveの付録と本文の章）。
  *   kind: 'appendix' | 'chapter'、dir: プローブのパスの基準、ledgerFile: 台帳、docs: 主張を書いた文書
  */
 function sections() {
   const out = [];
   const pick = (id) => !opt.filters.length || opt.filters.some((f) => id.startsWith(f) || f.startsWith(id));
   if (opt.appendix) {
-    for (const d of fs.readdirSync(APPENDIX).filter((x) => /^b\d\d-/.test(x)).sort()) {
-      const id = d.slice(0, 3);
+    for (const d of APPENDICES.filter((a) => a.deepDive).map((a) => a.slug)) {
+      const id = d;
       if (!pick(id) && !opt.filters.some((f) => d.startsWith(f))) continue;
       const dir = path.join(APPENDIX, d);
       out.push({ kind: 'appendix', name: d, id, dir, ledgerFile: path.join(dir, 'claims.yml') });

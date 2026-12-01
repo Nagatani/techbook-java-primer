@@ -26,17 +26,9 @@ const markdownFiles = [
   'chapter24-database-programming.md',
   'chapter25-integrated-project-design.md',
   'chapter26-integrated-project-technology.md',
-  // 付録
+  // 付録（並び・文字・載せる巻は scripts/appendices.js の登録表で決まる）
   'appendix-index.md', // 付録一覧
-  'appendix-a-environment-setup.md', // 付録A: 開発環境の構築
-  'appendix-b-index-revised.md', // 付録B: 技術的な詳細解説（Deep Dive）
-  'appendix-c-theoretical-foundations.md', // 付録C: ソフトウェア工学の理論的基盤
-  'appendix-d-build-and-deploy.md', // 付録D: 高度なビルドとデプロイメント技術
-  'appendix-e-common-errors.md', // 付録E: Javaのよくあるエラーと対処法
-  'appendix-f-swing-advanced.md', // 付録F: Swingの発展的な機能
-  'appendix-g-library-examples.md', // 付録G: 外部ライブラリの使用例
-  'appendix-h-advanced-patterns.md', // 付録H: 並行処理とネットワークの発展的なパターン
-  'appendix-i-language-advanced.md', // 付録I: オブジェクト指向と言語機能の発展的な内容
+  ...require('./scripts/appendices.js').APPENDICES.map((a) => a.file),
   'cross-reference-guide.md',
   'glossary.md',
   'colophon.md',

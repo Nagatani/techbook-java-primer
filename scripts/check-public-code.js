@@ -4,7 +4,7 @@
  *
  *   node scripts/check-public-code.js                 すべてのまとまりをコンパイルし、テストを実行する
  *   node scripts/check-public-code.js --no-test       コンパイルだけ
- *   node scripts/check-public-code.js appendix/b12    パスの先頭が一致するまとまりだけ
+ *   node scripts/check-public-code.js appendix/exception-performance    パスの先頭が一致するまとまりだけ
  *   node scripts/check-public-code.js --list          見つけたまとまりの一覧を表示する
  *
  * まとまりの決め方
@@ -45,17 +45,17 @@ const LIBS = [
   'org.apache.commons:commons-csv:1.14.1', // 第26章の演習（CSVの読み込み）
   'commons-io:commons-io:2.20.0', // commons-csvの依存
   'commons-codec:commons-codec:1.19.0', // commons-csvの依存
-  'com.squareup.okhttp3:okhttp-jvm:5.5.1', // 付録Gの使用例
+  'com.squareup.okhttp3:okhttp-jvm:5.5.1', // 付録「外部ライブラリの使用例」
   'com.squareup.okio:okio-jvm:3.18.1',
   'org.jetbrains.kotlin:kotlin-stdlib:2.1.21',
   'org.projectlombok:lombok:1.18.48',
   'com.google.guava:guava:33.8.0-jre',
   'com.google.guava:failureaccess:1.0.3',
-  'com.fasterxml.jackson.core:jackson-databind:2.23.0', // 付録Gの使用例（第22章から移した）
+  'com.fasterxml.jackson.core:jackson-databind:2.23.0', // 付録「外部ライブラリの使用例」（第22章から移した）
   'com.fasterxml.jackson.core:jackson-core:2.23.0',
   'com.fasterxml.jackson.core:jackson-annotations:2.23',
-  'com.zaxxer:HikariCP:7.1.0', // 付録Gの使用例（第24章から移した）
-  'org.openjdk.jol:jol-core:0.17', // 付録Bの観察用プログラム（オブジェクトの配置）
+  'com.zaxxer:HikariCP:7.1.0', // 付録「外部ライブラリの使用例」（第24章から移した）
+  'org.openjdk.jol:jol-core:0.17', // Deep Diveの付録の観察用プログラム（オブジェクトの配置）
 ];
 
 // 検査しないまとまり（パス → 理由）
@@ -65,10 +65,10 @@ const EXCLUDE = {};
 // --add-exports は --release と併用できないため、指定したまとまりでは --release の代わりに実行中のJDK（25）でコンパイルする
 const JAVAC_OPTIONS = {
   // FalseSharingDemoがJDK内部の@Contendedを使う（READMEの手順も同じオプションを付ける）
-  'appendix/b14-java-memory-model': ['--add-exports', 'java.base/jdk.internal.vm.annotation=ALL-UNNAMED'],
+  'appendix/java-memory-model': ['--add-exports', 'java.base/jdk.internal.vm.annotation=ALL-UNNAMED'],
   // JDK 23からは、指定しない限り注釈処理をしないので、Lombokを使う例では明示する
-  'appendix/g-library-examples/code/LombokExample': ['--release', '25', '-proc:full'],
-  'appendix/g-library-examples/code/ProductExample': ['--release', '25', '-proc:full'],
+  'appendix/library-examples/code/LombokExample': ['--release', '25', '-proc:full'],
+  'appendix/library-examples/code/ProductExample': ['--release', '25', '-proc:full'],
 };
 
 function libJars() {
@@ -87,7 +87,7 @@ function libJars() {
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    // compile-errors/ は、付録Bの検査（check:deep-dive）でコンパイルが失敗することを確かめるプローブ
+    // compile-errors/ は、Deep Diveの付録の検査（check:deep-dive）でコンパイルが失敗することを確かめるプローブ
     if (e.name.startsWith('.') || ['node_modules', 'target', 'build', 'out', 'compile-errors'].includes(e.name)) continue;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) walk(p, out);

@@ -2,29 +2,30 @@
  * 本を上巻・下巻の2冊に分ける（2026-12-01〜）。
  *
  * 巻は環境変数 BOOK_VOLUME で選ぶ（vivliostyle.config.js と scripts/vfm-volume.js が読む）。
- *   1    上巻「言語とオブジェクト指向編」（第1〜13章、付録A・B・C・E・I）
- *   2    下巻「アプリケーション開発編」（第14〜26章、付録D・E・F・G・H）
+ *   1    上巻「言語とオブジェクト指向編」（第1〜13章と、volume が 1 か both の付録）
+ *   2    下巻「アプリケーション開発編」（第14〜26章と、volume が 2 か both の付録）
  *   all  2冊を合わせた1冊（既定）。Web版（build4web）とプレビュー、検査に使う
  *
  * 章の番号は2冊を通して付ける（サンプルコードの番号、演習のディレクトリ、GitHubのURLを変えない）。
- * 付録は関係する章の多い巻に載せ、付録E（章ごとのよくあるエラー）は両方に載せる。
+ * 付録をどの巻に載せるかは、付録の登録表（scripts/appendices.js）の volume で決める。
  * PDFとEPUBは巻ごとに作る（scripts/build-volumes.js が巻の数だけVivliostyleを呼ぶ）。
  */
+
+const { APPENDICES, byFile, byLetter, inVolume } = require('./appendices.js');
 
 const VOLUMES = {
   1: {
     name: '上巻',
     title: '言語とオブジェクト指向編',
     chapters: range(1, 13),
-    appendices: ['A', 'B', 'C', 'E', 'I'],
   },
   2: {
     name: '下巻',
     title: 'アプリケーション開発編',
     chapters: range(14, 26),
-    appendices: ['D', 'E', 'F', 'G', 'H'],
   },
 };
+for (const [id, v] of Object.entries(VOLUMES)) v.appendices = APPENDICES.filter((a) => inVolume(a, id));
 const VOLUME_IDS = ['1', '2', 'all'];
 
 function range(from, to) {
@@ -40,7 +41,7 @@ function currentVolume() {
 }
 
 /**
- * 原稿のファイル（chapter05-*.md、appendix-b-*.md など）がその巻に入るか。
+ * 原稿のファイル（chapter05-*.md、appendix-jvm-architecture.md など）がその巻に入るか。
  * 章でも付録でもないファイル（目次・付録一覧・相互参照ガイド・索引・奥付）はどの巻にも入る
  */
 function fileInVolume(file, volume = currentVolume()) {
@@ -48,19 +49,19 @@ function fileInVolume(file, volume = currentVolume()) {
   const v = VOLUMES[volume];
   const chapter = file.match(/^chapter(\d+)-/);
   if (chapter) return v.chapters.includes(Number(chapter[1]));
-  const appendix = file.match(/^appendix-([a-z])-/);
-  if (appendix) return v.appendices.includes(appendix[1].toUpperCase());
+  const appendix = byFile.get(file);
+  if (appendix) return v.appendices.includes(appendix);
   return true;
 }
 
-/** 「第5章」「付録B.06」の参照先がその巻にあるか */
+/** 「第5章」「付録L」の参照先がその巻にあるか */
 function refInVolume(ref, volume = currentVolume()) {
   if (volume === 'all') return true;
   const v = VOLUMES[volume];
   const chapter = ref.match(/第(\d+)章/);
   if (chapter) return v.chapters.includes(Number(chapter[1]));
   const appendix = ref.match(/付録([A-Z])/);
-  if (appendix) return v.appendices.includes(appendix[1]);
+  if (appendix) return v.appendices.includes(byLetter.get(appendix[1]));
   return true;
 }
 

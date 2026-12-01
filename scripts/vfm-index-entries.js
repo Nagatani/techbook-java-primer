@@ -1,7 +1,7 @@
 /**
  * 索引・用語集（manuscripts/glossary.md）の項目を、組版しやすい形に組み替える。
  *
- * 原稿は「- **用語** - 第9章、付録B.06」の形で書く（scripts/check-structure.js がこの形を読む）。
+ * 原稿は「- **用語** - 第9章、付録L」の形で書く（scripts/check-structure.js がこの形を読む）。
  * ビルド時に、用語を span.index-term、参照先を span.index-refs に分け、間の「 - 」を取り除く。
  * 見た目（用語と参照先の間隔、折り返しのぶら下げなど）はテーマ（glossary-theme.css）で決める。
  * .index-page を含まない文書には何もしない。

@@ -1703,6 +1703,14 @@ blockquote:has(strong.column-section) li {
   }
 }
 
+/* 付録一覧の表（manuscripts/appendix-index.md）: 文字の列と掲載の巻の列は折り返さない */
+.appendix-table th:first-child,
+.appendix-table td:first-child,
+.appendix-table th:last-child,
+.appendix-table td:last-child {
+  white-space: nowrap;
+}
+
 /* テーブルスタイル - 読みやすい枠線付きデザイン */
 table {
   width: 100%;

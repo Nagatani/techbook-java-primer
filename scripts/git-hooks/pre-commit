@@ -10,7 +10,7 @@ if ! command -v node >/dev/null 2>&1; then
     exit 0
 fi
 
-# 1. 章・演習・付録B・用語集・相互参照ガイドの食い違い（あればコミットを止める）
+# 1. 章・演習・付録・用語集・相互参照ガイドの食い違い（あればコミットを止める）
 if ! node scripts/check-structure.js; then
     echo ""
     echo "pre-commit: 構成の食い違いがあるためコミットを中止しました（npm run check:structure）"
@@ -27,9 +27,9 @@ if [ $? -ne 0 ]; then
 fi
 echo "CLAUDE.mdのルール: エラーなし"
 
-# 3. 主張の台帳（付録Bのclaims.yml、本文のdocs/claims/chapterXX.yml）と解説・本文の対応、フラグ名（Javaの検証はしない。約1秒）
+# 3. 主張の台帳（Deep Diveの付録のclaims.yml、本文のdocs/claims/chapterXX.yml）と解説・本文の対応、フラグ名（Javaの検証はしない。約1秒）
 #    コミットに含まれる節・章だけを検査する（ほかの節の書きかけの作業でコミットが止まらないように）
-secs=$(git diff --cached --name-only | sed -n -e 's#^appendix/\(b[0-9][0-9]\)-.*#\1#p' -e 's#^manuscripts/chapter\([0-9][0-9]\)-.*#ch\1#p' -e 's#^docs/claims/chapter\([0-9][0-9]\).*#ch\1#p' | sort -u | tr '\n' ' ')
+secs=$(git diff --cached --name-only | sed -n -e 's#^appendix/\([a-z0-9-]*\)/.*#\1#p' -e 's#^manuscripts/chapter\([0-9][0-9]\)-.*#ch\1#p' -e 's#^docs/claims/chapter\([0-9][0-9]\).*#ch\1#p' | sort -u | tr '\n' ' ')
 out=""
 status=0
 if [ -n "$secs" ]; then

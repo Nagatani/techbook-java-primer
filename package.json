@@ -29,6 +29,8 @@
     "check:api-names": "node scripts/check-api-names.js",
     "check:style": "node scripts/check-ai-style.js",
     "crossref": "node scripts/check-structure.js crossref",
+    "appendix:list": "node scripts/appendix.js list",
+    "appendix:renumber": "node scripts/appendix.js renumber",
     "samples:sync": "node scripts/sample-code.js sync",
     "samples:extract": "node scripts/sample-code.js extract",
     "lint": "npx textlint manuscripts/*.md",

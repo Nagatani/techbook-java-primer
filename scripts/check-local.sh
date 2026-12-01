@@ -41,7 +41,7 @@ if [ "$mode" != "quick" ]; then
     step "サンプルコード（コンパイル・実行結果）" npm run --silent check:samples
     step "全文のないサンプルの実行結果" npm run --silent check:java:run
     step "付録・演習のコードとテスト" npm run --silent check:public-code
-    step "付録Bと本文の主張の検証" node scripts/check-claims.js
+    step "付録と本文の主張の検証" node scripts/check-claims.js
     step "紙面のコードの折り返し" npm run --silent check:code-wrap
 fi
 

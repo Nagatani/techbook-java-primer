@@ -41,7 +41,7 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: 章・演習・付録B・用語集・相互参照ガイドの検査
+      - name: 章・演習・付録・用語集・相互参照ガイドの検査
         run: npm run check:structure
 
       - name: 索引と要約が最新か
@@ -59,6 +59,6 @@ jobs:
       - name: 本文のAPI名
         run: npm run check:api-names
 
-      # 主張の台帳（付録Bのclaims.yml、本文のdocs/claims/）と解説・本文の対応、解説に書いたJVMフラグの実在
+      # 主張の台帳（Deep Diveの付録のclaims.yml、本文のdocs/claims/）と解説・本文の対応、解説に書いたJVMフラグの実在
       - name: 主張の台帳と解説・本文の対応
         run: node scripts/check-claims.js --static

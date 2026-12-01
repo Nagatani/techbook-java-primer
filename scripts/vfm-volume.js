@@ -8,11 +8,14 @@
  *   （PDFでは開けないURLになり、EPUBでは壊れたリンクになるため）
  * - 索引（.index-page）の参照先から、その巻にない章・付録を取り除き、参照先がなくなった語も取り除く
  * - 相互参照ガイドから、その巻にない章の節を取り除く
+ * - <span data-appendix-range="1"></span> を、その巻に載せる付録の範囲（「付録A〜P」）に置き換える
+ *   （付録の文字は登録表 scripts/appendices.js の並びで変わるので、原稿に文字を書かない）
  *
  * 索引の参照先は vfm-index-entries.js が span.index-refs に分けたあとで読むので、
  * vfm-section-label.js ではそれより後ろ、本の中のリンクを .html に直す vfm-links.js より前に組み込む。
  */
-const { currentVolume, fileInVolume, refInVolume } = require('./book-volumes.js');
+const { VOLUMES, currentVolume, fileInVolume, refInVolume } = require('./book-volumes.js');
+const { letterRange } = require('./appendices.js');
 
 const classesOf = (node) => {
   const c = node.properties && node.properties.className;
@@ -95,9 +98,17 @@ function filterCrossReference(tree, volume) {
   });
 }
 
+function fillAppendixRanges(tree) {
+  for (const node of findAll(tree, (n) => isElement(n) && n.properties && 'dataAppendixRange' in n.properties)) {
+    const v = VOLUMES[node.properties.dataAppendixRange];
+    if (v) node.children = [{ type: 'text', value: `付録${letterRange(v.appendices)}` }];
+  }
+}
+
 function rehypeVolume() {
   const volume = currentVolume();
   return (tree) => {
+    fillAppendixRanges(tree);
     removeAll(tree, (n) => {
       if (!isElement(n)) return false;
       const marks = classesOf(n).filter((c) => /^volume-(1|2|all)$/.test(c));
