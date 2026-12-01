@@ -11,7 +11,7 @@ sections:
   - key: "検査例外と非検査例外"
     hash: 3daed962
   - key: "独自例外と例外の連鎖"
-    hash: 5ce844df
+    hash: 3b495bff
   - key: "実践的な例外処理パターン"
     hash: d0d8777a
   - key: "リソース管理の実践例"
@@ -148,3 +148,4 @@ sections:
 - 2026-11-25: 著者の判断がいらない指摘（抽象語の具体化、読み飛ばしの案内、困る場面から始める導入など）を本文に反映した（docs/analysis/author-voice-points.md の仕分けで「Claude」としたもの）
 - 2026-11-25: 著者が答えた判断（どれを勧めるか）を本文とまとめに反映した（docs/guides/book-defaults.md）
 - 2026-11-25: 経験の問いを、入門者に起こりがちなこととして一般論で本文に入れた（著者の体験としては書いていない。docs/analysis/author-experience-questions.md）
+- 2026-12-02（本文と付録の相互参照）: 独自例外の節の`IllegalArgumentException`の文に、事前条件を扱う付録Fへの脚注を足した

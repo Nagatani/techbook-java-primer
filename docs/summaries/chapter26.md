@@ -9,13 +9,13 @@ sections:
   - key: "事例1：データをどこに保存するか"
     hash: 7e78d9b6
   - key: "事例2：CSVを自分で読むか、ライブラリを使うか"
-    hash: cb9aa901
+    hash: ef2a9f90
   - key: "事例3：画面を何で作るか"
     hash: fa299c50
   - key: "事例4：ログを何で出すか"
     hash: 5f5e963e
   - key: "事例5：テストに何を使うか"
-    hash: 80bc8612
+    hash: 1ea75666
   - key: "初版から改善版へ移す"
     hash: 73a7728e
   - key: "作ったものを振り返る"
@@ -86,3 +86,4 @@ sections:
 - 2026-11-25: 著者の判断がいらない指摘（抽象語の具体化、読み飛ばしの案内、困る場面から始める導入など）を本文に反映した（docs/analysis/author-voice-points.md の仕分けで「Claude」としたもの）
 - 2026-11-25: 著者が答えた判断（どれを勧めるか）を本文とまとめに反映した（docs/guides/book-defaults.md）
 - 2026-11-25: 経験の問いを、入門者に起こりがちなこととして一般論で本文に入れた（著者の体験としては書いていない。docs/analysis/author-experience-questions.md）
+- 2026-12-02（本文と付録の相互参照）: 事例2のcommons-ioの文に付録W、事例5のJUnitだけを使う文に付録Uへの脚注を足した

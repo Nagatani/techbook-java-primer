@@ -330,7 +330,7 @@ public class LambdaCheckedException {
 ### 独自例外の作成とスロー
 
 次のサンプルコード13-6の`withdraw`は、残高が足りないときに`IllegalArgumentException`を投げることもできます。
-しかし、`IllegalArgumentException`は、負の金額を渡したといった入力の誤りにも使う例外です。
+しかし、`IllegalArgumentException`は、負の金額を渡したといった入力の誤りにも使う例外です<span class="footnote">呼び出し側が守るべき事前条件と例外による知らせ方の考え方は付録F「ソフトウェア工学の理論的基盤」で扱います。</span>。
 これを`catch`した呼び出し側は、残高不足か入力の誤りかを型で区別できません。
 そこで、残高不足を表す`InsufficientBalanceException`を作ります。
 呼び出し側は、この例外だけを`catch`して「残高が足りません」と表示できます。

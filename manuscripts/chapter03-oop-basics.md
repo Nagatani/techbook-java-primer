@@ -135,6 +135,7 @@ void withdraw_money(struct BankAccount* acc, double amount) {
 この章では、C言語での開発経験を活かしながら、オブジェクト指向がどのようにこれらの課題を解決するかを実践的に学びます。
 
 ソフトウェア危機からオブジェクト指向が生まれるまでの歴史は、付録D「プログラミングパラダイム」で解説しています<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/programming-paradigms/`です。</span>。
+危機への解決策（構造化プログラミング、モジュール化、抽象データ型）の理論は、付録F「ソフトウェア工学の理論的基盤」で扱います<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/theoretical-foundations/`です。</span>。
 
 ## オブジェクト指向とは
 
