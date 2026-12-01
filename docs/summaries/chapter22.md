@@ -7,7 +7,7 @@ sections:
   - key: "Javadocによるドキュメント"
     hash: 22240488
   - key: "外部ライブラリの利用"
-    hash: 7b784e62
+    hash: 308e0392
   - key: "よくあるエラーと対処法"
     hash: ec81e6ec
   - key: "まとめ"
@@ -60,7 +60,7 @@ sections:
     + 指針の最後に「大きさ・Javaの版・取り替えやすさ」を置く。第26章の観点の表（8つ）がすべて第22章にそろうように、2026-11-23に「目的に合うか」とあわせて加えた
     + 実践的な開発フロー: `archetype:generate`（`-DarchetypeVersion=1.5`と`-DinteractiveMode=false`の理由、`maven.compiler.release`を25にする、または`-DjavaCompilerVersion=25`を付ける）、`mvn compile`、`mvn package`、dependency:tree/analyze、versions、purge-local-repository
     + もう1つのビルドツール：Gradle: build.gradle/build.gradle.kts、Gsonの依存関係（22-14）、implementation/testImplementation、Gradle Wrapper、gradlewのコマンド、付録D「高度なビルドとデプロイメント技術」への誘導
-    + コラム「Log4Shell――ライブラリ1つで世界中が慌てた日」（2026-11-19）。CVE-2021-44228（NVD登録2021-12-10、CVSS 10.0）、ログに書かせるだけで攻撃できたこと、推移的な依存で使っているかがわからなかったこと、dependency:treeとDependency-Checkの役割
+    + コラム「Log4Shell――ライブラリ1つで世界中が慌てた日」（2026-11-19）。CVE-2021-44228（NVD登録2021-12-10、CVSS 10.0）、ログに書かせるだけで攻撃できたこと、推移的な依存で使っているかがわからなかったこと、dependency:treeとDependency-Checkの役割、著者がフリーランスの仕事で対応に追われ更新漏れの確認が大変だったこと（2026-12-01、著者の答え）
 - よくあるエラーと対処法（L826–849）
     + 本文に挙げるエラー: Javadocの生成エラー、依存関係の競合（dependency:treeとexclusions）、バージョン管理の問題（22-12・22-13を参照）、APIの非互換性、クラスパスの問題、設定ファイルの読み込みと型変換、ライブラリの組み合わせ。詳細は`appendix/e-common-errors/chapters/chapter22.md`
 - まとめ（L850–902）

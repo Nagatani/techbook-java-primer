@@ -9,7 +9,7 @@ sections:
   - key: "実行可能JARファイルの作成"
     hash: cd2942f6
   - key: "jpackageによるネイティブアプリケーション化"
-    hash: 353a6fce
+    hash: 5cac3458
   - key: "よくあるエラーと対処法"
     hash: fde5e426
   - key: "まとめ"
@@ -57,7 +57,7 @@ sections:
     + 入力ディレクトリと出力ディレクトリを分ける準備とディレクトリ図（罫線は`├──`・`│`・`└──`）
     + app-imageの作成とオプション解説
     + jpackageは実行しているOS向けのものしか作れないこと（クロスビルド不可）を述べたうえで、Windows・macOS・Linux向けの例。インストーラーにはWiX Toolset・dpkg-deb・fakeroot・rpmbuildなどの追加ツールが要ること（脚注。2026-11-14に、Linuxではapp-imageを作るときにもobjcopy（binutils）が要ることを追加）、app-imageはインストーラーでないことを述べる
-    + コラム「「自分のPCでは動くのに」をなくす工夫」（2026-11-19）。クラスファイルの版の違い（69と65）とUnsupportedClassVersionError、改行・パス・文字コードの差、maven.compiler.release・CI・jpackage・コンテナで差を減らすこと
+    + コラム「「自分のPCでは動くのに」をなくす工夫」（2026-11-19）。クラスファイルの版の違い（69と65）とUnsupportedClassVersionError、改行・パス・文字コードの差、著者の講義でもJavaの版の違いで提出されたJARが動かないことがよくあり、絶対パスで動かない提出物も毎年数人出ること（2026-12-01、著者の答え）、maven.compiler.release・CI・jpackage・コンテナで差を減らすこと
 - よくあるエラーと対処法（L383–401）
     + メイン・マニフェスト属性がない（Main-Classの欠落、最終行の改行）、`NoClassDefFoundError`（`java -jar`では`-cp`が無視される）、`getResource`や`getResourceAsStream`が`null`を返す、`UnsupportedClassVersionError`、jpackageのエラー。詳細は`appendix/e-common-errors/chapters/chapter23.md`
 - まとめ（L402–433）

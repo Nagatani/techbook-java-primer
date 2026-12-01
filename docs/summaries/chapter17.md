@@ -9,7 +9,7 @@ sections:
   - key: "カスタムコンポーネントの作成"
     hash: fe8d1993
   - key: "よくあるエラーと対処法"
-    hash: 222db6a6
+    hash: 1b66de18
   - key: "まとめ"
     hash: bc1dbff3
   - key: "章末演習"
@@ -58,7 +58,7 @@ sections:
     + JPanelを継承したDrawingPanelで四角形・円・文字列を描く（17-14。前半がimport文を除いたDrawingPanel.java、後半がDrawingPanelExample.javaの`createAndShowGUI()`と断る）。getPreferredSize、paintComponentが呼ばれる時機、`super.paintComponent(g)`、Graphicsの座標と色、repaintで再描画を頼むことを①〜④で説明
     + イベントと組み合わせた描画は第18章・第19章へ誘導
 - よくあるエラーと対処法（L872–893）
-    + 本文に挙げる問題: コンポーネントが表示されない、BorderLayoutでの重なり、JPanelの背景色、JTextFieldが編集できない、EDT以外からの更新、サイズが意図どおりにならない、独自の描画で画面がちらつく（JFrameの`paint()`や`getGraphics()`で描くとダブルバッファリングが働かない。`paintComponent()`と`repaint()`を使う）。詳細は`appendix/e-common-errors/chapters/chapter17.md`
+    + 本文に挙げる問題（講義でつまずく人が多い最初の4項目を先頭にした。2026-12-01、著者の答え）: BorderLayoutでの重なり、JLabelの背景色、EDT以外からの更新、独自の描画で画面がちらつく（JFrameの`paint()`や`getGraphics()`で描くとダブルバッファリングが働かない。`paintComponent()`と`repaint()`を使う）、コンポーネントが表示されない、JTextFieldが編集できない、サイズが意図どおりにならない。詳細は`appendix/e-common-errors/chapters/chapter17.md`
 - まとめ（L894–908）
     + 画面の組み立て、GUIの組み立て方（invokeLater）、カスタムコンポーネントの3項目。次章のイベント処理とEDTへつなぐ
 - 章末演習（L909–931）
