@@ -11,7 +11,7 @@ sections:
   - key: "並列ストリームによるパフォーマンス向上"
     hash: 9483b14d
   - key: "高度なStream操作"
-    hash: 7473106f
+    hash: 8313b38b
   - key: "よくあるエラーと対処法"
     hash: 39535dc3
   - key: "まとめ"
@@ -117,3 +117,4 @@ sections:
 - 2026-11-24: 著者の答えに合わせ、本文とまとめに判断の基準を書き足した（docs/guides/book-defaults.md）
 - 2026-11-25: 著者の判断がいらない指摘（抽象語の具体化、読み飛ばしの案内、困る場面から始める導入など）を本文に反映した（docs/analysis/author-voice-points.md の仕分けで「Claude」としたもの）
 - 2026-11-25: 経験の問いを、入門者に起こりがちなこととして一般論で本文に入れた（著者の体験としては書いていない。docs/analysis/author-experience-questions.md）
+- 2026-12-02（付録への参照の点検）: 節「高度なStream操作」の末尾に、付録N「Stream APIの内部実装」への案内を足した

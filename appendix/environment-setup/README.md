@@ -341,6 +341,22 @@ $ sdk env
 Using java version 21.0.13.0+2-ms in this shell.
 ```
 
+#### Mavenのインストール（第22章）
+
+第22章でコマンドラインから`mvn`コマンドを使うときは、SDKMANでMavenを入れます。
+IntelliJ IDEAはMavenを内蔵しているので、IDEのなかで使うだけなら入れる必要はありません。
+
+```bash
+# Mavenをインストールする（そのときの最新の版が入る）
+$ sdk install maven
+
+# 入ったことと、MavenがどのJDKで動くかを確かめる
+$ mvn -version
+```
+
+`mvn -version`の表示の`Java version`が25になっていれば準備完了です。
+SDKMANを使わないWindowsでは、Apache Mavenのダウンロードのページ（`https://maven.apache.org/download.cgi`）から「Binary zip archive」を取得して展開し、展開したフォルダーの中の`bin`を環境変数`Path`に加えます。
+
 #### SDKMANのそのほかの便利なコマンド
 
 ```bash

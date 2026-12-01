@@ -359,6 +359,8 @@ enumが向いているのは、取りうる値の集合を明確に定義でき�
 データベースや外部のシステムから受け取る値で、相手の側で値が増えることがある場合も同じです。
 enumは定義していない値を表せないので、新しい値を受け取ったときに処理できなくなります。
 
+enumがコンパイルされると何になるのか、`EnumSet`と`EnumMap`が内部でどう値を持つのかは、付録K「Enumの高度な活用」で観察しています<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/enum-patterns/`</span>。
+
 ## レコード（Record）
 
 初めて読むときは、Recordの宣言とコンパクトコンストラクター（節「カスタムコンストラクターとバリデーション」）を書けるようになれば十分です。
@@ -846,6 +848,8 @@ public class OrderProcessor {
     }
 }
 ```
+
+レコード・sealed・パターンマッチングがどのようなクラスとバイトコードになるのかは、付録J「レコードとデータ指向プログラミング」で観察しています<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/records-dop/`</span>。
 
 ## EnumとRecordの使い分けと組み合わせ
 

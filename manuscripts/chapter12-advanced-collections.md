@@ -1165,6 +1165,8 @@ public class ToArrayExample {
 forループで書くとグループごとの途中の結果を覚えておく`Map`が要る処理も、段階を上から順に並べた式として読めます。
 詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「複雑な処理パイプラインの実装」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 
+Stream APIが内部で要素をどう流し、並列ストリームでどう仕事を分けているのかは、付録N「Stream APIの内部実装」で観察しています<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/stream-api-internals/`</span>。
+
 ## よくあるエラーと対処法
 
 Stream APIのエラーは、コンパイルエラーよりも、実行はできるのに期待した結果にならない誤りとして現れることが多いです。本章の内容に関連して出会いやすい誤りは次のとおりです。

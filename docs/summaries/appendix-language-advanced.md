@@ -3,7 +3,7 @@ source: manuscripts/appendix-language-advanced.md
 summarized: 2026-11-24
 sections:
   - key: "付録Cについて"
-    hash: da4ae065
+    hash: 8f3030b3
 ---
 
 # 付録C オブジェクト指向と言語機能の発展的な内容 要約
@@ -18,3 +18,4 @@ sections:
 
 - 付録Cについて（L3–40）
     + 付録Cについて、内容（12項目）、関連する章、オンライン資料（GitHubのURL）
+- 2026-12-02（付録への参照の点検）: 関連する章に、項目6・8を本文から案内している第6章・第9章を加えた

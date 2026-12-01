@@ -3,7 +3,7 @@ source: manuscripts/appendix-theoretical-foundations.md
 summarized: 2026-11-18
 sections:
   - key: "付録Fについて"
-    hash: 812e72e3
+    hash: 9d451a60
 ---
 
 # 付録F ソフトウェア工学の理論的基盤 要約
@@ -23,3 +23,4 @@ sections:
 
 - 付録V（統合プロジェクト）と付録P（データベース）を本文の第24〜26章へ移し、残りの付録をA・B・C・D（java.time）・E（ビルド）・F（エラー）に振り直した。GitHubのディレクトリ名も`d-java-time-api`・`e-build-and-deploy`・`f-common-errors`に改めた
 - すべての付録のページを同じ形（付録Xについて／内容／関連する章／オンライン資料）にそろえた。中身の少ない「学習のポイント」「実践への応用」と、各ページに繰り返していた「問題や質問がある場合」を削り、問い合わせ先は付録一覧に1か所だけ置いた
+- 2026-12-02（付録への参照の点検）: 「付録E（SOLID原則）は項目3の実装寄りの解説」を、付録Eは項目2・4、付録Rは項目7と対応を直した

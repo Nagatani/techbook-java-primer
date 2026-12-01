@@ -19,9 +19,9 @@
  */
 const APPENDICES = [
   // 上巻（第1〜13章）
-  { slug: 'environment-setup', title: '開発環境の構築', volume: 1, chapters: [1, 2] },
+  { slug: 'environment-setup', title: '開発環境の構築', volume: 1, chapters: [1, 2, 22] },
   { slug: 'jvm-architecture', title: 'JVMアーキテクチャとバイトコード', volume: 1, chapters: [1, 2], deepDive: true },
-  { slug: 'language-advanced', title: 'オブジェクト指向と言語機能の発展的な内容', volume: 1, chapters: [2, 3, 4, 5, 7, 8, 11, 12, 13, 14] },
+  { slug: 'language-advanced', title: 'オブジェクト指向と言語機能の発展的な内容', volume: 1, chapters: [2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14] },
   { slug: 'programming-paradigms', title: 'プログラミングパラダイム', volume: 1, chapters: [3, 11], deepDive: true },
   { slug: 'software-design-principles', title: 'ソフトウェア設計原則', volume: 1, chapters: [3, 4, 5, 6, 7, 25], deepDive: true },
   { slug: 'theoretical-foundations', title: 'ソフトウェア工学の理論的基盤', volume: 1, chapters: [3, 4, 5, 7, 13, 15, 25] },

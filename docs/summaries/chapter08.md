@@ -5,9 +5,9 @@ sections:
   - key: "本章の学習目標"
     hash: 6f844490
   - key: "列挙型（Enum）"
-    hash: 2247a305
+    hash: d27c451e
   - key: "レコード（Record）"
-    hash: d01e75df
+    hash: 550a0d79
   - key: "EnumとRecordの使い分けと組み合わせ"
     hash: 7b8cd2b1
   - key: "内部クラス（Inner Classes）"
@@ -126,3 +126,4 @@ sections:
 - 2026-11-25: 著者の判断がいらない指摘（抽象語の具体化、読み飛ばしの案内、困る場面から始める導入など）を本文に反映した（docs/analysis/author-voice-points.md の仕分けで「Claude」としたもの）
 - 2026-11-25: 著者が答えた判断（どれを勧めるか）を本文とまとめに反映した（docs/guides/book-defaults.md）
 - 2026-11-25: 著者の経験（Javaのenumの多機能さに驚く学生が多い、Recordでは IDEの候補でgetName()がないことに気付く）を本文に入れた
+- 2026-12-02（付録への参照の点検）: 節「列挙型（Enum）」の末尾に付録K「Enumの高度な活用」、節「レコード（Record）」の末尾に付録J「レコードとデータ指向プログラミング」への案内を足した

@@ -767,6 +767,8 @@ JaCoCo<span class="footnote">JaCoCoは「Java Code Coverage」を縮めた名前
 カバレッジは、テストが通っていない行を見つけるために使い、数字そのものを目標にしません。
 `assertEquals`などで結果を確かめないテストでも、通った行の割合は上がるからです。
 
+JUnitがテストの成功と失敗を何で決めているのか、テストそのものの強さを測るミューテーションテスト、データベースを使う統合テストは、付録U「テスト戦略」で扱います<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/testing-strategies/`</span>。
+
 ## よくあるエラーと対処法
 
 テストの誤りは、テストが成功しているのにバグを見逃している、という形で現れるため気づきにくいものです。本章の内容に関連して出会いやすい誤りは次のとおりです。
