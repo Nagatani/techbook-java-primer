@@ -3,7 +3,7 @@ source: manuscripts/chapter03-oop-basics.md
 summarized: 2026-11-25
 sections:
   - key: "本章の学習目標"
-    hash: d94471d0
+    hash: f5f37d45
   - key: "なぜオブジェクト指向が必要なのか"
     hash: 4315df68
   - key: "オブジェクト指向とは"

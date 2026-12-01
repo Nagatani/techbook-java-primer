@@ -23,7 +23,7 @@ sections:
   - key: "技術選定と実装でよくある失敗"
     hash: 969ec19e
   - key: "まとめ"
-    hash: 43adedfc
+    hash: cf70740f
   - key: "章末演習"
     hash: 1cdd2cd6
 ---

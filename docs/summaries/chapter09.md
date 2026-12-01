@@ -5,7 +5,7 @@ sections:
   - key: "本章の学習目標"
     hash: fc95dcc8
   - key: "なぜコレクションフレームワークが必要か"
-    hash: 33b438b1
+    hash: 6f034a2d
   - key: "コレクションフレームワークの全体像"
     hash: 0588df93
   - key: "List インターフェイス"

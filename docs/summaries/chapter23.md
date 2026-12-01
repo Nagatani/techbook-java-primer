@@ -9,7 +9,7 @@ sections:
   - key: "実行可能JARファイルの作成"
     hash: 0b223b73
   - key: "jpackageによるネイティブアプリケーション化"
-    hash: 5cac3458
+    hash: c9911a66
   - key: "よくあるエラーと対処法"
     hash: fde5e426
   - key: "まとめ"

@@ -7,7 +7,7 @@ sections:
   - key: "基本データ型"
     hash: 52bd3761
   - key: "変数の宣言と初期化"
-    hash: a467af7f
+    hash: c4a53118
   - key: "演算子"
     hash: 81ec0660
   - key: "型変換"
