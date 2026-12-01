@@ -85,9 +85,9 @@ button.addActionListener(new ActionListener() {
 });
 ```
 
-このコード<span class="footnote">GUIアプリケーションで使う例で、`button`はあらかじめ`JButton`として作ってあるものとします。ボタンなどのGUIの部品は第17章で学びます。</span>では、`actionPerformed`という1つのメソッドを実装するためだけに、`new ActionListener() { ... }`という定型的な記述を書かなければならず、冗長でした。
+このコード<span class="footnote">GUIアプリケーションで使う例で、`button`はあらかじめ`JButton`として作ってあるものとします。ボタンなどのGUIの部品は第17章で学びます。</span>では、`actionPerformed`という1つのメソッドを実装するためだけに、`new ActionListener() { ... }`という定型的な記述を書かなければなりません。
+本当に書きたい処理は`IO.println`の1行だけですが、それを囲む定型の行が5行も要ります。
 
-サンプルコード11-2で本当に書きたい処理は`IO.println`の1行だけですが、匿名クラスで書くと、それを囲む定型の行が5行も要ります。
 ラムダ式は、この定型の行を省き、書きたい処理だけを残すために導入されました。
 サンプルコード11-2をラムダ式で書くと、次のように1行になります<span class="footnote">サンプルコード11-2と同じく、`button`はあらかじめ`JButton`として作ってあるものとします。</span>。
 
@@ -155,7 +155,7 @@ public class FunctionalInterfaceExample {
 ラムダ式の外で、あとから`count = 1;`のように代入し直した場合も、ラムダ式で`count`を参照した箇所がエラーになります。
 javacは「ラムダ式から参照されるローカル変数は、finalまたは事実上のfinalである必要があります」と表示します。
 英語の環境では「local variables referenced from a lambda expression must be final or effectively final」です。
-このエラーは、要素の数や合計を数えようとして書いたときによく出ます。
+このエラーは、要素の数を数えたり合計を求めたりしようとしたときによく出ます。
 数を数えたり合計を求めたりするだけなら、拡張for文で書くか、第12章で学ぶStreamの`count()`や`sum()`を使います。
 
 この制限は変数への代入を禁じるもので、変数が指すオブジェクトの中身を変えることは禁じていません。

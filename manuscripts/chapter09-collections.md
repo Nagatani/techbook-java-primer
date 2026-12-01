@@ -405,7 +405,7 @@ String[] fruitArray = fruitList.toArray(new String[0]);
     + 中身が`null`の`Integer`を`int`に変換しようとすると、`NullPointerException`が発生する
 - `==`はオブジェクトが同じかどうかを比べる
     + 2つの`Integer`の値を比べるときは`equals()`を使う。-128〜127の値は同じオブジェクトが使い回されるので`==`でも`true`になることがあり、誤りに気づきにくい
-    + 3つのうち、もっとも多い誤りである。防ぐには、コレクションから取り出した値を`int score = list.get(0);`のように基本型の変数で受けてから比べるか、`Integer`のまま比べるなら`equals()`を使う。`null`が入りうるときは`Objects.equals(a, b)`を使う
+    + 3つのうち、もっとも多い誤りである。防ぐには、コレクションから取り出した値を`int score = list.get(0);`のように基本型の変数で受けてから比べるか、`Integer`のまま`equals()`で比べる。`null`が入りうるときは`Objects.equals(a, b)`を使う
 - `List<Integer>`の`remove(1)`は、値の1ではなく、添え字1の要素を削除する
     + `remove(int index)`と`remove(Object o)`の2つがあり、`int`を渡すと前者が選ばれる。値の1を削除するときは`remove(Integer.valueOf(1))`と書く
 
@@ -456,7 +456,7 @@ public class HashSetExample {
 `String`や`Integer`などの標準のクラスは、この2つのメソッドを内容で比べるようにオーバーライドしているので、そのまま使えます。
 自作のクラスのオブジェクトを入れるときは、`equals()`と`hashCode()`を一貫した形でオーバーライドしないと、同じ内容のオブジェクトが重複して登録されます。
 オーバーライドの書き方は、第5章の節「`Object`クラスのメソッド（toString・equals・hashCode）」を読み直してください。
-自作のクラスを`HashSet`に入れたり`HashMap`のキーにしたりする前に、`equals()`と`hashCode()`が正しく実装されているかを確かめる習慣を付けておきます。
+自作のクラスを`HashSet`に入れる前に、`equals()`と`hashCode()`が正しく実装されているかを確かめる習慣を付けておきます。
 
 ### HashSet vs TreeSet vs LinkedHashSet
 

@@ -319,11 +319,11 @@ public class ResourceApp {
 
 `getResource("/icon.png")`は、クラスパスの直下から`icon.png`を探し、見つからないと`null`を返します。
 `null`をそのまま`ImageIcon`に渡すと`NullPointerException`になるため、`icon.png`はクラスファイルと同じ場所（JARにする場合はJARのなか）に置いてください。
+`icon.png`と、次のJARの作成で使う`manifest.txt`（中身は`Main-Class: ResourceApp`）は、全文と同じディレクトリに用意しています<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/sample-code/chapter23/23-05/`です。</span>。
 
 よくある失敗は、IDEで動かしたときは画像が出るのに、JARにすると出ないというものです。
 `new ImageIcon("src/icon.png")`のようにファイルのパスで読んでいると、IDEではプロジェクトのフォルダーにファイルがあるので読めますが、JARを配った先にはそのファイルがありません。
 JARに入れて配る画像や設定ファイルは、`getResource`でクラスパスから読む書き方にそろえます。
-`icon.png`と、次のJARの作成で使う`manifest.txt`（中身は`Main-Class: ResourceApp`）は、全文と同じディレクトリに用意しています<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/sample-code/chapter23/23-05/`です。</span>。
 
 リソースを含むJARは、次のように作成します。
 
