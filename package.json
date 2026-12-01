@@ -55,7 +55,7 @@
     "@textlint-ja/textlint-rule-preset-ai-writing": "^1.7.0",
     "@vivliostyle/cli": "^11.4.0",
     "@vivliostyle/theme-techbook": "^3.1.0",
-    "glob": "^14.0.4",
+    "glob": "^14.0.6",
     "js-yaml": "^4.3.2",
     "subset-font": "2.8.0",
     "textlint": "^15.8.0",
