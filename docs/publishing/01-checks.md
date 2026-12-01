@@ -10,7 +10,7 @@
 |---|---|---|---|
 | `npm run lint` | 原稿の文章の規約（textlint）。表記ゆれ（`prh-rules.yml`）を含む | 約1分 | 手元だけ |
 | `npm run check:compliance` | `CLAUDE.md`の表記ルール（リストの導入文のコロン、外部URLのリンクなど） | 数秒 | コミット前の検査 |
-| `npm run check:structure` | 章・演習・付録B・用語集・相互参照ガイドの食い違い | 数秒 | 失敗にする |
+| `npm run check:structure` | 章・演習・付録・用語集・相互参照ガイドの食い違い | 数秒 | 失敗にする |
 | `npm run index:check` | 索引と要約（`docs/summaries/`）が原稿に追いついているか | 数秒 | 失敗にする |
 | `npm run check:diagrams` | 図の元データ・画像・原稿の対応、図の文字の大きさ | 数十秒 | 失敗にする |
 | `npm run check:samples` | 本文のコードと全文（`sample-code/`）の一致、コンパイル、実行結果の照合 | 数分 | 抜粋の一致は失敗にする。コンパイルはコードを変えたときだけ。実行は手元だけ |
@@ -18,7 +18,7 @@
 | `npm run check:public-code` | 付録・演習・統合プロジェクトのコードのコンパイルとJUnitのテスト | 数分 | コンパイルはコードを変えたときだけ。テストは手元だけ |
 | `npm run check:code-wrap` | 紙面でコードの行が折り返していないか | 数分 | 手元だけ |
 
-まとめて流すときは`npm run check:local`を使います（`scripts/check-local.sh`）。失敗しても止まらずに最後まで流し、終わりに検査ごとの結果と時間を一覧にします。上の表の検査に加えて、付録Bと本文の主張の検証（`node scripts/check-claims.js`）も流します。全部で20分ほどかかります。
+まとめて流すときは`npm run check:local`を使います（`scripts/check-local.sh`）。失敗しても止まらずに最後まで流し、終わりに検査ごとの結果と時間を一覧にします。上の表の検査に加えて、Deep Diveの付録と本文の主張の検証（`node scripts/check-claims.js`）も流します。全部で20分ほどかかります。
 
 ```bash
 npm run check:local            # すべて

@@ -28,7 +28,7 @@
 | GitHubのリリース | `v*`のタグをpush | リリースの添付ファイル（PDF・EPUB） | タグで決まる | 配布（[07-release.md](07-release.md)） |
 | 入稿用PDF | `npm run build:press` | `output/techbook-java-primer-press-vol1.pdf`・`-vol2.pdf` | release | 印刷所（PDF/X-1a） |
 
-本は上巻（第1〜13章、付録A・B・C・E・I）と下巻（第14〜26章、付録D・E・F・G・H）の2冊に分けています（2026-12-01〜）。PDFとEPUBのコマンドは`scripts/build-volumes.js`で2冊を順に作ります。片方だけを作るときは`npm run build -- --volume 2`のように巻を指定します。巻の定義は`scripts/book-volumes.js`、原稿の出し分けは`scripts/vfm-volume.js`です。
+本は上巻（第1〜13章、付録A〜P）と下巻（第14〜26章、付録P〜W）の2冊に分けています（2026-12-01〜）。PDFとEPUBのコマンドは`scripts/build-volumes.js`で2冊を順に作ります。片方だけを作るときは`npm run build -- --volume 2`のように巻を指定します。巻の定義は`scripts/book-volumes.js`、原稿の出し分けは`scripts/vfm-volume.js`です。
 
 - 章の番号は2冊を通して付ける。下巻のノンブルは第14章を1ページとして数える
 - 表紙と奥付の巻の表示、目次と付録一覧の案内文は、原稿の`class="volume-1"`・`"volume-2"`・`"volume-all"`の要素で出し分ける

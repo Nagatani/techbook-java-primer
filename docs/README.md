@@ -9,7 +9,7 @@
 - 書籍名：Java入門（大学2年生のための実践的プログラミング入門 オブジェクト指向言語 Java）
 - 著者：Hidehiro Nagatani
 - 対象読者：C言語で手続き型プログラミングを学んだ学生
-- 構成：全26章と付録A〜H（付録BはB.01〜B.15）。章タイトルの正は各章ファイル（`manuscripts/chapterXX-*.md`）の1行目
+- 構成：全26章と付録A〜W（上巻に付録A〜P、下巻に付録P〜W。並び・題名・巻の正は`scripts/appendices.js`）。章タイトルの正は各章ファイル（`manuscripts/chapterXX-*.md`）の1行目
 - 対象のJava：Java 25（公開するコードはJava 25でコンパイル・実行できる状態を保つ）
 - 組版：Vivliostyle（設定は`vivliostyle.config.js`、テーマは`theme/my-theme/theme.css`、出力は`output/techbook-java-primer.pdf`）
 
@@ -36,7 +36,7 @@
 | `guides/writing-guidelines-textlint-compliance.md` | 原稿を書く・直すときの文章の規約（必読） |
 | `guides/proofreading-workflow.md` | 校正の手順と注意点 |
 | `guides/code-verification.md` | 公開コードをJava 25で確かめる手順と、見つかった誤りのパターン |
-| `guides/claim-verification.md` | 本文と付録B（Deep Dive）の主張を台帳（claims.yml）と観察用のプログラムで確かめるしくみと手順 |
+| `guides/claim-verification.md` | 本文とDeep Diveの付録の主張を台帳（claims.yml）と観察用のプログラムで確かめるしくみと手順 |
 | `guides/claude-md-compliance-guide.md` | `npm run check:compliance`（pre-commitフックで実行する表記ルールの検査）の内容と使い方 |
 | `guides/bullet-point-usage-guide.md` | 箇条書きにする内容と文章で書く内容の目安 |
 | `guides/code-styling-guide.md` | コードブロックの書き方とビルドで付く見た目 |
@@ -56,7 +56,7 @@ npm run build4web                # Web版を生成する（GitHub Pagesへのデ
 npm run preview                  # プレビュー
 npm run lint                     # textlintで原稿を検査する
 npm run check:compliance         # CLAUDE.mdの表記ルールへの違反を検査する（pre-commitフックでも実行）
-npm run check:structure          # 章・演習・付録B・用語集・相互参照の食い違いを検査する
+npm run check:structure          # 章・演習・付録・用語集・相互参照の食い違いを検査する
 npm run check:samples -- --no-run   # サンプルコードの抜粋の一致とコンパイルを検査する
 npm run check:public-code -- --no-test   # 付録・演習のコードのコンパイルを検査する
 npm run check:diagrams           # 図の元データ・画像・原稿の対応と文字の大きさを検査する

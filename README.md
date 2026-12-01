@@ -24,7 +24,7 @@ git config core.hooksPath scripts/git-hooks
 ```
 
 2行目で、共有のpre-commitフック（`scripts/git-hooks/pre-commit`）を有効にします。
-コミットのたびに、章・演習・付録B・用語集・相互参照ガイドの食い違い（`npm run check:structure`）と、CLAUDE.mdのルール違反を1秒ほどで検査し、問題があればコミットを止めます。
+コミットのたびに、章・演習・付録・用語集・相互参照ガイドの食い違い（`npm run check:structure`）と、CLAUDE.mdのルール違反を1秒ほどで検査し、問題があればコミットを止めます。
 誤検出でコミットが止まった場合は、`--no-verify`で省かずに検査スクリプトを直してください。
 
 pushとプルリクエストでは、GitHub Actions（`.github/workflows/check.yml`）が、構成の食い違い（`check:structure`）に加えて、索引と要約、サンプルコードの抜粋とコンパイル、付録・演習のコードのコンパイル、図の元データと画像の対応を検査します。
