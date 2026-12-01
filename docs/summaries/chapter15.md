@@ -9,7 +9,7 @@ sections:
   - key: "マルチスレッドプログラミングの基礎"
     hash: 9ccb1115
   - key: "共有リソースと同期制御"
-    hash: 567b9c31
+    hash: 276e8f39
   - key: "Executorフレームワークと非同期処理"
     hash: bb17265a
   - key: "スレッド間の協調"
@@ -17,7 +17,7 @@ sections:
   - key: "並列化の効果を確かめる"
     hash: f4a3c98e
   - key: "新しい並行処理のしくみ"
-    hash: 116ebf4c
+    hash: 5df6e85d
   - key: "よくあるエラーと対処法"
     hash: f20876cc
   - key: "まとめ"

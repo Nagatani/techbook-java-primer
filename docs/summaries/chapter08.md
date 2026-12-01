@@ -5,7 +5,7 @@ sections:
   - key: "本章の学習目標"
     hash: 6f844490
   - key: "列挙型（Enum）"
-    hash: e5638de6
+    hash: e38712fa
   - key: "レコード（Record）"
     hash: 386b1172
   - key: "EnumとRecordの使い分けと組み合わせ"

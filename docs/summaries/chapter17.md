@@ -5,9 +5,9 @@ sections:
   - key: "本章の学習目標"
     hash: 0b98b298
   - key: "基本コンポーネントとレイアウト"
-    hash: b96922d3
+    hash: 94b9faef
   - key: "カスタムコンポーネントの作成"
-    hash: fe8d1993
+    hash: 5886f7b0
   - key: "よくあるエラーと対処法"
     hash: 1b66de18
   - key: "まとめ"

@@ -7,7 +7,7 @@ sections:
   - key: "なぜビルドと配布が必要か"
     hash: 89891709
   - key: "実行可能JARファイルの作成"
-    hash: cd2942f6
+    hash: 0b223b73
   - key: "jpackageによるネイティブアプリケーション化"
     hash: 5cac3458
   - key: "よくあるエラーと対処法"

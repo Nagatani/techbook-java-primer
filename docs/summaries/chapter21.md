@@ -3,25 +3,25 @@ source: manuscripts/chapter21-unit-testing.md
 summarized: 2026-11-25
 sections:
   - key: "本章の学習目標"
-    hash: 036d2d5b
+    hash: d53ab300
   - key: "単体テストの基礎"
-    hash: 61d3513b
+    hash: 43508a3d
   - key: "テストの基本形（AAAパターン）"
     hash: 43c92335
   - key: "テストを妨げる「依存関係」"
-    hash: 71dab380
+    hash: fba29a8d
   - key: "疎結合設計（Dependency Injection）"
-    hash: 6ce44f3b
+    hash: c05d8c3b
   - key: "DIによるテスト容易性の向上"
     hash: d1d5f5e7
   - key: "テスト駆動開発（TDD）"
-    hash: 7cf2af48
+    hash: 38bb12fb
   - key: "JUnitによる効率的なテスト"
     hash: c3ef68dc
   - key: "テストのベストプラクティス"
     hash: b592be83
   - key: "継続的インテグレーション（CI）との統合"
-    hash: bc020c20
+    hash: 720bbf71
   - key: "よくあるエラーと対処法"
     hash: d9dd0dfd
   - key: "まとめ"

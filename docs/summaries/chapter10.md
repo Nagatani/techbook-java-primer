@@ -5,7 +5,7 @@ sections:
   - key: "本章の学習目標"
     hash: d89ee813
   - key: "なぜジェネリクスが必要なのか？"
-    hash: 1171e5fd
+    hash: 1cfa58df
   - key: "ジェネリッククラスの作成"
     hash: a0b0c746
   - key: "ジェネリックメソッド"
@@ -19,7 +19,7 @@ sections:
   - key: "よくあるエラーと対処法"
     hash: bc2020c2
   - key: "まとめ"
-    hash: db7f1b49
+    hash: 680b314b
   - key: "章末演習"
     hash: 09ab44ca
 ---

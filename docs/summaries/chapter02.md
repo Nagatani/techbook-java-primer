@@ -21,7 +21,7 @@ sections:
   - key: "メソッド（staticメソッドの基本）"
     hash: fd73f95e
   - key: "文字列処理"
-    hash: 592b2282
+    hash: 17e63055
   - key: "import文の使い方"
     hash: 4e3a1bff
   - key: "よくあるエラーと対処法"

@@ -11,9 +11,9 @@ sections:
   - key: "JDBCのしくみ"
     hash: 5bd52791
   - key: "行を操作する"
-    hash: 8355c272
+    hash: 76897f2f
   - key: "DAOパターン"
-    hash: c5ff02eb
+    hash: c24058dc
   - key: "日付と時刻の列とjava.time"
     hash: e1ed8fb4
   - key: "トランザクション"

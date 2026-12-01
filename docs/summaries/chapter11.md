@@ -5,9 +5,9 @@ sections:
   - key: "本章の学習目標"
     hash: ea86ca41
   - key: "匿名クラスからラムダ式へ"
-    hash: 387038ef
+    hash: 726a0598
   - key: "関数型インターフェイス"
-    hash: 3ecd1cb3
+    hash: e4f80135
   - key: "メソッド参照"
     hash: 596c3c46
   - key: "ラムダ式の応用例"

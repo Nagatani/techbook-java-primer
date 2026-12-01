@@ -7,9 +7,9 @@ sections:
   - key: "なぜ継承とポリモーフィズムが必要なのか"
     hash: d5ee7496
   - key: "継承の基本"
-    hash: 46f38f88
+    hash: de17617e
   - key: "メソッドのオーバーライド"
-    hash: 98f95758
+    hash: e3af19c4
   - key: "ポリモーフィズム（多態性）"
     hash: 4dc6c2c5
   - key: "`instanceof`演算子とキャスト"
@@ -17,7 +17,7 @@ sections:
   - key: "`Object`クラスのメソッド（toString・equals・hashCode）"
     hash: 9c890707
   - key: "実践的な継承設計パターン"
-    hash: 9a4b270d
+    hash: 514ef10c
   - key: "よくあるエラーと対処法"
     hash: fb101c28
   - key: "まとめ"

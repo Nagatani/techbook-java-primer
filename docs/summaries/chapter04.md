@@ -3,7 +3,7 @@ source: manuscripts/chapter04-classes-and-instances.md
 summarized: 2026-11-25
 sections:
   - key: "本章の学習目標"
-    hash: 8427b7c8
+    hash: 1e59b1d6
   - key: "なぜカプセル化が重要なのか"
     hash: 1c758954
   - key: "カプセル化とアクセス制御"
@@ -11,11 +11,11 @@ sections:
   - key: "実践的なクラス設計例"
     hash: 8864772e
   - key: "パッケージシステムとクラスの組織化"
-    hash: ece4291b
+    hash: 596f0da9
   - key: "コンストラクターとthisキーワード"
     hash: e0730869
   - key: "設計上やってしまいやすい問題とその解決方法"
-    hash: 8aaa04da
+    hash: 23f2ecac
   - key: "よくあるエラーと対処法"
     hash: b2cbaf0f
   - key: "まとめ"

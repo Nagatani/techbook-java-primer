@@ -11,7 +11,7 @@ sections:
   - key: "検査例外と非検査例外"
     hash: 3daed962
   - key: "独自例外と例外の連鎖"
-    hash: 3e9683b3
+    hash: 5ce844df
   - key: "実践的な例外処理パターン"
     hash: 04833345
   - key: "リソース管理の実践例"

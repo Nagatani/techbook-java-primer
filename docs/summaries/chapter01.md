@@ -17,7 +17,7 @@ sections:
   - key: "開発環境の準備"
     hash: d6e80254
   - key: "最初のJavaプログラム"
-    hash: e26d33ce
+    hash: b5d6f954
   - key: "Javaプログラムの基本構文"
     hash: f15fdec4
   - key: "標準入出力を扱うサンプルを動かしてみよう"

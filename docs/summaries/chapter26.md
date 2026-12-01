@@ -3,7 +3,7 @@ source: manuscripts/chapter26-integrated-project-technology.md
 summarized: 2026-11-25
 sections:
   - key: "本章の学習目標"
-    hash: e75514fd
+    hash: d8e2bb16
   - key: "技術を選ぶ前に考えること"
     hash: f292b8f5
   - key: "事例1：データをどこに保存するか"
@@ -13,7 +13,7 @@ sections:
   - key: "事例3：画面を何で作るか"
     hash: fa299c50
   - key: "事例4：ログを何で出すか"
-    hash: 46c81927
+    hash: 5f5e963e
   - key: "事例5：テストに何を使うか"
     hash: 80bc8612
   - key: "初版から改善版へ移す"
@@ -23,7 +23,7 @@ sections:
   - key: "技術選定と実装でよくある失敗"
     hash: 969ec19e
   - key: "まとめ"
-    hash: 4b2504b4
+    hash: 43adedfc
   - key: "章末演習"
     hash: 1cdd2cd6
 ---

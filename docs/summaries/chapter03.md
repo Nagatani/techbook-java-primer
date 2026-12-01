@@ -3,15 +3,15 @@ source: manuscripts/chapter03-oop-basics.md
 summarized: 2026-11-25
 sections:
   - key: "本章の学習目標"
-    hash: c41c417f
+    hash: d94471d0
   - key: "なぜオブジェクト指向が必要なのか"
-    hash: 89c84ec7
+    hash: 4315df68
   - key: "オブジェクト指向とは"
     hash: 4477aaac
   - key: "オブジェクト指向の重要な用語と概念"
-    hash: e31e833a
+    hash: fa7412c2
   - key: "オブジェクト指向の基本概念を実際のコードで理解する"
-    hash: 154c822e
+    hash: 5b6cb142
   - key: "クラスの構成要素"
     hash: 9b09202c
   - key: "クラスからオブジェクトを作る"
@@ -19,7 +19,7 @@ sections:
   - key: "アクセス修飾子：publicとprivate"
     hash: 81d97a08
   - key: "static：クラスに属するメンバー"
-    hash: 8c1f455c
+    hash: 11222b57
   - key: "オブジェクトの配列"
     hash: 88f5c4d4
   - key: "実用的なクラス設計例"

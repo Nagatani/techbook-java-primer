@@ -3,15 +3,15 @@ source: manuscripts/chapter22-documentation-and-libraries.md
 summarized: 2026-11-25
 sections:
   - key: "本章の学習目標"
-    hash: 8b4fe2fb
+    hash: 487219df
   - key: "Javadocによるドキュメント"
     hash: 22240488
   - key: "外部ライブラリの利用"
-    hash: 308e0392
+    hash: 82db1c36
   - key: "よくあるエラーと対処法"
     hash: ec81e6ec
   - key: "まとめ"
-    hash: 6dffdadd
+    hash: 8aa1c8e5
   - key: "章末演習"
     hash: b5c5207d
 ---
