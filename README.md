@@ -34,23 +34,25 @@ pushとプルリクエストでは、GitHub Actions（`.github/workflows/check.y
 ## ビルドコマンド
 
 ### build
-PDF形式で書籍を生成します。Webで配布するALPHA版（表紙に「ALPHA VERSION」、奥付にビルドした日付）になります。出力先: `output/techbook-java-primer.pdf`
+PDF形式で書籍を生成します。Webで配布するALPHA版（表紙に「ALPHA VERSION」、奥付にビルドした日付）になります。出力先: `output/techbook-java-primer-vol1.pdf`（上巻）・`output/techbook-java-primer-vol2.pdf`（下巻）
 
 ```
 npm run build
 ```
 
 ### build:release
-出版する正規版（電子版・オンデマンド印刷）のPDFを生成します。表紙のALPHA版の表示を外し、奥付を発行日の形にします。出力先: `output/techbook-java-primer-release.pdf`
+出版する正規版（電子版・オンデマンド印刷）のPDFを生成します。表紙のALPHA版の表示を外し、奥付を発行日の形にします。出力先: `output/techbook-java-primer-release-vol1.pdf`・`-vol2.pdf`
 
 ```
 npm run build:release
 ```
 
+本は上巻（第1〜13章）と下巻（第14〜26章）の2冊に分けており、PDFとEPUBのコマンドは2冊を順に作ります（`scripts/build-volumes.js`）。片方だけを作るときは`npm run build -- --volume 2`のように指定します。巻ごとの章と付録は`scripts/book-volumes.js`にあります。
+
 版は環境変数`BOOK_EDITION`（`alpha`か`release`）で選びます。原稿の中で片方の版だけに出す要素には`class="edition-alpha"`か`class="edition-release"`を付けます（`scripts/vfm-edition.js`）。
 
 ### build:kdp
-Amazon KDPのペーパーバック（オンデマンド印刷）に入稿する本文のPDFを、正規版で生成します。出力先: `output/techbook-java-primer-kdp.pdf`
+Amazon KDPのペーパーバック（オンデマンド印刷）に入稿する本文のPDFを、正規版で生成します。出力先: `output/techbook-java-primer-kdp-vol1.pdf`・`-vol2.pdf`
 
 ```
 npm run build:kdp
@@ -60,14 +62,14 @@ KDPの入稿条件に合わせて、通常のPDFと次の点を変えていま�
 
 - 1ページ目を紺の表紙から白地の本扉にする。表紙はKDPに別のファイルで入稿する
 - 裁ち落としなし、トンボなしで、判型はB5（176×250mm）のまま。KDPでは判型を「カスタム」で176×250mmと指定する
-- のどを24mm、小口を18mmにする。KDPはのどの最小値をページ数で決めており、701〜828ページでは22.3mm。本文の幅は通常のPDFと同じ
+- のどを21mm、小口を14mmにする。KDPはのどの最小値をページ数で決めており、301〜500ページでは15.9mm、501〜700ページでは19.1mm。本文の幅は通常のPDFと同じ
 - 上端の柱を紙の端から8mmまで下げる（KDPは文字を端から6.4mm以上離すことを求める）
 
 カラーの紙面ですが、KDPのカラー印刷はページ数の上限が白黒より小さいため、白黒印刷での入稿を想定しています（色はグレーで刷られます）。
 ページ数がKDPの区切り（700ページなど）をまたいで変わったら、のどの幅を見直してください。
 
 ### build:epub
-電子書籍（Kindleなど）のEPUBを、正規版で生成します。出力先: `output/techbook-java-primer.epub`
+電子書籍（Kindleなど）のEPUBを、正規版で生成します。出力先: `output/techbook-java-primer-vol1.epub`・`-vol2.epub`
 
 ```
 npm run build:epub
@@ -83,7 +85,7 @@ KDPの電子書籍にはこのEPUBをそのまま入稿できます。リーダ�
 入稿の前に、AmazonのKindle Previewerで開いて見え方を確かめてください。
 
 ### build:press
-入稿用に、正規版をトンボと塗り足し（3mm）付きのPDF/X-1aで生成します（Dockerが必要）。出力先: `output/techbook-java-primer-press.pdf`
+入稿用に、正規版をトンボと塗り足し（3mm）付きのPDF/X-1aで生成します（Dockerが必要）。出力先: `output/techbook-java-primer-press-vol1.pdf`・`-vol2.pdf`
 
 ```
 npm run build:press
@@ -92,14 +94,14 @@ npm run build:press
 トンボだけを付けたい場合などは、`npm run build -- --crop-marks --bleed 3mm`のように、`--`の後ろにVivliostyleのオプションを渡せます。
 
 ### build4web
-Web公開用にHTML形式で生成します。出力先: `dist/`
+Web公開用にHTML形式で生成します。Web版は上巻と下巻を合わせた1冊です。出力先: `dist/`
 
 ```
 npm run build4web
 ```
 
 ### preview
-ローカルプレビューサーバーを起動します。http://localhost:13000 で閲覧可能
+ローカルプレビューサーバーを起動します。http://localhost:13000 で閲覧可能。上下巻を合わせた1冊を表示し、`BOOK_VOLUME=1 npm run preview`で上巻だけを表示します
 
 ```
 npm run preview

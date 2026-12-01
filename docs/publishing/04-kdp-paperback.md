@@ -5,7 +5,7 @@ KDP（Kindle ダイレクト・パブリッシング）のペーパーバック�
 ## 本文のPDFを作る
 
 ```bash
-npm run build:kdp   # → output/techbook-java-primer-kdp.pdf
+npm run build:kdp   # → output/techbook-java-primer-kdp-vol1.pdf・-vol2.pdf（上巻・下巻）
 ```
 
 正規版の組版に、KDP向けの次の変更を加えたPDFができます。
@@ -21,7 +21,7 @@ npm run build:kdp   # → output/techbook-java-primer-kdp.pdf
 
 1. ページ数を確かめる
     ```bash
-    mdls -name kMDItemNumberOfPages output/techbook-java-primer-kdp.pdf
+    mdls -name kMDItemNumberOfPages output/techbook-java-primer-kdp-vol1.pdf output/techbook-java-primer-kdp-vol2.pdf
     ```
 2. ページ数が下の表のどの区切りに入るかを見て、のどの幅が足りているか確かめる
 3. 1ページ目が白地の本扉で、紺の地や模様が出ていない
@@ -39,7 +39,7 @@ npm run build:kdp   # → output/techbook-java-primer-kdp.pdf
 
 - 小口・天・地は、裁ち落としなしで6.4mm（0.25インチ）以上
 - 白黒印刷のページ数の上限は828ページ。これを超えるとKDPのペーパーバックでは出せない
-- いまの設定（のど21mm）は501〜700ページに合わせてある（2026-12-01に版面を広げ、ALPHA版で617ページになった）。701ページを超えたら22.3mm以上に広げる。500ページ以下になってものどが広すぎるだけで入稿はできる
+- いまの設定（のど21mm）は501〜700ページに合わせて決めた。2026-12-01に上下巻に分け、ALPHA版で上巻364ページ・下巻264ページになったので、条件（15.9mm・12.7mm）より広い。のどが広すぎるだけで入稿はでき、厚い本は綴じ側が開きにくいので、このままにしている。701ページを超えたら22.3mm以上に広げる
 
 のどの幅を変えるときは、`kdp-theme.css`ののどと小口を同じだけ逆向きに動かし、本文の幅（141mm）を変えないようにします。本文の幅が変わると、コードの1行に入る桁数が変わります（`check:code-wrap`は余裕を見て73桁で検査しています）。
 
@@ -84,7 +84,7 @@ KDPの本棚で「ペーパーバック」を新しく作り、次のように�
     + 判型は「別の判型を選ぶ」から176×250mm（6.93×9.84インチ）
     + 裁ち落としは「なし」
     + 表紙の仕上げは光沢かマットを選ぶ
-    + 原稿に`output/techbook-java-primer-kdp.pdf`、表紙に表紙のPDFをアップロードする
+    + 上巻と下巻は別の本として登録する。原稿に`output/techbook-java-primer-kdp-vol1.pdf`（下巻は`-vol2.pdf`）、表紙にその巻の表紙のPDFをアップロードする
 3. プレビュー
     + 「本のプレビューアーを起動」で、KDPが検出した問題（余白の不足、解像度の低い画像、文字が埋め込まれていないフォント）の一覧を見る。問題が出たら、その一覧のページ番号のところを本文のPDFで確かめて直す
     + 見開きで数か所をめくり、のどの余白と柱を見る

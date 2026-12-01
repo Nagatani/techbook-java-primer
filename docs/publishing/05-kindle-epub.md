@@ -5,10 +5,10 @@
 ## 作る
 
 ```bash
-npm run build:epub   # → output/techbook-java-primer.epub
+npm run build:epub   # → output/techbook-java-primer-vol1.epub・-vol2.epub（上巻・下巻）
 ```
 
-次の順に処理が進みます。
+巻ごとに、次の順に処理が進みます（`scripts/build-volumes.js`）。
 
 1. `npm run mermaid:convert`で図のSVGを作り直す
 2. `scripts/epub-assets.js`が、表紙の画像と図のPNGを`manuscripts/images/epub/`に作る（リポジトリには入れない）。あわせて作業用のディレクトリ`.vivliostyle-epub/`を空にする
@@ -31,12 +31,13 @@ epubcheckは、EPUBが規格どおりかを検査するW3Cの公式のツール�
 
 ```bash
 brew install epubcheck                        # 初回だけ（Javaが必要）
-epubcheck output/techbook-java-primer.epub
+epubcheck output/techbook-java-primer-vol1.epub
+epubcheck output/techbook-java-primer-vol2.epub
 ```
 
 `No errors or warnings detected.`と出れば合格です。エラーが出たら、表示されたファイル名（`chapter05-....xhtml`など）と行番号から原因を探します。原因が原稿のHTMLの書き方ならそこを直し、ビルドの処理（`scripts/vfm-*.js`）ならClaudeに表示をそのまま渡して直してもらってください。
 
-2026-11-24に初めてepubcheck（5.x、EPUB 3.4のルール）を通しました。Markdownで揃えを指定した表のセルに付く`align`属性（EPUB 3では使えない）が97件のエラーになったので、`scripts/vfm-epub.js`で`style="text-align: …"`に置き換えるようにし、エラーと警告は0件になりました。2026-12-01に、本文を直したあとの正規版とALPHA版（`BOOK_EDITION=alpha`）をEPUBCheck 5.4.0で検証し、どちらも致命的エラー・エラー・警告・情報が0件でした。
+2026-11-24に初めてepubcheck（5.x、EPUB 3.4のルール）を通しました。Markdownで揃えを指定した表のセルに付く`align`属性（EPUB 3では使えない）が97件のエラーになったので、`scripts/vfm-epub.js`で`style="text-align: …"`に置き換えるようにし、エラーと警告は0件になりました。2026-12-01に、本文を直したあとの正規版とALPHA版（`BOOK_EDITION=alpha`）をEPUBCheck 5.4.0で検証し、どちらも致命的エラー・エラー・警告・情報が0件でした。同じ日に上下巻に分けたALPHA版の2冊も、EPUBCheck 5.4.0で0件でした。
 
 ### 2. Kindle Previewerで見る
 
@@ -73,7 +74,7 @@ Kindle Previewer 3（Amazonの無料のアプリ。「Kindle Previewer」で検�
 KindleでないEPUBリーダーでも見ておくと、規格どおりに作れているかの目安になります。macOSならブックで開けます。
 
 ```bash
-open -a Books output/techbook-java-primer.epub
+open -a Books output/techbook-java-primer-vol1.epub
 ```
 
 ## KDPに入稿する
@@ -84,7 +85,7 @@ KDPの本棚で「Kindle電子書籍」を新しく作り、次のように設�
     + 書名・著者名・内容紹介・キーワード・カテゴリーを入れる（ペーパーバックと同じ本として紐づけるなら、同じ書名と著者名にする）
 2. コンテンツ
     + DRM（コピーの防止）を付けるか選ぶ。後から変えられない
-    + 原稿に`output/techbook-java-primer.epub`をアップロードする
+    + 上巻と下巻は別の本として登録し、原稿にその巻のEPUB（`output/techbook-java-primer-vol1.epub`・`-vol2.epub`）をアップロードする
     + 表紙に`manuscripts/images/epub/cover.jpg`をアップロードする（`npm run build:epub`のたびに作り直される。KDPは高さ2560pxを推奨している）
     + 電子書籍にISBNは要らない
 3. プレビュー
@@ -103,7 +104,7 @@ KDPの本棚で「Kindle電子書籍」を新しく作り、次のように設�
 | 症状 | 原因と対処 |
 |---|---|
 | 図の文字が出ない | 図がPNGに置き換わっていない。原稿で図を`images/diagrams/*.svg`の形で参照しているか確かめる |
-| 前のビルドで消したファイルがEPUBに入っている | `.vivliostyle-epub/`が空にされていない。`npm run build:epub`を使い、`npx vivliostyle build`を直接呼ばない |
+| 前のビルドで消したファイルがEPUBに入っている | `.vivliostyle-epub/`が空にされていない。`npm run build:epub`を使い、`npx vivliostyle build`を直接呼ばない（巻ごとに空にする） |
 | 表紙がリーダーの一覧に出ない | `vivliostyle.config.js`の`cover.src`が`manuscripts/`から見たパスになっているか確かめる |
 | 紙面用のCSSを直したのにEPUBが変わらない | EPUBは`theme/epub-theme.css`だけを使う。EPUBの見た目はこのファイルで直す |
 

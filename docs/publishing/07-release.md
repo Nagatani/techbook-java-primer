@@ -35,12 +35,12 @@ npm run build:release                      # 奥付のページを目で確か�
 
 ## GitHubのリリースでPDFとEPUBを配る
 
-`v`で始まるタグをpushすると、GitHub Actions（`.github/workflows/release.yml`）がPDFとEPUBを作り、GitHubのリリースに添付します（2026-11-26〜、6分ほど）。タグの名前で版が決まります。
+`v`で始まるタグをpushすると、GitHub Actions（`.github/workflows/release.yml`）が上巻・下巻のPDFとEPUBを作り、GitHubのリリースに添付します（2026-11-26〜。2026-12-01から2冊分の4ファイル）。タグの名前で版が決まります。
 
 | タグの例 | 作る版 | リリースの扱い | 添付するファイル |
 |---|---|---|---|
-| `v0.9.0-alpha.1`（「-」を含む） | ALPHA版 | プレリリース | `techbook-java-primer-v0.9.0-alpha.1.pdf`・`.epub` |
-| `v1.0.0`（「-」を含まない） | 正規版 | リリース | `techbook-java-primer-v1.0.0.pdf`・`.epub` |
+| `v0.9.0-alpha.1`（「-」を含む） | ALPHA版 | プレリリース | `techbook-java-primer-v0.9.0-alpha.1-vol1.pdf`・`-vol1.epub`・`-vol2.pdf`・`-vol2.epub` |
+| `v1.0.0`（「-」を含まない） | 正規版 | リリース | `techbook-java-primer-v1.0.0-vol1.pdf`・`-vol1.epub`・`-vol2.pdf`・`-vol2.epub` |
 
 リリースは公開されるので、だれでもファイルを取得できます。正規版を有料で出す場合に正規版のファイルを配ってよいかは、出版の前に決めてください。決まるまでは「-」を含むタグ（ALPHA版）だけを使います。
 

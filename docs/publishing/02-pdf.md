@@ -5,17 +5,19 @@
 ## 作る
 
 ```bash
-npm run build           # ALPHA版 → output/techbook-java-primer.pdf
-npm run build:release   # 正規版  → output/techbook-java-primer-release.pdf
+npm run build           # ALPHA版 → output/techbook-java-primer-vol1.pdf・-vol2.pdf
+npm run build:release   # 正規版  → output/techbook-java-primer-release-vol1.pdf・-vol2.pdf
+npm run build -- --volume 2   # 下巻だけ
 ```
 
-どちらも最初に`npm run mermaid:convert`が動き、図の元データ（`docs/diagrams/*.mmd`）からSVGを作り直します。ビルドには数分かかります。
+どちらも最初に`npm run mermaid:convert`が動き、図の元データ（`docs/diagrams/*.mmd`）からSVGを作り直します。上巻と下巻を順に作り、ビルドには数分かかります。
 
 ブラウザーで1ページずつ見ながら直したいときは、プレビューを使います。
 
 ```bash
-npm run preview           # ALPHA版
+npm run preview           # ALPHA版（上下巻を合わせた1冊）
 npm run preview:release   # 正規版
+BOOK_VOLUME=1 npm run preview   # 上巻だけ（表紙・目次・索引を上巻の形で見る）
 ```
 
 ## ページ数を確かめる
@@ -23,10 +25,10 @@ npm run preview:release   # 正規版
 macOSでは次のコマンドでページ数を表示できます。
 
 ```bash
-mdls -name kMDItemNumberOfPages output/techbook-java-primer-release.pdf
+mdls -name kMDItemNumberOfPages output/techbook-java-primer-release-vol1.pdf output/techbook-java-primer-release-vol2.pdf
 ```
 
-2026-11-18の時点で、KDPの本文PDFは766ページです（ALPHA版・正規版もほぼ同じ）。ページ数はKDPののどの幅、背幅、印刷の費用に関わるので、出版の前に必ず確かめます。
+2026-12-01の時点で、ALPHA版は上巻364ページ、下巻264ページです（版面を詰めて上下巻に分けた。合わせた1冊なら617ページ）。ページ数はKDPののどの幅、背幅、印刷の費用に関わるので、出版の前に必ず確かめます。
 
 ## 紙面を目で確かめる
 

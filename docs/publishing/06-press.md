@@ -10,13 +10,13 @@ DockerのDesktopを起動しておきます。PDF/X-1aへの変換はVivliostyle
 
 ```bash
 docker info > /dev/null && echo "Docker OK"   # Dockerが動いているか
-npm run build:press                           # → output/techbook-java-primer-press.pdf
+npm run build:press                           # → output/techbook-java-primer-press-vol1.pdf・-vol2.pdf
 ```
 
 トンボや塗り足しの幅を変えたいときは、`package.json`の`build:press`の`--bleed 3mm`などを変えるか、次のように直接オプションを渡します。
 
 ```bash
-BOOK_EDITION=release npx vivliostyle build --crop-marks --bleed 5mm --preflight press-ready -o output/techbook-java-primer-press.pdf
+BOOK_EDITION=release node scripts/build-volumes.js -- --crop-marks --bleed 5mm --preflight press-ready -o output/techbook-java-primer-press-vol{vol}.pdf
 ```
 
 ## 確かめる
@@ -44,7 +44,7 @@ BOOK_EDITION=release npx vivliostyle build --crop-marks --bleed 5mm --preflight 
 | 塗り足し | 3mm | `package.json`の`build:press`の`--bleed` |
 | 形式 | PDF/X-1a | `--preflight`の指定（`press-ready`はPDF/X-1a） |
 | 表紙 | 本文のPDFの1ページ目に入っている | 表紙を別のファイルで求められたら、本文から表紙を外す設定が要る（KDP向けの`build:kdp`のように、Claudeに依頼して加える） |
-| 総ページ数 | 約766ページ | 16の倍数や4の倍数を求められたら、白紙のページを足すか内容で調整する |
+| 総ページ数 | 上巻約364ページ、下巻約264ページ（2026-12-01） | 16の倍数や4の倍数を求められたら、白紙のページを足すか内容で調整する |
 | のどの余白 | 通常の組版（綴じ方によっては足りない） | 無線綴じで厚い本はのどが見えにくくなる。KDP向けの`kdp-theme.css`のような広げ方を検討する |
 
 ---

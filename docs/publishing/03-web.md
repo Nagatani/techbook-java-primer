@@ -7,7 +7,7 @@ ALPHA版をHTMLにしてGitHub Pagesで公開しています。公開は自動�
 mainへpushすると、GitHub Actionsの`.github/workflows/deploy.yml`が次のことを行います。本の中身にかかわるファイル（`manuscripts/`・`theme/`・`scripts/`・`docs/diagrams/`・`vivliostyle.config.js`・`package.json`・`package-lock.json`）を変えたときだけ動きます（2026-11-26〜）。それ以外の変更のあとに公開し直したいときは、「Actions」タブの「Deploy Vivliostyle to GitHub Pages」から「Run workflow」で動かします。
 
 1. `npm ci`で依存を入れる
-2. `npm run build4web`でALPHA版をHTMLにする（出力先は`dist/`）
+2. `npm run build4web`でALPHA版をHTMLにする（出力先は`dist/`）。PDFとEPUBは上巻・下巻に分けているが、Web版は2冊を合わせた1冊にする（`BOOK_VOLUME=all`）
 3. `dist/`をGitHub Pagesに公開する
 
 Web版は常にALPHA版です。正規版をWebで公開するしくみはありません。正規版を出版した後もWeb版を続けるかどうかは、[07-release.md](07-release.md)の「出版の前に決めること」で決めます。

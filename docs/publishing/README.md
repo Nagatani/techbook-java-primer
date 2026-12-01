@@ -20,13 +20,20 @@
 
 | 出力 | コマンド | 出力先 | 版 | 用途 |
 |---|---|---|---|---|
-| ALPHA版のPDF | `npm run build` | `output/techbook-java-primer.pdf` | alpha | Webでの無料配布 |
-| Web版（HTML） | `npm run build4web` | `dist/` | alpha | GitHub Pages（mainへのpushで自動公開） |
-| 正規版のPDF | `npm run build:release` | `output/techbook-java-primer-release.pdf` | release | 電子版のPDF、確認用 |
-| KDPの本文PDF | `npm run build:kdp` | `output/techbook-java-primer-kdp.pdf` | release | KDPのペーパーバック |
-| EPUB | `npm run build:epub` | `output/techbook-java-primer.epub` | release（`BOOK_EDITION=alpha`でALPHA版） | Kindleなどの電子書籍 |
+| ALPHA版のPDF | `npm run build` | `output/techbook-java-primer-vol1.pdf`・`-vol2.pdf` | alpha | Webでの無料配布 |
+| Web版（HTML） | `npm run build4web` | `dist/` | alpha | GitHub Pages（mainへのpushで自動公開）。上下巻を合わせた1冊 |
+| 正規版のPDF | `npm run build:release` | `output/techbook-java-primer-release-vol1.pdf`・`-vol2.pdf` | release | 電子版のPDF、確認用 |
+| KDPの本文PDF | `npm run build:kdp` | `output/techbook-java-primer-kdp-vol1.pdf`・`-vol2.pdf` | release | KDPのペーパーバック |
+| EPUB | `npm run build:epub` | `output/techbook-java-primer-vol1.epub`・`-vol2.epub` | release（`BOOK_EDITION=alpha`でALPHA版） | Kindleなどの電子書籍 |
 | GitHubのリリース | `v*`のタグをpush | リリースの添付ファイル（PDF・EPUB） | タグで決まる | 配布（[07-release.md](07-release.md)） |
-| 入稿用PDF | `npm run build:press` | `output/techbook-java-primer-press.pdf` | release | 印刷所（PDF/X-1a） |
+| 入稿用PDF | `npm run build:press` | `output/techbook-java-primer-press-vol1.pdf`・`-vol2.pdf` | release | 印刷所（PDF/X-1a） |
+
+本は上巻（第1〜13章、付録A・B・C・E・I）と下巻（第14〜26章、付録D・E・F・G・H）の2冊に分けています（2026-12-01〜）。PDFとEPUBのコマンドは`scripts/build-volumes.js`で2冊を順に作ります。片方だけを作るときは`npm run build -- --volume 2`のように巻を指定します。巻の定義は`scripts/book-volumes.js`、原稿の出し分けは`scripts/vfm-volume.js`です。
+
+- 章の番号は2冊を通して付ける。下巻のノンブルは第14章を1ページとして数える
+- 表紙と奥付の巻の表示、目次と付録一覧の案内文は、原稿の`class="volume-1"`・`"volume-2"`・`"volume-all"`の要素で出し分ける
+- 目次・索引・相互参照ガイドからは、その巻にない章と付録を自動で取り除く。ほかの巻の原稿へのリンクは文字だけにする
+- Web版とプレビューは、2冊を合わせた1冊（`BOOK_VOLUME=all`、既定）で作る。片方の巻をプレビューするときは`BOOK_VOLUME=1 npm run preview`
 
 版（`BOOK_EDITION`）によって変わるのは次の3か所です。
 
