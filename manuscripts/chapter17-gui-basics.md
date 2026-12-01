@@ -795,21 +795,22 @@ Swingはこの依頼を受けて、EDT上で`paintComponent()`を呼び出して
 ## よくあるエラーと対処法
 
 GUIプログラムでは、例外が発生するよりも、画面が思ったとおりに表示されないという形で問題が現れることがほとんどです。本章の内容に関連して出会いやすい問題は次のとおりです。
+最初の4項目は、講義でつまずく人がとくに多いものです。
 
-- コンポーネントが表示されない
-    + `setVisible(true)`のあとにコンポーネントを追加した場合は、`revalidate()`と`repaint()`を呼ぶ
 - BorderLayoutでコンポーネントが重なる
     + 同じ領域に複数のコンポーネントを追加すると、最後のものだけが表示される
 - JLabelの背景色が反映されない
     + JLabelは既定で透明なので、`setOpaque(true)`で不透明にしてから背景色を指定する
-- JTextFieldが編集できない
-    + `setEditable(false)`や`setEnabled(false)`になっていないかを確かめる
 - イベントディスパッチスレッド（EDT）以外からの画面の更新
     + Swingのコンポーネントは、`SwingUtilities.invokeLater()`を使ってEDTから操作する
-- コンポーネントのサイズが意図どおりにならない
-    + `JTextArea`の行数の指定や、レイアウトマネージャーごとのサイズの扱いを確かめる
 - 独自の描画で画面がちらつく
     + `JFrame`の`paint()`をオーバーライドして描いたり、`getGraphics()`で得た`Graphics`に直接描いたりすると、Swingのダブルバッファリングが働かない。描画は`JPanel`の`paintComponent()`に書き、描き直すときは`repaint()`を呼ぶ
+- コンポーネントが表示されない
+    + `setVisible(true)`のあとにコンポーネントを追加した場合は、`revalidate()`と`repaint()`を呼ぶ
+- JTextFieldが編集できない
+    + `setEditable(false)`や`setEnabled(false)`になっていないかを確かめる
+- コンポーネントのサイズが意図どおりにならない
+    + `JTextArea`の行数の指定や、レイアウトマネージャーごとのサイズの扱いを確かめる
 
 問題のあるコードと修正したコード、コンポーネントの境界やEDTを確かめるデバッグのヒントは、GitHubリポジトリにまとめています。<br>
 `https://github.com/Nagatani/techbook-java-primer/blob/main/appendix/e-common-errors/chapters/chapter17.md`
