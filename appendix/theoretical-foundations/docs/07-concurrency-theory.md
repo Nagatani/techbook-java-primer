@@ -96,7 +96,7 @@ Aの更新がBの書き込みで上書きされて消えたので、この現象
 
 ### 実行して確かめる
 
-`appendix/c-theoretical-foundations/`で次のように実行します。
+`appendix/theoretical-foundations/`で次のように実行します。
 
 ```bash
 javac -d out $(find src -name '*.java')
@@ -565,9 +565,9 @@ public int increment() {
     + 並列ストリーム。ラムダ式のなかで共有の変数を書き換えると、競合状態になる
 - 第18章「基本的なイベント処理」
     + イベントディスパッチスレッド（EDT）。GUIの部品を1つのスレッドに閉じ込めて競合を避ける設計
-- 付録B.14「Javaメモリモデル」
+- 付録R「Javaメモリモデル」
     + happens-before関係と、メモリモデルの実装の詳細
-- 付録B.05「不変性の設計パターン」
+- 付録H「不変性の設計パターン」
     + 不変オブジェクトの設計
 
 ## 参考文献

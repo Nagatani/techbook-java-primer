@@ -1,4 +1,4 @@
-# 付録B.03の主張と、その確かめ方
+# 付録Eの主張と、その確かめ方
 # npm run check:deep-dive -- b03 で検証する（書き方は docs/guides/claim-verification.md）
 jdk: 25
 

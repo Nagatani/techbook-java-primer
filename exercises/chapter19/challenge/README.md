@@ -1,6 +1,6 @@
 # 第19章 チャレンジ課題
 
-参考：この課題で使う`TransferHandler`と`PropertyChangeSupport`は、本文では要点だけを説明しています。まとまったコード例は付録F「Swingの発展的な機能」（`appendix/f-swing-advanced/`）にあります。
+参考：この課題で使う`TransferHandler`と`PropertyChangeSupport`は、本文では要点だけを説明しています。まとまったコード例は付録T「Swingの発展的な機能」（`appendix/swing-advanced/`）にあります。
 
 ## 学習目標
 

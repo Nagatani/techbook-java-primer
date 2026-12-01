@@ -48,7 +48,7 @@ java Exercise01_HelloWorld
 java Exercise01_HelloWorld.java
 ```
 
-開発環境の準備は付録A（`appendix/a-environment-setup/`）を参照してください。
+開発環境の準備は付録A（`appendix/environment-setup/`）を参照してください。
 
 ## 学習の進め方
 

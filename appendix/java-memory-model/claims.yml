@@ -1,4 +1,4 @@
-# 付録B.14の主張と、その確かめ方
+# 付録Rの主張と、その確かめ方
 # npm run check:deep-dive -- b14 で検証する（書き方は docs/guides/claim-verification.md）
 jdk: 25
 

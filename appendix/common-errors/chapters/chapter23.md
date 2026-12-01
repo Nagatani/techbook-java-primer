@@ -65,7 +65,7 @@ Caused by: java.lang.ClassNotFoundException: com.google.gson.Gson
 
 - マニフェストに`Class-Path: lib/gson-2.15.0.jar`のように書き、JARの横の`lib`ディレクトリにライブラリを置いて配る（第23章の「外部ライブラリを使うアプリケーションのJAR」）
 - `-jar`を使わず、`java -cp json.jar:gson-2.15.0.jar JsonApp`のように実行する（Windowsでは`;`で区切る）
-- ライブラリをまとめて1つのJARにする（Fat JAR。付録D）
+- ライブラリをまとめて1つのJARにする（Fat JAR。付録V）
 
 ## リソースファイルが読めない（getResourceAsStreamがnullを返す）
 

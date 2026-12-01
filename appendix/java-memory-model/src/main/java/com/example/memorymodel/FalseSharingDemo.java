@@ -13,7 +13,7 @@ public class FalseSharingDemo {
      * False Sharingが発生する問題のあるクラス
      */
     static class FalseSharingCounters {
-        // HotSpotはこの4つを8バイトおきに並べる（付録B.14のverify/ContendedLayout.javaで観察できる）。
+        // HotSpotはこの4つを8バイトおきに並べる（付録Rのverify/ContendedLayout.javaで観察できる）。
         // 64バイトのキャッシュラインなら、同じ行に載る
         volatile long counter1 = 0;
         volatile long counter2 = 0;

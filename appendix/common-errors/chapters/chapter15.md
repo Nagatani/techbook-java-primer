@@ -167,11 +167,11 @@ try {
 
 以下のエラーも本章の内容に関連します。
 
-- **メモリ可視性の問題**（→ 付録B.14）
+- **メモリ可視性の問題**（→ 付録R）
   - volatileキーワードの正しい使用法
 - **InterruptedException**（→ 第15章）
   - スレッドの割り込み処理
-- **ConcurrentModificationException**（→ [付録E ConcurrentModificationException](../runtime-exceptions/ConcurrentModificationException.md)）
+- **ConcurrentModificationException**（→ [付録P ConcurrentModificationException](../runtime-exceptions/ConcurrentModificationException.md)）
   - 反復処理中のコレクション変更
 
 ## デバッグのヒント
@@ -196,5 +196,5 @@ try {
 
 ## さらに学ぶには
 
-- [付録E: ConcurrentModificationException](../runtime-exceptions/ConcurrentModificationException.md)
-- 付録B.14: Javaメモリモデル（高度な内容）
+- [付録P: ConcurrentModificationException](../runtime-exceptions/ConcurrentModificationException.md)
+- 付録R: Javaメモリモデル（高度な内容）

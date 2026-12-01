@@ -1,4 +1,4 @@
-# 付録D: 高度なビルドとデプロイメント技術<small>Maven・Gradle・jpackageの応用</small>
+# 付録V 高度なビルドとデプロイメント技術<small>Maven・Gradle・jpackageの応用</small>
 
 この付録では、第23章で学んだ基本的なビルドとデプロイメントの知識を発展させ、実務で必要となる高度な技術を解説します。
 第22章「ドキュメントと外部ライブラリ」から移したGradleの基本（`build.gradle`の書き方とGradle Wrapper）も、「ビルドツールによる自動化」の節で説明します。

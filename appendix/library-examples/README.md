@@ -1,4 +1,4 @@
-# 付録G: 外部ライブラリの使用例<small>Jackson・Apache Commons・OkHttp・Lombok・Guava・HikariCP</small>
+# 付録W 外部ライブラリの使用例<small>Jackson・Apache Commons・OkHttp・Lombok・Guava・HikariCP</small>
 
 書籍の第22章「ドキュメントと外部ライブラリ」と第24章「データベースプログラミング」から移した、よく使われる外部ライブラリの使用例です。
 依存関係の書き方とライブラリの選び方は第22章で、ライブラリを選ぶ判断の進め方は第26章で学びます。

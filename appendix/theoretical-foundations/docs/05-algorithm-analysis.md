@@ -49,7 +49,7 @@ private static boolean less(int a, int b) {
 }
 ```
 
-`appendix/c-theoretical-foundations/`でコンパイルしたあと、次のようにクラスを直接指定して実行します（`java -cp out com.example.theory.Main algorithms`の「Operation Counting」の部分にも同じ表が表示されます）。
+`appendix/theoretical-foundations/`でコンパイルしたあと、次のようにクラスを直接指定して実行します（`java -cp out com.example.theory.Main algorithms`の「Operation Counting」の部分にも同じ表が表示されます）。
 
 ```bash
 javac -d out $(find src -name '*.java')
@@ -397,7 +397,7 @@ P = NPかどうか（NPの問題がすべて多項式時間で解けるのかど
     + `equals`と`hashCode`の規約。`hashCode`の質がハッシュテーブルの性能を決める
 - 第12章「Stream APIと高度なコレクション操作」
     + 並列ストリーム。並列にしても計算量のオーダーは変わらず、定数倍が変わるだけである
-- 付録B.06「コレクションの内部実装」
+- 付録L「コレクションの内部実装」
     + `HashMap`と`TreeMap`の内部構造（ハッシュテーブルと赤黒木）
 
 ## 参考文献

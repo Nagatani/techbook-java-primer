@@ -1,6 +1,6 @@
 # 第20章 発展課題
 
-参考：この課題で使う`DefaultTreeModel`による動的なノードの操作とセルエディターは、本文では要点だけを説明しています。まとまったコード例は付録F「Swingの発展的な機能」（`appendix/f-swing-advanced/`）にあります。
+参考：この課題で使う`DefaultTreeModel`による動的なノードの操作とセルエディターは、本文では要点だけを説明しています。まとまったコード例は付録T「Swingの発展的な機能」（`appendix/swing-advanced/`）にあります。
 
 ## 学習目標
 - `AbstractTableModel`を継承して、自分のデータを表にするテーブルモデルを作る

@@ -8,13 +8,13 @@ import com.example.theory.specifications.*;
 import com.example.theory.structures.*;
 
 /**
- * 付録C の全実装例を実行するメインクラス
+ * 付録F の全実装例を実行するメインクラス
  */
 public class Main {
     
     public static void main(String[] args) {
         IO.println("=================================================");
-        IO.println("付録C: ソフトウェア工学の理論的基盤 - 実装例デモ");
+        IO.println("付録F: ソフトウェア工学の理論的基盤 - 実装例デモ");
         IO.println("=================================================\n");
         
         if (args.length == 0) {

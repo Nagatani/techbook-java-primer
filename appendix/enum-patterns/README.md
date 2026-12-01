@@ -1,11 +1,11 @@
-# 付録B.11 Enumの高度な活用
+# 付録K Enumの高度な活用
 
-第8章で学んだenum（列挙型）が、コンパイルされると何になり、JVMとライブラリがそれをどう扱うのかを観察しながら学ぶ節です。
+第8章で学んだenum（列挙型）が、コンパイルされると何になり、JVMとライブラリがそれをどう扱うのかを観察しながら学ぶ付録です。
 後半では、enumを使った設計の例（状態機械・ストラテジー・シングルトン・権限・設定）を、体験用のデモで紹介します。
 
-## この節の読み方
+## この付録の読み方
 
-この節の解説のうち、事実を述べた段落には`<!-- claim: … -->`という印を付けています（GitHubの画面では見えません）。
+この付録の解説のうち、事実を述べた段落には`<!-- claim: … -->`という印を付けています（GitHubの画面では見えません）。
 印の名前は同じディレクトリの`claims.yml`に対応し、そこにその主張の確かめ方（`javap`の照合、コンパイラーのメッセージ、実行結果、出典）を書いています。
 リポジトリのルートで`npm run check:deep-dive -- b11`を実行すると、すべての主張をJDK 25で確かめ直せます。
 「観察する」の欄に載せた出力は、この検査が実際に出したものです。
@@ -56,7 +56,7 @@ src/main/java/com/example/enumpatterns/
 ```
 
 ```bash
-cd appendix/b11-enum-patterns
+cd appendix/enum-patterns
 ./build.sh                                   # outにコンパイルする
 java -cp out com.example.enumpatterns.Main   # メニューから選ぶ
 java -cp out com.example.enumpatterns.Main all
@@ -617,7 +617,7 @@ HashMap: 368バイト
 
 `src/`の`performance/PerformanceComparison.java`は、`EnumSet`と`HashSet`、`EnumMap`と`HashMap`、enumのswitchとif-elseなどの時間を`System.nanoTime()`で比べます。
 少しウォームアップするだけの簡易な測定なので、結果は実行のたびに、また環境によって大きく変わります。
-正確に比べるには、JMHなどのベンチマークツールを使います（付録B.12のプロジェクトでJMHを使っています）。
+正確に比べるには、JMHなどのベンチマークツールを使います（付録OのプロジェクトでJMHを使っています）。
 
 ## 7. ordinalとcompareTo
 
