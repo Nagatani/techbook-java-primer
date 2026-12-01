@@ -69,15 +69,24 @@ const withTarget = (theme) => {
   if (target !== 'kdp') return theme;
   return [...(Array.isArray(theme) ? theme : [theme]), './theme/my-theme/kdp-theme.css'];
 };
+// 巻（BOOK_VOLUME）: 1 は上巻、2 は下巻、all は2冊を合わせた1冊（既定。Web版・プレビュー・検査に使う）。
+// 巻ごとの章と付録は scripts/book-volumes.js。PDFとEPUBは scripts/build-volumes.js が巻ごとに作る
+const { VOLUMES, currentVolume, fileInVolume } = require('./scripts/book-volumes.js');
+const volume = currentVolume();
+const volumeSuffix = volume === 'all' ? '' : `-vol${volume}`;
 const outputPath = {
-  kdp: './output/techbook-java-primer-kdp.pdf',
-  epub: './output/techbook-java-primer.epub',
-  pdf: edition === 'alpha' ? './output/techbook-java-primer.pdf' : `./output/techbook-java-primer-${edition}.pdf`,
+  kdp: `./output/techbook-java-primer-kdp${volumeSuffix}.pdf`,
+  epub: `./output/techbook-java-primer${volumeSuffix}.epub`,
+  pdf: edition === 'alpha'
+    ? `./output/techbook-java-primer${volumeSuffix}.pdf`
+    : `./output/techbook-java-primer-${edition}${volumeSuffix}.pdf`,
 }[target];
 
 // 前付け（表紙・目次）のノンブルはローマ数字にし、本文は第1章を1ページとして数え直す
 const frontMatter = ['table-of-contents.md'];
-const bodyStart = 'chapter01-introduction.md';
+// 巻の最初の章（下巻は第14章）
+const volumeFiles = markdownFiles.filter((file) => fileInVolume(file, volume));
+const bodyStart = volumeFiles.find((file) => file.startsWith('chapter'));
 
 // 表紙と目次
 const frontEntries = target === 'epub'
@@ -92,10 +101,11 @@ const frontEntries = target === 'epub'
       ? ['./theme/my-theme/cover-theme.css', './theme/my-theme/kdp-title-theme.css']
       : './theme/my-theme/cover-theme.css'
   }];
-const bodyFiles = target === 'epub' ? markdownFiles.filter((file) => !frontMatter.includes(file)) : markdownFiles;
+const bodyFiles = target === 'epub' ? volumeFiles.filter((file) => !frontMatter.includes(file)) : volumeFiles;
 
 module.exports = {
-  title: '大学2年生のための実践的プログラミング入門 オブジェクト指向言語 Java',
+  title: '大学2年生のための実践的プログラミング入門 オブジェクト指向言語 Java'
+    + (volume === 'all' ? '' : ` ${VOLUMES[volume].name} ${VOLUMES[volume].title}`),
   author: 'Hidehiro Nagatani',
   language: 'ja',
   size: 'B5',
@@ -130,7 +140,16 @@ module.exports = {
     // src は entryContext（manuscripts）から見たパスにする（設定ファイルからのパスだとEPUBの中で表紙画像と結び付かない）
     cover: { src: 'images/epub/cover.jpg', name: '表紙' },
     // 図はPNG（images/epub/）を使うので、元のSVGと表紙の模様は入れない
-    copyAsset: { excludes: ['images/diagrams/**', 'images/cover-motif.svg'] },
+    // 分冊のときは、ほかの巻の章の図（images/epub/diagrams/chapterXX-*.png）も入れない
+    copyAsset: {
+      excludes: [
+        'images/diagrams/**',
+        'images/cover-motif.svg',
+        ...(volume === 'all' ? [] : Object.values(VOLUMES).flatMap((v) => v.chapters)
+          .filter((n) => !VOLUMES[volume].chapters.includes(n))
+          .map((n) => `images/epub/diagrams/chapter${String(n).padStart(2, '0')}-*`)),
+      ],
+    },
     // EPUBには作業用ディレクトリの中身がそのまま入る。PDFのビルドが残したファイルが混ざらないように
     // 専用のディレクトリを使い、scripts/epub-assets.js がビルドの前に空にする
     workspaceDir: '.vivliostyle-epub',

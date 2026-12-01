@@ -19,3 +19,8 @@
 .cover-main img {
   display: none;
 }
+
+/* 巻の表示は、白地では表紙の橙色が薄く見えるので紺にする */
+.cover-volume {
+  color: var(--cover-text);
+}

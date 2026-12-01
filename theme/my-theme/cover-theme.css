@@ -121,6 +121,22 @@ html, body {
   margin: 4mm 0 0;
 }
 
+/* 巻（上巻・下巻）。scripts/vfm-volume.js が巻に合わないほうを取り除く */
+.cover-volume {
+  font-size: 18pt;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--cover-accent);
+  margin: 5mm 0 0;
+}
+.cover-volume span {
+  margin-left: 0.8em;
+  font-size: 13pt;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--cover-text);
+}
+
 /* 模様（クラス図） */
 .cover-main {
   grid-area: main;
