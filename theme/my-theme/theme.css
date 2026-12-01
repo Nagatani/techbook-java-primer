@@ -1711,6 +1711,16 @@ blockquote:has(strong.column-section) li {
   white-space: nowrap;
 }
 
+/*
+ * 付録一覧の表は1ページに収まらないので、途中での改ページを許す。基本テーマ（css/common/basic.css）は
+ * 表に break-inside: avoid を付けており、収まらない表は表全体が次のページへ送られ、手前のページの下半分が空く。
+ * 改ページした先のページでは、見出しの行（thead）が繰り返される。
+ * 短い表は途中で分かれると読みにくいので、ほかの表は avoid のままにする
+ */
+.appendix-table table {
+  break-inside: auto;
+}
+
 /* テーブルスタイル - 読みやすい枠線付きデザイン */
 table {
   width: 100%;
