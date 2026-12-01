@@ -1,6 +1,6 @@
 name: Release PDF and EPUB
 
-# v で始まるタグをpushしたら、PDFとEPUBを作ってGitHubのリリースに添付する。
+# v で始まるタグをpushしたら、上巻・下巻のPDFとEPUBを作ってGitHubのリリースに添付する。
 #   v0.9.0-alpha.1 のように「-」を含むタグ   ALPHA版（Web配布版）を作り、プレリリースにする
 #   v1.0.0 のように「-」を含まないタグ        正規版を作る
 # 手で動かした場合（Actionsの画面の Run workflow）は、リリースを作らず、できたファイルをワークフローの成果物に置く。
@@ -64,12 +64,13 @@ jobs:
           echo "edition=$edition" >> "$GITHUB_OUTPUT"
           echo "版: $edition"
 
+      # 上巻・下巻を順に作る（scripts/build-volumes.js）
       - name: PDFを作る
         env:
           BOOK_EDITION: ${{ steps.edition.outputs.edition }}
         run: |
           npm run mermaid:convert
-          npx vivliostyle build
+          node scripts/build-volumes.js
 
       - name: EPUBを作る
         env:
@@ -87,10 +88,12 @@ jobs:
           else
             label="$REF_NAME"
           fi
-          if [ "$EDITION" = "alpha" ]; then pdf=output/techbook-java-primer.pdf; else pdf=output/techbook-java-primer-release.pdf; fi
+          if [ "$EDITION" = "alpha" ]; then pdf=output/techbook-java-primer; else pdf=output/techbook-java-primer-release; fi
           mkdir -p release
-          cp "$pdf" "release/techbook-java-primer-$label.pdf"
-          cp output/techbook-java-primer.epub "release/techbook-java-primer-$label.epub"
+          for vol in 1 2; do
+            cp "$pdf-vol$vol.pdf" "release/techbook-java-primer-$label-vol$vol.pdf"
+            cp "output/techbook-java-primer-vol$vol.epub" "release/techbook-java-primer-$label-vol$vol.epub"
+          done
           ls -l release
 
       - name: 成果物として置く（手で動かしたとき）
