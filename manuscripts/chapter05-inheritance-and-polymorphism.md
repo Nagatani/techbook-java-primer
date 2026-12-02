@@ -1030,7 +1030,6 @@ s1.equals(s3): false
 
 `s1`と`s2`は別々に`new`したオブジェクトなので`==`では`false`ですが、学籍番号が同じなので`equals`は`true`を返し、ハッシュ値も一致します<span class="footnote">第8章「Javaの特殊なクラス形式」で学ぶレコードでは、この3つのメソッドをコンパイラーが自動で用意します。</span>。
 
-
 > **コラム：equalsとhashCodeのバグはなぜ見つけにくいか**{.column-section}
 >
 > `equals`だけをオーバーライドして`hashCode`を忘れても、コンパイルは通り、実行しても例外は出ません。
