@@ -377,7 +377,7 @@ public class AdvancedListExample {
 
 ## 実践的なアプリケーション例
 
-### 統合型データ管理アプリケーション {.advanced}
+### 統合型データ管理アプリケーション
 
 表・リスト・ツリーは、第17章で学んだ`JSplitPane`で画面を分けて並べると、左のツリーで選んだ項目の中身を右の表やリストに出す画面になります。
 選ばれたノードは、`addTreeSelectionListener`で登録したリスナーのなかで`getLastSelectedPathComponent()`を呼んで受け取ります。
