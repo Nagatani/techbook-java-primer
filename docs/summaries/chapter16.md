@@ -5,7 +5,7 @@ sections:
   - key: "本章の学習目標"
     hash: 9a357ec3
   - key: "はじめに"
-    hash: af5784e8
+    hash: 541316b6
   - key: "ネットワークプログラミングの基礎"
     hash: 4d378036
   - key: "ソケットプログラミングの基礎"
@@ -15,7 +15,7 @@ sections:
   - key: "HTTPクライアントの実装"
     hash: 2524c04c
   - key: "UDP通信の実装"
-    hash: f96bab6b
+    hash: f224ddbf
   - key: "実践的な例：チャットアプリケーション"
     hash: 04048d09
   - key: "JSON APIクライアントの実装"
@@ -136,3 +136,4 @@ sections:
 - 2026-11-25: 著者の判断がいらない指摘（抽象語の具体化、読み飛ばしの案内、困る場面から始める導入など）を本文に反映した（docs/analysis/author-voice-points.md の仕分けで「Claude」としたもの）
 - 2026-11-25: 著者が答えた判断（どれを勧めるか）を本文とまとめに反映した（docs/guides/book-defaults.md）
 - 2026-11-25: 経験の問いを、入門者に起こりがちなこととして一般論で本文に入れた（著者の体験としては書いていない。docs/analysis/author-experience-questions.md）
+- 2026-12-02（章ごとの校閲）: UDPの節の「本書の課題でUDPを使う場面はなく、飛ばしてよい」が、UDPを扱う基礎課題3と食い違っていたので消した。「はじめに」の内容の順序を、節の並び（HTTPクライアント→UDP→チャット→JSON→TLS）に合わせた
