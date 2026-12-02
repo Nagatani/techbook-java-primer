@@ -2,12 +2,12 @@ sequenceDiagram
     participant Code as 呼び出し側
     participant F as filter(n > 10)
     participant M as map(n * 2)
-    participant C as collect()
+    participant C as toList()
 
     Code->>F: numbers.stream().filter(...).map(...)
     Note over Code,M: 処理の手順を組み立てるだけで<br/>まだ何も実行されない
 
-    Code->>C: collect(...) を呼ぶ（終端操作）
+    Code->>C: toList() を呼ぶ（終端操作）
     Note over F,C: ここではじめて、要素を1つずつ流す
 
     C->>F: 要素 5 を要求

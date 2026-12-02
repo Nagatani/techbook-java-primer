@@ -63,7 +63,7 @@ Stream<Integer> stream = numbers.stream()
 List<Integer> result = stream.toList();
 ```
 
-次の図は、`numbers`が`[5, 15, 20]`のときに`filter`と`map`をつないだ場合の動きです。終端操作の`collect`を呼ぶまで何も実行されず、呼んだあとは要素が1つずつ、すべての操作を通っていきます。
+次の図は、`numbers`が`[5, 15, 20]`のときに`filter`と`map`をつないだ場合の動きです。終端操作の`toList`を呼ぶまで何も実行されず、呼んだあとは要素が1つずつ、すべての操作を通っていきます。
 
 <div class="figure">
 
@@ -775,7 +775,7 @@ Optionalをメソッドの戻り値やチェイン操作で使うと、NullPoint
 >
 > 戻り値に使うときも、守ることが2つあります。
 > 1つは、`Optional`型の変数に`null`を入れないことです。
-> APIドキュメントも、`Optional`型の変数は常に`Optional`のインスタンスを指すべきだと書いています。
+> APIドキュメントも、`Optional`型の変数はつねに`Optional`のインスタンスを指すべきだと書いています。
 > もう1つは、「空のリスト」で表せるものは、`Optional<List<…>>`ではなく空のリストを返すことです。
 > 受け取る側は、`Optional`を開けずに、そのまま拡張for文やStreamで処理できます。
 > サンプルコード12-13のアンチパターン1〜3は、ここまでの約束事を破った例です。
@@ -968,6 +968,9 @@ public class ReduceExample {
                     : result + " " + word);
         IO.println(sentence); // 出力: Java is awesome
 ```
+
+全文では続けて、3人の学生の点数を`reduce`で合計し、人数で割って平均点を求めています。
+実行結果の最後の行は、その部分の出力です。
 
 実行結果：
 

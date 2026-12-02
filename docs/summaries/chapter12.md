@@ -5,13 +5,13 @@ sections:
   - key: "本章の学習目標"
     hash: 66609853
   - key: "Stream APIによる現代的なコレクション操作"
-    hash: f3aa0250
+    hash: 6bfbdda5
   - key: "Optional型による安全なnull処理"
-    hash: d7d632ca
+    hash: abe916f7
   - key: "並列ストリームによるパフォーマンス向上"
     hash: 9483b14d
   - key: "高度なStream操作"
-    hash: 8313b38b
+    hash: acaf2cca
   - key: "よくあるエラーと対処法"
     hash: 39535dc3
   - key: "まとめ"
@@ -118,3 +118,4 @@ sections:
 - 2026-11-25: 著者の判断がいらない指摘（抽象語の具体化、読み飛ばしの案内、困る場面から始める導入など）を本文に反映した（docs/analysis/author-voice-points.md の仕分けで「Claude」としたもの）
 - 2026-11-25: 経験の問いを、入門者に起こりがちなこととして一般論で本文に入れた（著者の体験としては書いていない。docs/analysis/author-experience-questions.md）
 - 2026-12-02（付録への参照の点検）: 節「高度なStream操作」の末尾に、付録N「Stream APIの内部実装」への案内を足した
+- 2026-12-02（章ごとの校閲）: 遅延評価の図と本文の終端操作を、サンプルコード12-1と本書の既定に合わせて`collect`から`toList`にした。サンプルコード12-17の実行結果の最後の行（平均点）が本文に載せていない部分の出力であることを書き足した。コラムの「常に」を「つねに」にした

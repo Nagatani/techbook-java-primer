@@ -77,7 +77,7 @@ claims:
   - id: column-optional-never-null
     claim: OptionalのAPIドキュメントは、Optional型の変数はnullであってはならず、常にOptionalのインスタンスを指すべきだとしている。nullのOptionalのメソッドを呼ぶとNullPointerExceptionになる
     text:
-      - Optional型の変数は常にOptionalのインスタンスを指すべきだと書いています
+      - Optional型の変数はつねにOptionalのインスタンスを指すべきだと書いています
       - nullのOptionalを渡されると結局NullPointerExceptionになるからです
     sources:
       - title: java.util.Optional（Java SE 25 API）
@@ -101,7 +101,7 @@ claims:
     claim: 中間操作は終端操作が呼ばれるまで実行されず、呼ばれると要素が1つずつすべての操作を通る
     text:
       - 中間操作（filter、mapなど）は、終端操作（collect、forEachなど）が呼ばれるまで実際には実行されません
-      - 終端操作のcollectを呼ぶまで何も実行されず、呼んだあとは要素が1つずつ、すべての操作を通っていきます
+      - 終端操作のtoListを呼ぶまで何も実行されず、呼んだあとは要素が1つずつ、すべての操作を通っていきます
     sources:
       - title: java.util.stream（Java SE 25 API）
         url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html
