@@ -7,9 +7,9 @@ sections:
   - key: "Javadocによるドキュメント"
     hash: 22240488
   - key: "外部ライブラリの利用"
-    hash: 1d533e0e
+    hash: 13a09e8f
   - key: "よくあるエラーと対処法"
-    hash: fffb4118
+    hash: e7882d07
   - key: "まとめ"
     hash: 8aa1c8e5
   - key: "章末演習"
@@ -40,35 +40,35 @@ sections:
 
 ## 節ごとの要約
 
-- 本章の学習目標（L3–31）
+- 本章の学習目標（L3–36）
     + Javadoc（しくみと記述）、外部ライブラリの選択基準とライセンス、Mavenを例にしたビルドツールの役割（Gradleの概要を含む）、依存関係とバージョン管理の5項目
     + 必須として第4章・第13章・第14章とHTMLの基礎、推奨として第21章・JSON・開発プロセス
-- Javadocによるドキュメント（L32–166）
+- Javadocによるドキュメント（L37–177）
     + Javadocコメントの書き方: `/** */`の形式（脚注でJava 23のMarkdownコメント）と、addメソッドに付けたJavadoc例（22-1）
     + 主要なJavadocタグ: @param、@return、@throws、@author、@version、@since、@see、@deprecatedの表と、インラインタグ（`{@code}`・`{@link}`）、HTMLのタグ（`<p>`・`<pre>`）、`@deprecated`と`@Deprecated`の違い
     + 実践的なJavadocの例: Taskクラスに網羅的なJavadocを付けた例（22-2）。非推奨の例は独自のメソッド`getSummary()`
     + Javadocの生成方法: javadocコマンドのオプションとIntelliJ IDEAの手順（`Tools` → `Generate JavaDoc...`）
-- 外部ライブラリの利用（L167–842）
+- 外部ライブラリの利用（L178–716）
     + オープンソースエコシステムの歴史（年表）、ライブラリ利用の技術的利点（再利用、品質、開発速度、標準化、保守）
     + クラスパスとは: JVMがクラスを探す場所としての定義、JARファイル、`-cp`の使い方と区切り文字。JARの作り方は第23章へ誘導
     + 依存関係管理ツール: Mavenの設計原則4つ、`pom.xml`に書くだけで依存ライブラリのダウンロードとクラスパスの設定を行うことと図（chapter22-maven-dependency）、依存関係解決の手順（nearest wins、スコープ）、pom.xmlへのGsonの記述（22-3）
     + Gson: IntelliJ IDEAで「Load Maven Changes」を押して読み込み直す手順、@SerializedName、transientによる除外、GsonBuilderによる整形出力（22-4）
-    + Jackson - 多機能なJSONライブラリ: Jackson 3（`tools.jackson`）と本書が使うJackson 2の系列の違い（脚注）、依存関係（22-5）、@JsonProperty、@JsonIgnore、TypeReferenceによるジェネリック型のデシリアライズ（22-6）
-    + Apache Commons: Commons Lang（22-7、22-8。文字列、null安全、配列、ランダム文字列、日付の書式化、reflectionToString）とCommons IO（22-9、22-10。第14章の`Files`との比較、temp_dirのサイズなど実行ごとに変わらない出力）
+    + Jackson - 多機能なJSONライブラリ（2026-12-02に付録Wから本文へ戻し、発展の印を外した）: 22-4と同じ`TodoItem`をJacksonで書いた例（22-5、`@JsonProperty`・`@JsonIgnore`・引数のないコンストラクターとゲッター・`writerWithDefaultPrettyPrinter`・`readValue`）。Gsonとの違いを5項目のリストで示し、項目の順は`@JsonPropertyOrder`で決めると書く。Jackson 2と3の違いは脚注、`TypeReference`は付録W。第26章の基礎課題1（GsonとJacksonの比較）の前提
+    + Apache Commons: 発展の印付きで要点だけ（Commons Lang・Commons IO、`Files`で足りる処理は標準APIで書く）。コード例は付録W
     + そのほかのよく使われるライブラリ: OkHttp・Lombok・Guavaの役割と標準APIとの関係（第16章の`HttpClient`、第8章のRecord、`List.of`・`String.join`）の表。演習では使わない。使用例は付録W
-    + 外部ライブラリ選定の指針: 目的に合うか（機能と試作）、成熟度と信頼性、ライセンス（22-11、Apache 2.0・MIT・GPL・LGPL。MITは著作権表示とライセンスの文を残せば改変・商用利用ができると説明）、testスコープとpropertiesによるバージョン一元管理（22-12。JUnitは第21章と同じ6.1.3）、OWASP Dependency-Checkの説明と`mvn verify`での実行、NVDのAPIキー（脚注）（22-13）、よく使われる組み合わせの表（Spring Boot 4に合わせ`spring-boot-starter-webmvc`とJackson 3の`tools.jackson.core:jackson-databind`。その理由を表の後に書く）
+    + 外部ライブラリ選定の指針: 目的に合うか（機能と試作）、成熟度と信頼性、ライセンス（22-6、Apache 2.0・MIT・GPL・LGPL。MITは著作権表示とライセンスの文を残せば改変・商用利用ができると説明）、testスコープとpropertiesによるバージョン一元管理（22-7。JUnitは第21章と同じ6.1.3）、OWASP Dependency-Checkの説明と`mvn verify`での実行、NVDのAPIキー（脚注）（22-8）、よく使われる組み合わせの表（Spring Boot 4に合わせ`spring-boot-starter-webmvc`とJackson 3の`tools.jackson.core:jackson-databind`。その理由を表の後に書く）
     + 指針の最後に「大きさ・Javaの版・取り替えやすさ」を置く。第26章の観点の表（8つ）がすべて第22章にそろうように、2026-11-23に「目的に合うか」とあわせて加えた
     + 実践的な開発フロー: `archetype:generate`（`-DarchetypeVersion=1.5`と`-DinteractiveMode=false`の理由、`maven.compiler.release`を25にする、または`-DjavaCompilerVersion=25`を付ける）、`mvn compile`、`mvn package`、dependency:tree/analyze、versions、purge-local-repository
     + もう1つのビルドツール：Gradle: build.gradle/build.gradle.kts、Gsonの依存関係（22-14）、implementation/testImplementation、Gradle Wrapper、gradlewのコマンド、付録V「高度なビルドとデプロイメント技術」への誘導
     + コラム「Log4Shell――ライブラリ1つで世界中が慌てた日」（2026-11-19）。CVE-2021-44228（NVD登録2021-12-10、CVSS 10.0）、ログに書かせるだけで攻撃できたこと、推移的な依存で使っているかがわからなかったこと、dependency:treeとDependency-Checkの役割、著者がフリーランスの仕事で対応に追われ更新漏れの確認が大変だったこと（2026-12-01、著者の答え）
-- よくあるエラーと対処法（L826–849）
+- よくあるエラーと対処法（L717–740）
     + 本文に挙げるエラー: Javadocの生成エラー、依存関係の競合（dependency:treeとexclusions）、バージョン管理の問題（22-12・22-13を参照）、APIの非互換性、クラスパスの問題、設定ファイルの読み込みと型変換、ライブラリの組み合わせ。詳細は`appendix/common-errors/chapters/chapter22.md`
-- まとめ（L850–902）
+- まとめ（L741–755）
     + 本章で学んだ技術の核心: Javadoc、外部ライブラリ、依存関係管理（Gradleを含む）、エコシステム
     + ドキュメント化の技術的価値（効果を4つ挙げる）
     + 依存関係管理の進化: 手動での管理 → MavenやApache Ivyによる自動化 → Gradleによる柔軟な設定の3段階（年代は書かない）と、いまはMavenとGradleがともに広く使われていること
     + セキュリティとコンプライアンス: 脆弱性管理（OWASP Dependency-Check）、ライセンス遵守、サプライチェーン、利用状況の把握（ライブラリ・バージョン・ライセンスの一覧管理）
-- 章末演習（L903–931）
+- 章末演習（L756–784）
     + リンクは`exercises/chapter22/`。`documentation/`と`api-design/`の2つの題材に分かれ、それぞれ基礎・発展・チャレンジと解答例がある。第23章への導線
 
 ## 他章との関係
@@ -101,3 +101,5 @@ sections:
 - 2026-11-25: 著者の判断がいらない指摘（抽象語の具体化、読み飛ばしの案内、困る場面から始める導入など）を本文に反映した（docs/analysis/author-voice-points.md の仕分けで「Claude」としたもの）
 - 2026-11-25: 著者が答えた判断（どれを勧めるか）を本文とまとめに反映した（docs/guides/book-defaults.md）
 - 2026-11-25: 経験の問いを、入門者に起こりがちなこととして一般論で本文に入れた（著者の体験としては書いていない。docs/analysis/author-experience-questions.md）
+
+- 2026-12-02: Jacksonの節を付録Wから本文に戻した（22-5を新設し、以降のサンプル番号を1つずつ繰り下げた。第26章の評価の観点の表の参照も22-6・22-8に直した）

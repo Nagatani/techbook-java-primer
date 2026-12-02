@@ -18,3 +18,4 @@ javac -d out *.java
 |---|---|---|
 | [22-2](./22-02/) | Task.java | （mainメソッドなし） |
 | [22-4](./22-04/) | GsonAdvancedExample.java<br>TodoItem.java | `java -cp out GsonAdvancedExample`<br>外部ライブラリ: com.google.code.gson:gson:2.15.0 |
+| [22-5](./22-05/) | JacksonExample.java<br>TodoItem.java | `java -cp out JacksonExample`<br>外部ライブラリ: com.fasterxml.jackson.core:jackson-databind:2.23.0, com.fasterxml.jackson.core:jackson-core:2.23.0, com.fasterxml.jackson.core:jackson-annotations:2.23 |

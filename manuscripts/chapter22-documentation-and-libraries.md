@@ -395,12 +395,95 @@ Loaded Task: プログラミング
 
 `createdAt`には実行した日時が入るため、実行するたびに値が変わります。
 
-### Jackson - 多機能なJSONライブラリ {.advanced}
+### Jackson - 多機能なJSONライブラリ
 
 Jacksonは、Gsonと並んで広く使われているJSONライブラリで、Spring Frameworkなどを使う業務アプリケーションでよく出会います。
 本書の第16章と演習では、依存が1つで設定なしに使えるGsonを使います。
-Jacksonでは`ObjectMapper`の`writeValueAsString`と`readValue`で変換し、JSONの名前を`@JsonProperty`で、除くフィールドを`@JsonIgnore`で指定するなど、Gsonと書き方が異なります。
-Gsonとの書き方の違いについて、詳しい説明とコード例は付録W「外部ライブラリの使用例」の「Jackson - 多機能なJSONライブラリ」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/library-examples/`</span>。
+ただ、第26章の演習のように2つを比べて選ぶ場面もあるので、サンプルコード22-4と同じ内容をJacksonで書いた例を見ておきます<span class="footnote">本書のコードは、Jackson 2の系列（groupIdは`com.fasterxml.jackson.core`、使うのは`jackson-databind`）で書いています。2025年10月に公開されたJackson 3では、groupIdとパッケージ名が`tools.jackson`で始まる名前に変わりました。</span>。
+
+<span class="listing-number">**サンプルコード22-5**　TodoItem.java（5〜32行目）、JacksonExample.java（5〜26行目）</span>
+
+```java
+public class TodoItem {
+    @JsonProperty("task_title")  // JSONの名前を指定
+    private String title;
+
+    private boolean completed;
+
+    // @JsonIgnoreを付けたフィールドはJSONに含めない
+    @JsonIgnore
+    private String internalId;
+
+    private List<String> tags;
+
+    // JSONから読むときは、引数のないコンストラクターで作る
+    public TodoItem() {
+    }
+
+    public TodoItem(String title, boolean completed, List<String> tags) {
+        this.title = title;
+        this.completed = completed;
+        this.tags = tags;
+        this.internalId = "id-" + title.hashCode();
+    }
+
+    // Jacksonは、ゲッターのあるフィールドを読み書きする
+    public String getTitle() { return title; }
+    public boolean isCompleted() { return completed; }
+    public List<String> getTags() { return tags; }
+}
+
+public class JacksonExample {
+    public static void main(String[] args)
+            throws JsonProcessingException {
+        ObjectMapper mapper = new ObjectMapper();
+
+        // オブジェクトからJSONへ（整形して書き出す）
+        TodoItem task = new TodoItem("買い物", false,
+                List.of("work", "important"));
+        String json = mapper.writerWithDefaultPrettyPrinter()
+                .writeValueAsString(task);
+        IO.println(json);
+
+        // JSONからオブジェクトへ
+        String input = """
+                {"task_title": "プログラミング", "completed": false,
+                 "tags": ["study", "java"]}
+                """;
+        TodoItem loaded = mapper.readValue(input, TodoItem.class);
+        IO.println("読み込んだタスク: " + loaded.getTitle()
+                + " " + loaded.getTags());
+    }
+}
+```
+
+実行結果：
+
+```
+{
+  "completed" : false,
+  "tags" : [ "work", "important" ],
+  "task_title" : "買い物"
+}
+読み込んだタスク: プログラミング [study, java]
+```
+
+サンプルコード22-4のGsonと比べると、違いは次の点です。
+
+- 変換の入り口
+    + Gsonの`Gson`の代わりに`ObjectMapper`を使う。オブジェクトからJSONへは`toJson`の代わりに`writeValueAsString`、JSONからオブジェクトへは`fromJson`の代わりに`readValue`を呼ぶ
+- JSONの名前とフィールドの除外
+    + `@SerializedName`の代わりに`@JsonProperty`を、`transient`の代わりに`@JsonIgnore`を付ける
+- フィールドの読み書き
+    + Gsonはフィールドを直接読み書きするが、Jacksonは基本的にゲッターのあるものだけを扱い、読み込むときは引数のないコンストラクターでオブジェクトを作る
+- 整形した出力
+    + Gsonは作るときに`setPrettyPrinting()`を指定し、Jacksonは書き出すときに`writerWithDefaultPrettyPrinter()`を使う
+- 例外
+    + Jackson 2の`writeValueAsString`と`readValue`は検査例外の`JsonProcessingException`をスローするので、`throws`で宣言するかtry-catchで受け取る。Gsonの`toJson`と`fromJson`がスローするのは非検査例外である
+
+実行結果のように、JSONの項目の順はフィールドを書いた順になるとは限りません。
+順を決めたいときは、クラスに`@JsonPropertyOrder`を付けます。
+`List<TodoItem>`のような型引数を持つ型への変換は、付録W「外部ライブラリの使用例」の「Jackson - 多機能なJSONライブラリ」で紹介しています<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/library-examples/`</span>。
 
 ### Apache Commons - ユーティリティライブラリ集 {.advanced}
 
@@ -451,7 +534,7 @@ Gson・Jackson・Apache Commonsのほかにも、Javaでよく使われるライ
 
 ライブラリのライセンスは、そのライブラリのpom.xmlの`<licenses>`要素で確かめられます。
 
-<span class="listing-number">**サンプルコード22-5**</span>
+<span class="listing-number">**サンプルコード22-6**</span>
 
 ```xml
 <!-- ライブラリのpom.xmlに書かれたライセンスの情報 -->
@@ -479,7 +562,7 @@ GPLのライブラリを組み込んだツールを配るなら、ツールの�
 第21章で使ったJUnitやMockitoのように、テストのときだけ使うライブラリは、`<scope>test</scope>`を指定して依存関係に加えます。
 次の例では、ライブラリのバージョンを`<properties>`にまとめて管理しています。
 
-<span class="listing-number">**サンプルコード22-6**</span>
+<span class="listing-number">**サンプルコード22-7**</span>
 
 ```xml
 <!-- バージョン管理のベストプラクティス -->
@@ -513,7 +596,7 @@ GPLのライブラリを組み込んだツールを配るなら、ツールの�
 OWASP Dependency-Checkは、プロジェクトの依存ライブラリを、公開されている脆弱性のデータベースと照らし合わせて調べるツールです。
 次のように`pom.xml`の`<build>`の`<plugins>`に加えると、`mvn verify`を実行したときに検査が行われ、結果のレポートが`target`ディレクトリに作られます<span class="footnote">脆弱性のデータベースは初回の実行時にダウンロードするため、時間がかかります。米国のNVD（National Vulnerability Database）のAPIキーを取得して設定すると、ダウンロードが速くなります。</span>。
 
-<span class="listing-number">**サンプルコード22-7**</span>
+<span class="listing-number">**サンプルコード22-8**</span>
 
 ```xml
 <!-- 依存関係の脆弱性チェックプラグイン -->
@@ -642,7 +725,7 @@ Gradleの書き方は、Androidアプリの開発に進んでGradleに出会っ�
     + `mvn dependency:tree`でどの版が選ばれたかを確かめ、使う版を`pom.xml`に直接書くか、`<exclusions>`で推移的な依存を除く
 - ライブラリのバージョン管理の問題
     + 脆弱性のある古いバージョンを使い続けたり、バージョン範囲の指定で予期しない版が選ばれたりする
-    + バージョンの一元管理（サンプルコード22-6）と脆弱性のチェック（サンプルコード22-7）で防ぐ
+    + バージョンの一元管理（サンプルコード22-7）と脆弱性のチェック（サンプルコード22-8）で防ぐ
 - APIの非互換性
     + 新しい版で加わったメソッドを使ったコードを古い版で実行すると`NoSuchMethodError`が発生する。廃止予定のAPIは将来の版で削除される
 - クラスパスの問題
