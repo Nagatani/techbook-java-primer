@@ -21,13 +21,13 @@
 
 ### この章を始める前に
 
-第13章までのJavaアプリケーション開発能力、とくに例外処理とコレクションフレームワークを理解していれば準備完了です。
+第13章までの内容、とくに例外処理とコレクションフレームワークを理解していれば準備完了です。
 
 本章では、基本的な並行処理プログラムを安全に書くところから始めます。
 その後、ExecutorServiceを使った非同期処理の実装、デッドロックの回避、並列処理による処理時間の変化を測って確かめるところまでを学びます。
 
 最低限持ち帰ってほしいのは、`count++`の途中にもほかのスレッドが割り込むこと、それを`synchronized`で防ぐこと、スレッドは`ExecutorService`に任せて最後に`shutdown()`を呼ぶことの3つです。
-プロデューサー・コンシューマーパターンの`wait()`と`notify()`、`Semaphore`、節「新しい並行処理のしくみ」は、初めて読むときは飛ばしてかまいません。
+プロデューサー・コンシューマーパターンの`wait()`と`notify()`、節「新しい並行処理のしくみ」は、初めて読むときは飛ばしてかまいません。
 
 ## 並行処理の世界への招待
 
@@ -37,6 +37,7 @@
 しかし、現実のアプリケーションでは、複数の作業を同時に行いたい場面がよくあります。
 
 たとえば、Webブラウザーを考えてみましょう。
+
 - 画像をダウンロードしている
 - HTMLを解析している
 - JavaScriptを実行している
@@ -62,6 +63,7 @@
 3. お客様Aのデザートを作る（5分）
 4. お客様Bの前菜を作る（5分）... 
 ```
+
 お客様Aの料理がすべて完成するまで25分かかり、お客様Bの料理はそれまで作り始められません。
 
 #### マルチスレッド（複数のシェフ）の場合
@@ -1023,7 +1025,7 @@ synchronized(lock) {
 
 複数のスレッドで処理を分けても、データ量や処理の内容によっては速くならないことがあります。
 処理を分けて各スレッドへ受け渡す手間や、結果をまとめる手間がかかるからです。
-効果は、`System.nanoTime()`で処理の前後の時刻を取り、実際に時間を測って確かめます（時間の比べ方は第12章の「並列ストリームによるパフォーマンス向上」）<span class="footnote">`System.nanoTime()`の値は時計の時刻ではなく、ある起点からの経過時間（ナノ秒）です。前後の値の差を取って使います。</span>。
+効果は、`System.nanoTime()`で処理の前後の時刻を取り、実際に時間を測って確かめます（直列と並列のストリームで時間を比べる例は付録Cの「並列ストリームの内部動作」にあります）<span class="footnote">`System.nanoTime()`の値は時計の時刻ではなく、ある起点からの経過時間（ナノ秒）です。前後の値の差を取って使います。付録Cは`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`にあります。</span>。
 
 大きな処理を小さく分けて並列に計算するしくみとして、Fork/Joinフレームワーク（`ForkJoinPool`と`RecursiveTask`）があります。
 範囲が大きければ2つに分け、片方を別のスレッドに任せ（`fork`）、もう片方を自分で計算してから結果を待って合わせます（`join`）。
@@ -1090,6 +1092,8 @@ Java 25の`StructuredTaskScope`は、まだプレビュー機能（正式にな�
 
 第16章のサーバーは、接続してきたクライアントごとの処理をスレッドプールに任せるので、この章の`ExecutorService`が複数のクライアントを同時に相手にする土台になります。
 
+本章の高度な内容については、付録R「Javaメモリモデル」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/java-memory-model/`</span>。
+
 ## 章末演習
 
 ### 演習課題へのアクセス
@@ -1113,5 +1117,3 @@ Java 25の`StructuredTaskScope`は、まだプレビュー機能（正式にな�
 基礎課題の解答例は`solutions/`に、発展課題とチャレンジ課題の解答例は各課題のフォルダーにあります<span class="footnote">基礎課題の解答例は`https://github.com/Nagatani/techbook-java-primer/tree/main/exercises/chapter15/solutions/`にあります。</span>。
 
 基礎課題が完了したら、第16章「ネットワークプログラミング」に進みましょう。
-
-本章の高度な内容については、付録R「Javaメモリモデル」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/java-memory-model/`</span>。

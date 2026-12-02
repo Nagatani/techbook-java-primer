@@ -3,9 +3,9 @@ source: manuscripts/chapter15-multithreading.md
 summarized: 2026-11-25
 sections:
   - key: "本章の学習目標"
-    hash: 8cad3b06
+    hash: d9e3fb9e
   - key: "並行処理の世界への招待"
-    hash: f42295bb
+    hash: fb297e46
   - key: "マルチスレッドプログラミングの基礎"
     hash: 9ccb1115
   - key: "共有リソースと同期制御"
@@ -15,15 +15,15 @@ sections:
   - key: "スレッド間の協調"
     hash: 8ca5c13e
   - key: "並列化の効果を確かめる"
-    hash: b53a6ed2
+    hash: 847985b4
   - key: "新しい並行処理のしくみ"
     hash: 5df6e85d
   - key: "よくあるエラーと対処法"
     hash: be0f5177
   - key: "まとめ"
-    hash: 47e2df5f
+    hash: 77cf5eda
   - key: "章末演習"
-    hash: cf3aa3a4
+    hash: 6276e9b9
 ---
 
 # 第15章 マルチスレッドプログラミング 要約
@@ -120,3 +120,4 @@ sections:
 - 2026-11-25: 著者が答えた判断（どれを勧めるか）を本文とまとめに反映した（docs/guides/book-defaults.md）
 - 2026-11-25: 経験の問いを、入門者に起こりがちなこととして一般論で本文に入れた（著者の体験としては書いていない。docs/analysis/author-experience-questions.md）
 - 2026-12-02（本文と付録の相互参照）: デッドロックの文に、付録F（並行プログラミングの理論）への脚注を足した
+- 2026-12-02（章ごとの校閲）: 基礎課題で使う`Semaphore`を、冒頭の「初めて読むときは飛ばしてよいもの」から外した。並列化の効果の測り方の参照先を、時間の比べ方を移した付録Cにした（登録表のchaptersに15を足した）。付録Rへの案内を「次のステップ」の後ろからまとめの後ろへ移した
