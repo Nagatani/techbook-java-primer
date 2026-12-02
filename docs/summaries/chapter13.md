@@ -3,7 +3,7 @@ source: manuscripts/chapter13-exception-handling.md
 summarized: 2026-11-25
 sections:
   - key: "本章の学習目標"
-    hash: 49c410bf
+    hash: 29f9c9f7
   - key: "エラーの種類と対処法"
     hash: 98631f1b
   - key: "例外処理の基本：`try-catch-finally`"
@@ -149,3 +149,4 @@ sections:
 - 2026-11-25: 著者が答えた判断（どれを勧めるか）を本文とまとめに反映した（docs/guides/book-defaults.md）
 - 2026-11-25: 経験の問いを、入門者に起こりがちなこととして一般論で本文に入れた（著者の体験としては書いていない。docs/analysis/author-experience-questions.md）
 - 2026-12-02（本文と付録の相互参照）: 独自例外の節の`IllegalArgumentException`の文に、事前条件を扱う付録Fへの脚注を足した
+- 2026-12-02（章ごとの校閲）: 学習目標5を、初めて読むときは飛ばしてよい節「実践的な例外処理パターン」（リトライ）と、本文で扱うログの書き分けとに分け、前者は第25章に進むときに読めば足りると書いた
