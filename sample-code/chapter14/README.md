@@ -20,9 +20,10 @@ javac -d out *.java
 | [14-2](./14-02/) | TextFileReaderExample.java | `java -cp out TextFileReaderExample` |
 | [14-3](./14-03/) | TextFileWriterExample.java | `java -cp out TextFileWriterExample` |
 | [14-4](./14-04/) | CharacterEncodingExample.java | `java -cp out CharacterEncodingExample` |
-| [14-5](./14-05/) | FileSystemExample.java | `java -cp out FileSystemExample` |
-| [14-6](./14-06/) | CSVProcessingExample.java | `java -cp out CSVProcessingExample` |
-| [14-7](./14-07/) | FileChooserExample.java | `java -cp out FileChooserExample` |
-| [14-8](./14-08/) | TextBlockBasics.java | `java -cp out TextBlockBasics` |
-| [14-9](./14-09/) | TextBlockIndentation.java | `java -cp out TextBlockIndentation` |
-| [14-10](./14-10/) | TextBlockEscaping.java | `java -cp out TextBlockEscaping` |
+| [14-5](./14-05/) | DataStreamExample.java | `java -cp out DataStreamExample` |
+| [14-6](./14-06/) | FileSystemExample.java | `java -cp out FileSystemExample` |
+| [14-7](./14-07/) | CSVProcessingExample.java | `java -cp out CSVProcessingExample` |
+| [14-8](./14-08/) | FileChooserExample.java | `java -cp out FileChooserExample` |
+| [14-9](./14-09/) | TextBlockBasics.java | `java -cp out TextBlockBasics` |
+| [14-10](./14-10/) | TextBlockIndentation.java | `java -cp out TextBlockIndentation` |
+| [14-11](./14-11/) | TextBlockEscaping.java | `java -cp out TextBlockEscaping` |

@@ -156,7 +156,7 @@ claims:
 
   - id: data-stream-big-endian
     claim: DataOutputStreamとDataInputStreamは数値をビッグエンディアンで読み書きする
-    text: 常にビッグエンディアン（上位のバイトから順に並べる順序）で数値を読み書きします
+    text: 数値を常にビッグエンディアン（上位のバイトから順に並べる順序）で読み書きします
     sources:
       - title: DataOutputStream（Java SE 25 API）
         url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/DataOutputStream.html
@@ -171,7 +171,7 @@ claims:
 
   - id: buffered-faster
     claim: 1バイトずつ書くとき、BufferedOutputStreamを通すとFileOutputStreamだけより大幅に速い
-    text: データをバッファーにまとめてから読み書きするため、OSへの読み書きの要求の回数を減らせます
+    text: OSに読み込みを頼むのはまとめて読むときだけで済みます
     verify:
       kind: run
       probe: BufferedSpeed.java

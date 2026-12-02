@@ -37,6 +37,7 @@
   "chapter13-try-catch-finally-flow": "b95c9e1a56fe8e70",
   "chapter14-byte-stream-hierarchy": "1a52b89d8d810cd7",
   "chapter14-char-stream-hierarchy": "e973d85115a689ab",
+  "chapter14-stream-decorator": "a9d0bc1e3a6fb6fa",
   "chapter15-chef-timeline": "3d4e3b12bf48383d",
   "chapter15-deadlock": "8757a0bb2af6deeb",
   "chapter15-executor": "d7eec29878aa9c6c",

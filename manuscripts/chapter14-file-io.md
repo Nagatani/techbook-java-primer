@@ -11,7 +11,8 @@
     - CSVファイルを1行ずつ読み、壊れた行を読み飛ばして集計し、結果を書き出せる
     - 文字コードを指定して読み書きし、文字化けが起きるしくみを説明できる
 3. バイナリファイルと直列化
-    - 数値をバイナリのまま保存する`DataOutputStream`と、オブジェクトを保存する直列化が、どんなときに要るかを説明できる（コード例と`transient`の使い方は付録Cで学べる）
+    - `DataOutputStream`で数値をバイナリのまま保存し、`DataInputStream`で書いたときと同じ順序・同じ型で読み戻せる
+    - オブジェクトを保存する直列化がどんなときに使われるかと、本書が新しい保存処理に使わない理由を説明できる（コード例と`transient`の使い方は付録Cで学べる）
 4. ファイルとフォルダーの操作
     - `Path.of`と`Files`で、フォルダーの作成やファイルのコピー・削除を書ける
 5. Text Blocks
@@ -316,13 +317,94 @@ public class CharacterEncodingExample {
 > ファイルを受け渡す相手と、文字コード・BOMの有無・改行コードを先に取り決め、仕様書に書いておきます。
 > 文字化けは、プログラムの誤りというより、約束の抜けから生まれることが多いのです。
 
-## バイナリファイルの高度な処理 {.advanced}
+## バイナリファイルの読み書き
 
-`int`や`double`などのプリミティブ型の値や文字列を、文字列に変換せずバイナリのまま保存するには、`DataOutputStream`で書きます。
-読み戻すときは`DataInputStream`で、書いたときと同じ順序・同じ型で読みます。
-この2つのクラスは、常にビッグエンディアン（上位のバイトから順に並べる順序）で数値を読み書きします。
-`FileInputStream`や`FileOutputStream`に`BufferedInputStream`・`BufferedOutputStream`を重ねると、データをバッファーにまとめてから読み書きするため、OSへの読み書きの要求の回数を減らせます。
-詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「バイナリファイルの高度な処理」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
+画像やゲームのセーブデータのように、文字ではないデータを収めたファイルをバイナリファイルと呼びます。
+バイナリファイルはバイトストリームで読み書きしますが、`FileOutputStream`の`write`が書けるのはバイトだけです。
+`int`や`double`などのプリミティブ型の値を、文字列に変換せずにそのまま保存するには、値をバイト列に分ける`DataOutputStream`を使います。
+読み戻すときは、バイト列から値を組み立てる`DataInputStream`を使います。
+
+サンプルコード14-5は、5つの型の値を`data.bin`に書き、読み戻す例です。
+
+<span class="listing-number">**サンプルコード14-5**　DataStreamExample.java（11〜47行目）</span>
+
+```java
+public class DataStreamExample {
+    public static void main(String[] args) throws IOException {
+        String filename = "data.bin";
+
+        // 書き込み：値を文字列にせず、バイト列のまま保存する
+        try (DataOutputStream out = new DataOutputStream(
+                new BufferedOutputStream(
+                        new FileOutputStream(filename)))) {
+            out.writeInt(12345);
+            out.writeLong(9876543210L);
+            out.writeDouble(3.14159);
+            out.writeBoolean(true);
+            out.writeUTF("こんにちは、世界！");
+        }
+        long size = Files.size(Path.of(filename));
+        IO.println("ファイルの大きさ: " + size + "バイト");
+
+        // 読み込み：書いたときと同じ順序・同じ型で読む
+        try (DataInputStream in = new DataInputStream(
+                new BufferedInputStream(
+                        new FileInputStream(filename)))) {
+            int i = in.readInt();
+            long l = in.readLong();
+            double d = in.readDouble();
+            boolean b = in.readBoolean();
+            String s = in.readUTF();
+            IO.println("読み込んだ値: %d, %d, %.5f, %b, %s"
+                    .formatted(i, l, d, b, s));
+        }
+
+        // 型を取り違えて読むと、例外にならずに別の値になる
+        try (DataInputStream in = new DataInputStream(
+                new FileInputStream(filename))) {
+            IO.println("先頭をlongとして読んだ値: " + in.readLong());
+        }
+    }
+}
+```
+
+実行結果：
+
+```
+ファイルの大きさ: 50バイト
+読み込んだ値: 12345, 9876543210, 3.14159, true, こんにちは、世界！
+先頭をlongとして読んだ値: 53021371269122
+```
+
+50バイトは、`int`の4バイト、`long`の8バイト、`double`の8バイト、`boolean`の1バイトと、`writeUTF`が書いた29バイトの合計です。
+`writeUTF`は文字列の長さを2バイトで書き、続けて文字を1文字あたり1〜3バイトで書きます（日本語の9文字で27バイト）<span class="footnote">`writeUTF`が使う形式は、UTF-8を少し変えた「修正UTF-8」です。長さを2バイトで表すため、1回に書ける文字列は65535バイトまでです。</span>。
+ファイルには値だけが並び、型の情報は入りません。
+そのため、読むときは書いたときと同じ順序・同じ型で読みます。
+最後の例のように先頭の8バイトを`long`として読むと、`int`の12345と次の`long`の前半がつながった、まったく別の値になります。
+例外は起きないので、読み方の誤りはプログラムを書く側が防ぐしかありません。
+なお、ファイルの終わりを越えて読もうとすると`EOFException`が発生します。
+
+`DataOutputStream`と`DataInputStream`は、数値を常にビッグエンディアン（上位のバイトから順に並べる順序）で読み書きします<span class="footnote">ビッグエンディアンとリトルエンディアンという呼び名は、『ガリバー旅行記』で、卵を太い端と細い端のどちらから割るかで争う人々の話に由来します。</span>。
+C言語で`int`の変数をそのまま`fwrite`すると、CPUに合わせた順序で書かれ、多くのPCではリトルエンディアン（下位のバイトから並べる順序）になります。
+C言語のプログラムが書いたファイルをJavaで読むときは、バイトの順序が合っているかを確かめてください。
+
+### ストリームを重ねて機能を組み合わせる
+
+サンプルコード14-5では、`FileInputStream`を`BufferedInputStream`で包み、さらに`DataInputStream`で包んでいます。
+次の図のように、それぞれのストリームは1つの役割だけを受け持ちます。
+
+<div class="figure">
+
+![ストリームを重ねて読む（サンプルコード14-5）](images/diagrams/chapter14-stream-decorator.svg)
+
+</div>
+
+`BufferedInputStream`は、ファイルからまとめて読んだバイトを内部の配列（バッファー）にため、少しずつ渡します。
+`readInt`のように数バイトずつ読む処理でも、OSに読み込みを頼むのはまとめて読むときだけで済みます。
+書き込み側の`BufferedOutputStream`も、バイトをためてからまとめて書きます。
+このように、1つの機能を持つクラスで別のオブジェクトを包んで機能を足していく設計を、デコレーターパターンと呼びます。
+本章のはじめに見た`new BufferedReader(new FileReader(path))`も同じ形です。
+第16章で学ぶソケットでも、接続から得たストリームを`DataInputStream`・`DataOutputStream`で包めば、同じメソッドで値を送受信できます。
 
 ## オブジェクトの直列化（シリアライズ） {.advanced}
 
@@ -350,7 +432,7 @@ Java 7で導入された`java.nio.file`パッケージ（NIO.2）<span class="fo
 本書が`Path`と`Files`を使うのは、失敗の理由がわかるからです。
 `File`の`delete()`は削除に失敗しても`false`を返すだけですが、`Files.delete`はファイルがない・ディレクトリが空でないといった理由ごとの例外を投げます。
 
-<span class="listing-number">**サンプルコード14-5**　FileSystemExample.java（5〜45行目）</span>
+<span class="listing-number">**サンプルコード14-6**　FileSystemExample.java（5〜45行目）</span>
 
 ```java
 public class FileSystemExample {
@@ -419,7 +501,7 @@ CSV（Comma-Separated Values）形式は、表計算データやデータベー�
 Excelやほかのシステムが作ったCSVは、引用符やBOMが入りうるので、第26章のようにApache Commons CSVなどのライブラリで読みます。
 次は、基本的なCSVの読み込みと書き込みの実装例です。
 
-<span class="listing-number">**サンプルコード14-6**　CSVProcessingExample.java（6〜54行目）</span>
+<span class="listing-number">**サンプルコード14-7**　CSVProcessingExample.java（6〜54行目）</span>
 
 ```java
 public class CSVProcessingExample {
@@ -498,7 +580,7 @@ Swingを使ったGUIプログラミングは第17章「GUIプログラミング�
 次のプログラムを実行するとダイアログが開き、選んだファイルのパスが表示されます。
 GUIのアプリケーションに組み込むときは、第17章で学ぶ起動の手順（`SwingUtilities.invokeLater`）に従い、ウィンドウのなかから`JFileChooser`を開きます。
 
-<span class="listing-number">**サンプルコード14-7**　FileChooserExample.java</span>
+<span class="listing-number">**サンプルコード14-8**　FileChooserExample.java</span>
 
 ```java
 import javax.swing.*;
@@ -553,7 +635,7 @@ Text Blocksが導入される前は、複数行の文字列を作るために、
 
 Text Blocksは三重引用符（`"""`）を使用して複数行文字列を定義します。
 
-<span class="listing-number">**サンプルコード14-8**　TextBlockBasics.java</span>
+<span class="listing-number">**サンプルコード14-9**　TextBlockBasics.java</span>
 
 ```java
 public class TextBlockBasics {
@@ -607,7 +689,7 @@ public class TextBlockBasics {
 
 Text Blocksのもっとも重要な特徴の1つは、共通インデントの自動除去です<span class="footnote">基準となるインデントを決めるときは、閉じる`"""`だけの行も数に入ります。閉じる`"""`を本文の行より左に置くと、その差の分だけ各行の先頭に空白が残ります。</span>。
 
-<span class="listing-number">**サンプルコード14-9**　TextBlockIndentation.java（1〜15、27〜35行目）</span>
+<span class="listing-number">**サンプルコード14-10**　TextBlockIndentation.java（1〜15、27〜35行目）</span>
 
 ```java
 public class TextBlockIndentation {
@@ -680,7 +762,7 @@ Text Blocksでは、`"`をそのまま書けるので、引用符のエスケー
 ただし、すべてのエスケープが要らなくなるわけではありません。
 `\`は通常の文字列と同じく`\\`と書き、`"""`を文字として含めるときは`\"""`と書きます。
 
-<span class="listing-number">**サンプルコード14-10**　TextBlockEscaping.java</span>
+<span class="listing-number">**サンプルコード14-11**　TextBlockEscaping.java</span>
 
 ```java
 public class TextBlockEscaping {

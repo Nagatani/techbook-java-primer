@@ -171,6 +171,8 @@ java RestApiDemo
 
 ## 実装のヒント
 
+`DataInputStream`・`DataOutputStream`の使い方（同じ順序・同じ型で読む、`writeUTF`の形式）は、本文第14章の「バイナリファイルの読み書き」（サンプルコード14-5）で説明しています。ソケットの`getInputStream()`・`getOutputStream()`が返すストリームを包めば、ファイルと同じメソッドで送受信できます。
+
 ```java
 // 受け取る側: 大きさの分だけ読む。readの戻り値は、要求より少ないことがある
 long received = 0;

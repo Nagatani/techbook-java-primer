@@ -1,6 +1,6 @@
 # 第14章 発展課題
 
-参考：課題1で使う`DataOutputStream`・`DataInputStream`と`BufferedInputStream`・`BufferedOutputStream`は、本文では要点だけを説明しています。詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「バイナリファイルの高度な処理（第14章）」（`appendix/language-advanced/`）にあります。
+参考：課題1で使う`DataOutputStream`・`DataInputStream`と`BufferedInputStream`・`BufferedOutputStream`は、本文第14章の「バイナリファイルの読み書き」（サンプルコード14-5）で説明しています。
 
 ## 学習目標
 - `DataOutputStream`・`DataInputStream`で、数値や文字列をバイナリ形式で読み書きする

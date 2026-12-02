@@ -65,12 +65,6 @@
     "overflows": [],
     "collisions": []
   },
-  "chapter05-inheritance-hierarchy": {
-    "minFont": 16,
-    "overlaps": [],
-    "overflows": [],
-    "collisions": []
-  },
   "chapter05-polymorphism": {
     "minFont": 16,
     "overlaps": [],
@@ -228,6 +222,12 @@
     "collisions": []
   },
   "chapter14-char-stream-hierarchy": {
+    "minFont": 16,
+    "overlaps": [],
+    "overflows": [],
+    "collisions": []
+  },
+  "chapter14-stream-decorator": {
     "minFont": 16,
     "overlaps": [],
     "overflows": [],
