@@ -28,6 +28,8 @@
 | GitHubのリリース | `v*`のタグをpush | リリースの添付ファイル（PDF・EPUB） | タグで決まる | 配布（[07-release.md](07-release.md)） |
 | 入稿用PDF | `npm run build:press` | `output/techbook-java-primer-press-vol1.pdf`・`-vol2.pdf` | release | 印刷所（PDF/X-1a） |
 
+ALPHA版のPDF・正規版のPDF・KDPの本文PDF・EPUBは、`npm run build:all`でまとめて作れます（図の変換は1回だけ。1つが失敗しても残りを作り、最後に結果の一覧を出す。約6分）。入稿用PDFはDockerが要るので含みません。
+
 本は上巻（第1〜13章、付録A〜P）と下巻（第14〜26章、付録P〜W）の2冊に分けています（2026-12-01〜）。PDFとEPUBのコマンドは`scripts/build-volumes.js`で2冊を順に作ります。片方だけを作るときは`npm run build -- --volume 2`のように巻を指定します。巻の定義は`scripts/book-volumes.js`、原稿の出し分けは`scripts/vfm-volume.js`です。
 
 - 章の番号は2冊を通して付ける。下巻のノンブルは第14章を1ページとして数える

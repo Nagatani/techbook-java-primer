@@ -93,6 +93,14 @@ npm run build:press
 
 トンボだけを付けたい場合などは、`npm run build -- --crop-marks --bleed 3mm`のように、`--`の後ろにVivliostyleのオプションを渡せます。
 
+### build:all
+ALPHA版のPDF、正規版のPDF、KDPの本文PDF、EPUBを、上巻・下巻の順にまとめて生成します（`scripts/build-all.js`）。図の変換は最初の1回だけ行います。1つが失敗しても残りを作り、最後に結果の一覧を出します。入稿用PDF（`build:press`）は含みません。全部で6分ほどかかります。
+
+```
+npm run build:all
+npm run build:all -- --volume 2   # 下巻だけ
+```
+
 ### build4web
 Web公開用にHTML形式で生成します。Web版は上巻と下巻を合わせた1冊です。出力先: `dist/`
 
