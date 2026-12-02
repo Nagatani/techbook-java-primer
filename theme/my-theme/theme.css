@@ -826,8 +826,11 @@ pre.code-excerpt .code-segment {
   background-color: #f9f9f9;
   border: 1px solid #666;
   border-radius: 4px;
-  /* 左の余白に行番号（4桁まで）を置く */
-  padding: 0 1em 0.75em 5.5ch;
+  /*
+   * 左右の余白は枠ではなく行（.code-line）に付ける。見出しは文字の大きさと書体がコードと違い、
+   * 枠の余白（ch・em）を負のマージンで打ち消すと長さが合わず、帯が枠線からはみ出していた（2026-12-02）
+   */
+  padding: 0 0 0.75em;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
@@ -838,6 +841,11 @@ pre.code-excerpt[class*="language-java"] .code-segment {
 
 pre.code-excerpt .code-segment + .code-segment {
   margin-top: 0.6em;
+}
+
+/* 左の余白に行番号（4桁まで）を置く */
+pre.code-excerpt .code-segment .code-line {
+  margin: 0 1em 0 5.5ch;
 }
 
 /*
@@ -870,10 +878,16 @@ p:has(span.listing-number) + pre.code-excerpt .code-segment:first-child {
   border-radius: 0 0 4px 4px;
 }
 
+p:has(span.listing-number) + pre.code-excerpt .code-segment:first-child .code-segment-label {
+  border-radius: 0;
+}
+
 pre.code-excerpt .code-segment-label {
   display: block;
-  margin: 0 -1em 0.4em -5.5ch;
+  margin: 0 0 0.4em;
   padding: 0.15em 1em;
+  /* 枠の角丸（4px）の内側に収める */
+  border-radius: 3px 3px 0 0;
   background-color: #ececec;
   border-bottom: 1px solid #ccc;
   color: #444;
@@ -1452,11 +1466,13 @@ article > h1:first-child,
 /* サンプルコードの図番号スタイル - 改ページ制御強化版 */
 .listing-number {
   display: block;
-  text-align: center;
+  /* 左揃え。両端揃えを引き継ぐと、折り返した行の字間が開く */
+  text-align: left;
+  text-indent: 0;
   background-color: #f0f0f0;
   color: #666;
   font-size: 0.85em;
-  padding: 0.3em 0;
+  padding: 0.3em 1em;
   margin-top: 1rem;
   margin-bottom: -1px; /* コードブロックとの間隔を詰める */
   border-radius: 4px 4px 0 0;
