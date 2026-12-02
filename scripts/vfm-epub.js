@@ -21,8 +21,8 @@
  * - 紙面のテーマが :has() で見分けている要素にクラスを付ける（Kindleは :has() に対応しない）。
  *   サンプルコードのキャプションの段落に p.listing-caption、その次のコードブロックに pre.after-caption、
  *   コラム（題が strong.column-section の引用）に blockquote.column
- * - コードの1行の字下げ（ch）をemに直す（Kindleは ch の単位に対応しない。等幅の書体 Source Code Pro の
- *   1文字の幅は0.6em）
+ * - コードの1行の字下げを行番号の幅にそろえる（fixCodeIndent。Kindleは大きな負の text-indent と ch の単位を
+ *   正しく扱えない）
  */
 const path = require('path');
 const { layoutForSrc } = require('./diagram-size.js');
@@ -102,11 +102,6 @@ function addCodeLineNumbers(tree) {
     const line = node.properties && node.properties.dataLine;
     if (line === undefined || line === null || line === '') return;
     node.children.unshift(el('span', { className: ['code-line-number'] }, [text(String(line).padStart(3, ' ') + ' ')]));
-    // 折り返した続きの行の字下げ（vfm-code-lines.js が書く padding-left と負の text-indent）に、行番号の4文字を足す
-    const style = node.properties.style;
-    const m = typeof style === 'string' && style.match(/padding-left:\s*(\d+)ch/);
-    const indent = (m ? Number(m[1]) : 0) + 4;
-    node.properties.style = `padding-left: ${indent}ch; text-indent: -${indent}ch;`;
     return false;
   });
 }
@@ -158,13 +153,19 @@ function markBlocks(tree) {
   });
 }
 
-/** コードの1行の字下げを ch から em に直す（等幅の書体の1文字は0.6em） */
-function chToEm(tree) {
+/**
+ * コードの1行の字下げを、行番号の幅（4文字。等幅の書体 Source Code Pro の1文字は0.6em）だけにそろえる。
+ * 紙面は折り返した続きの行をその行の字下げ＋4文字から始めるが（vfm-code-lines.js が行ごとに padding-left と
+ * 負の text-indent を書く）、Kindleは大きな負の text-indent を正しく扱えず、字下げの深い行ほど行番号が右にずれる。
+ * また ch の単位にも対応しない。そのため、行番号のある行は折り返した続きを行番号の右から始め、
+ * 行番号のない行（実行結果など）は字下げを付けない
+ */
+function fixCodeIndent(tree) {
   walk(tree, (node) => {
     if (!(isElement(node, 'span') && hasClass(node, 'code-line'))) return;
-    const style = node.properties.style;
-    if (typeof style !== 'string') return false;
-    node.properties.style = style.replace(/(-?\d+(?:\.\d+)?)ch/g, (_, v) => `${Number((Number(v) * 0.6).toFixed(2))}em`);
+    const numbered = (node.children || []).some((c) => hasClass(c, 'code-line-number'));
+    if (numbered) node.properties.style = 'padding-left: 2.4em; text-indent: -2.4em;';
+    else delete node.properties.style;
     return false;
   });
 }
@@ -178,7 +179,7 @@ function rehypeEpub() {
     useDiagramPngs(tree);
     replaceCellAlign(tree);
     markBlocks(tree);
-    chToEm(tree);
+    fixCodeIndent(tree);
   };
 }
 

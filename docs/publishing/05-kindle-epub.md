@@ -23,7 +23,7 @@ npm run build:epub   # → output/techbook-java-primer-vol1.epub・-vol2.epub（
 - 表紙は原稿の表紙を描いた画像（`manuscripts/images/epub/cover.jpg`、1801×2560px）
 - 図はPNG（2倍の解像度、白地）。MermaidのSVGは文字の描き方がKindleで表示されないため
 - コードは、同梱した等幅の書体Source Code Pro（紙面と同じ。`scripts/epub-assets.js`がTrueTypeにして`manuscripts/images/epub/fonts/`に置く）で表示する。日本語のKindleは等幅の書体を持たず、`monospace`の指定だけではコードが読者の選んだゴシック・明朝になるため（2026-12-02）。同梱したのは基本ラテン文字だけで、コードの中の日本語は読者の書体で出る
-- 見出し・コード・表・コラムの色と罫線は、紙面のテーマに合わせる（2026-12-02）。Kindleが対応しない`:has()`で紙面が見分けている要素には、`scripts/vfm-epub.js`がクラスを付ける（キャプションの`p.listing-caption`、その次のコードの`pre.after-caption`、コラムの`blockquote.column`）。Kindleが`ch`の単位に対応しないので、コードの行の字下げはemに直す
+- 見出し・コード・表・コラムの色と罫線は、紙面のテーマに合わせる（2026-12-02）。Kindleが対応しない`:has()`で紙面が見分けている要素には、`scripts/vfm-epub.js`がクラスを付ける（キャプションの`p.listing-caption`、その次のコードの`pre.after-caption`、コラムの`blockquote.column`）。コードの折り返した続きの行は、紙面と違って行番号の右（コードの左端）から始める。Kindleは大きな負の`text-indent`と`ch`の単位を正しく扱えず、紙面と同じ字下げにすると字下げの深い行ほど行番号が右にずれたため（2026-12-02、Kindle Previewer 4で確かめた）
 - 本文の文字の大きさ・行間・余白・書体と地の色は、読者の設定が優先される。こちらで決められるのは見出し・コード・表・コラムなどの装飾まで
 
 ## 確かめる
@@ -58,7 +58,8 @@ Kindle Previewer 3（Amazonの無料のアプリ。「Kindle Previewer」で検�
     + 節の見出しに「5章 - 3」の番号が付いている
 - コード
     + 行番号が付き、等幅でそろっている
-    + 長い行が折り返したとき、続きの行が行番号の右から始まっている
+    + 長い行が折り返したとき、続きの行が行番号の右（コードの左端）から始まっている
+    + 字下げの深い行でも、行番号が縦にそろっている
     + 文字の大きさを大きくしても読める
 - 脚注
     + 本文の番号を押すとポップアップで出る（Kindle端末とアプリ）
