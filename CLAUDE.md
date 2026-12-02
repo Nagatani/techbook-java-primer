@@ -48,6 +48,7 @@ The book follows a spiral curriculum model where concepts are introduced at basi
    - 章内に演習セクションは意図的に設けない方針
    - リンク形式: `https://github.com/Nagatani/techbook-java-primer/tree/main/exercises/chapterXX/`
    - 全26章でこの形式を採用済み
+   - 生成AIの使い方（2026-12-02〜、著者の指示）: 演習全体の`exercises/README.md`の「生成AIの使い方」に、課題の段階ごとの使い方（基礎はコードを生成させない、発展は書いたあとのレビューだけ、チャレンジは生成してよいがやりとりと採否の理由を残す）を書き、各章のREADMEの末尾「この課題での生成AIの使い方」に、その章の内容で生成されたコードを確かめる点を書いた。考え方は「はじめに」のコラム「コードを生成AIが書く時代に、自分で書いて学ぶ理由」と同じ。章を足したり課題の段階を変えたりしたら、両方を直す
    - 古いコードを読む教材（2026-12-02〜、著者の指示）: 本書の書き方が広まる前の古いコード（`java.util.Date`、`Vector`・`Hashtable`、`finally`での`close()`、`File`・`FileReader`、`wait`・`notifyAll`、`HttpURLConnection`）を読んで問いに答え、書き換える教材を`exercises/legacy-code-reading/`に置く。本には載せず、各章の演習のREADMEから案内する。古いコードの`Legacy〜.java`はわざと誤りを残し、書き換えの例は`answers/`に置く
 
 2. **Appendix Structure**: 付録はGitHubリポジトリへの参照として実装
