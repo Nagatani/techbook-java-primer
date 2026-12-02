@@ -8,6 +8,9 @@
  * - 図: manuscripts/images/diagrams/*.svg を、2倍の解像度で白地のPNGにする
  *   （manuscripts/images/epub/diagrams/*.png）。Mermaidの図は文字をforeignObjectで描いており、
  *   KindleではSVGのままだと文字が出ないため。SVGより新しいPNGがあれば作り直さない
+ * - 書体: コードの等幅の書体 Source Code Pro（紙面と同じ。theme/my-theme/fonts/ のwoff2）を、
+ *   Kindleが対応するTrueType（manuscripts/images/epub/fonts/*.ttf）に変換する。日本語のKindleは
+ *   等幅の書体を持たず、monospace を指定してもコードが読者の選んだゴシック・明朝で表示されるため
  *
  * images/epub/ はビルドのたびに作る生成物なので、リポジトリには入れない（.gitignore）。
  * あわせて、EPUBの作業用ディレクトリ（.vivliostyle-epub、vivliostyle.config.js の workspaceDir）を空にする。
@@ -17,6 +20,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const puppeteer = require('puppeteer');
+const subsetFont = require('subset-font');
 const { documentProcessor } = require('./vfm-section-label.js');
 
 const ROOT = path.join(__dirname, '..');
@@ -24,6 +28,8 @@ const MANUSCRIPTS = path.join(ROOT, 'manuscripts');
 const DIAGRAMS = path.join(MANUSCRIPTS, 'images/diagrams');
 const OUT = path.join(MANUSCRIPTS, 'images/epub');
 const OUT_DIAGRAMS = path.join(OUT, 'diagrams');
+const OUT_FONTS = path.join(OUT, 'fonts');
+const FONT_SRC = path.join(ROOT, 'theme/my-theme/fonts/source-code-pro');
 
 // B5（176×250mm）をCSSの96dpiで描いた大きさ
 const PAGE_W = Math.round((176 / 25.4) * 96);
@@ -70,9 +76,24 @@ async function renderDiagrams(browser) {
   console.log(`図: ${svgs.length}枚（作り直したもの ${made}枚）`);
 }
 
+/** Source Code Pro（基本ラテン文字の範囲）をTrueTypeにする。名前は theme/epub-theme.css の @font-face と合わせる */
+async function convertFonts() {
+  let chars = '';
+  for (let c = 0x20; c < 0x7f; c++) chars += String.fromCharCode(c);
+  chars += '\u00a0¡¢£¤¥¦§¨©ª«¬®¯°±²³´µ¶·¸¹º»¼½¾¿×÷‘’“”•…–—→←↑↓';
+  for (const weight of [400, 700]) {
+    const src = fs.readFileSync(path.join(FONT_SRC, `source-code-pro-latin-${weight}-normal.woff2`));
+    const ttf = await subsetFont(src, chars, { targetFormat: 'truetype' });
+    fs.writeFileSync(path.join(OUT_FONTS, `source-code-pro-${weight}.ttf`), ttf);
+  }
+  console.log('書体: manuscripts/images/epub/fonts/source-code-pro-{400,700}.ttf');
+}
+
 async function main() {
   fs.rmSync(path.join(ROOT, '.vivliostyle-epub'), { recursive: true, force: true });
   fs.mkdirSync(OUT_DIAGRAMS, { recursive: true });
+  fs.mkdirSync(OUT_FONTS, { recursive: true });
+  await convertFonts();
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'epub-assets-'));
   const browser = await puppeteer.launch({ headless: true });
   try {

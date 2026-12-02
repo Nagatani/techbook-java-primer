@@ -18,6 +18,11 @@
  *   紙面での幅を本文の幅（141mm）に対する割合で指定する。Mermaidの図は文字をforeignObjectで描いており、
  *   KindleではSVGのままだと文字が出ない
  * - 表のセルの align 属性を text-align のスタイルに替える（EPUB 3では align を使えない）
+ * - 紙面のテーマが :has() で見分けている要素にクラスを付ける（Kindleは :has() に対応しない）。
+ *   サンプルコードのキャプションの段落に p.listing-caption、その次のコードブロックに pre.after-caption、
+ *   コラム（題が strong.column-section の引用）に blockquote.column
+ * - コードの1行の字下げ（ch）をemに直す（Kindleは ch の単位に対応しない。等幅の書体 Source Code Pro の
+ *   1文字の幅は0.6em）
  */
 const path = require('path');
 const { layoutForSrc } = require('./diagram-size.js');
@@ -57,7 +62,8 @@ function addSectionLabels(tree) {
     n += 1;
     const label = node.properties && node.properties.dataChapter;
     if (!label) return;
-    node.children.unshift(el('span', { className: ['section-label'] }, [text(`${label} - ${n}`)]), text(' '));
+    // 紙面と同じく番号を題の上の行に置く（Kindleでは span を block にしても改行されないことがあるので br を入れる）
+    node.children.unshift(el('span', { className: ['section-label'] }, [text(`${label} - ${n}`)]), text(' '), el('br'));
   });
 }
 
@@ -133,6 +139,36 @@ function replaceCellAlign(tree) {
   });
 }
 
+/** 紙面のテーマが :has() で見分けている要素に、EPUBのテーマで使うクラスを付ける */
+function markBlocks(tree) {
+  const addClass = (node, name) => { node.properties.className = [...classesOf(node), name]; };
+  walk(tree, (node) => {
+    if (!node.children) return;
+    const kids = node.children.filter((c) => isElement(c));
+    kids.forEach((child, i) => {
+      if (isElement(child, 'p') && (child.children || []).some((c) => hasClass(c, 'listing-number'))) {
+        addClass(child, 'listing-caption');
+        if (isElement(kids[i + 1], 'pre')) addClass(kids[i + 1], 'after-caption');
+      }
+      if (isElement(child, 'blockquote')) {
+        const first = (child.children || []).find((c) => isElement(c));
+        if (isElement(first, 'p') && (first.children || []).some((c) => hasClass(c, 'column-section'))) addClass(child, 'column');
+      }
+    });
+  });
+}
+
+/** コードの1行の字下げを ch から em に直す（等幅の書体の1文字は0.6em） */
+function chToEm(tree) {
+  walk(tree, (node) => {
+    if (!(isElement(node, 'span') && hasClass(node, 'code-line'))) return;
+    const style = node.properties.style;
+    if (typeof style !== 'string') return false;
+    node.properties.style = style.replace(/(-?\d+(?:\.\d+)?)ch/g, (_, v) => `${Number((Number(v) * 0.6).toFixed(2))}em`);
+    return false;
+  });
+}
+
 function rehypeEpub() {
   return (tree) => {
     if (currentTarget() !== 'epub') return;
@@ -141,6 +177,8 @@ function rehypeEpub() {
     addCodeLineNumbers(tree);
     useDiagramPngs(tree);
     replaceCellAlign(tree);
+    markBlocks(tree);
+    chToEm(tree);
   };
 }
 

@@ -9,9 +9,29 @@
  * - CSSの変数（var()）、Q・mmの単位、@page、生成内容（::before の attr() やカウンター）を使わない。
  *   節番号・コードの行番号・脚注は scripts/vfm-epub.js がHTMLに書き込む
  * - 文字の大きさはemと%で指定し、本文の大きさと行間はリーダーの設定に任せる
- * - フォントは指定しない（リーダーの明朝・ゴシックを使う）。コードだけ等幅にする
+ * - フォントは指定しない（リーダーの明朝・ゴシックを使う）。コードだけ、同梱した等幅の書体
+ *   Source Code Pro（紙面と同じ。scripts/epub-assets.js がTrueTypeにする）にする
+ * - 見出し・コード・表・コラムの装飾は、紙面のテーマ（my-theme/theme.css）の色と罫線に合わせる。
+ *   Kindleが対応しない :has()、::before の生成内容、グラデーション、角丸に頼らない
+ *   （:has() で見分けていた要素には scripts/vfm-epub.js がクラスを付ける）
  * - 地の色は付けない（リーダーの夜間モードで文字が読めなくなる）。コードと表の地は薄い灰色にとどめる
  */
+
+/* ---- 書体 ---- */
+/* 基本ラテン文字だけを含む。コードの中の日本語は、読者が選んだ書体で表示される */
+@font-face {
+  font-family: "Source Code Pro";
+  font-weight: normal;
+  font-style: normal;
+  src: url("../images/epub/fonts/source-code-pro-400.ttf");
+}
+
+@font-face {
+  font-family: "Source Code Pro";
+  font-weight: bold;
+  font-style: normal;
+  src: url("../images/epub/fonts/source-code-pro-700.ttf");
+}
 
 /* ---- 本文 ---- */
 p {
@@ -38,19 +58,27 @@ a.code-url {
 }
 
 /* ---- 見出し ---- */
+/* 章の題（紙面の章タイトルの帯: 上の青い線、薄い灰色の地、中央揃え） */
 h1 {
-  margin: 0 0 2em;
-  padding: 0.6em 0 0.5em;
-  border-bottom: 2px solid #3478b8;
+  margin: 0 0 1.5em;
+  padding: 0.8em 0.5em 0.7em;
+  border-top: 3px solid #3498db;
+  border-bottom: 1px solid #dee2e6;
+  background-color: #f1f3f5;
+  color: #2c3e50;
   font-size: 1.5em;
-  line-height: 1.4;
+  line-height: 1.3;
+  text-align: center;
   page-break-before: always;
 }
 
 h1 b {
   display: block;
+  margin-bottom: 0.3em;
   font-size: 0.6em;
-  color: #3478b8;
+  font-weight: normal;
+  letter-spacing: 0.3em;
+  color: #3498db;
 }
 
 h1 span {
@@ -60,17 +88,34 @@ h1 span {
 h1 small {
   display: block;
   margin-top: 0.4em;
-  font-size: 0.6em;
+  font-size: 0.55em;
   font-weight: normal;
+  font-style: italic;
+  color: #495057;
 }
 
+/* 節の見出し（紙面: 左の青い線、薄い灰色の地、下の罫線。番号は青地に白の文字） */
 h2 {
-  margin: 2em 0 0.8em;
-  padding: 0.2em 0 0.2em 0.5em;
-  border-left: 4px solid #3478b8;
-  font-size: 1.25em;
+  margin: 1.8em 0 0.6em;
+  padding: 0.3em 0.5em 0.35em;
+  border-left: 4px solid #3498db;
+  border-bottom: 1px solid #dee2e6;
+  background-color: #f8f9fa;
+  color: #2c3e50;
+  font-size: 1.3em;
   line-height: 1.4;
   page-break-after: avoid;
+}
+
+h2 .section-label {
+  display: inline-block;
+  margin-bottom: 0.3em;
+  padding: 0.1em 0.6em;
+  background-color: #3498db;
+  color: #ffffff;
+  font-size: 0.55em;
+  font-weight: bold;
+  letter-spacing: 0.08em;
 }
 
 .advanced-label {
@@ -84,29 +129,26 @@ h2 {
   vertical-align: middle;
 }
 
-h2 .section-label {
-  display: block;
-  font-size: 0.65em;
-  color: #3478b8;
-}
-
 h3 {
-  margin: 1.6em 0 0.6em;
-  padding-left: 0.4em;
-  border-left: 3px solid #3478b8;
-  font-size: 1.1em;
+  margin: 1.4em 0 0.4em;
+  padding-left: 0.5em;
+  border-left: 4px solid #3498db;
+  color: #2c3e50;
+  font-size: 1.15em;
+  line-height: 1.4;
   page-break-after: avoid;
 }
 
 h4 {
-  margin: 1.4em 0 0.4em;
-  font-size: 1em;
-  color: #1f5f99;
+  margin: 1.2em 0 0.3em;
+  color: #2c7fb8;
+  font-size: 1.05em;
   page-break-after: avoid;
 }
 
 h5 {
-  margin: 1.2em 0 0.4em;
+  margin: 1.1em 0 0.3em;
+  color: #2c3e50;
   font-size: 1em;
   page-break-after: avoid;
 }
@@ -122,28 +164,29 @@ li {
   margin: 0.15em 0;
 }
 
-/* ---- インラインコード ---- */
-/* 「monospace, monospace」と2つ書くと、ブラウザーが等幅の文字を小さくする既定の動きを止められる */
+/* ---- インラインコード（紙面: 薄い灰色の地に濃い赤の文字） ---- */
 code {
-  font-family: monospace, monospace;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.9em;
 }
 
 p code,
 li code,
 td code,
-th code {
+th code,
+dd code {
   padding: 0 0.15em;
-  background-color: #f0f0f0;
+  background-color: #f5f5f5;
+  color: #c0103f;
 }
 
-/* ---- コードブロック ---- */
+/* ---- コードブロック（紙面: 濃い灰色の罫線、薄い灰色の地。Javaは左にオレンジの線） ---- */
 pre {
   margin: 0.6em 0 1em;
   padding: 0.5em 0.6em;
-  border: 1px solid #d8d8d8;
-  background-color: #f7f7f7;
-  font-family: monospace, monospace;
+  border: 1px solid #666666;
+  background-color: #f9f9f9;
+  font-family: "Source Code Pro", monospace;
   font-size: 0.8em;
   line-height: 1.5;
   white-space: pre-wrap;
@@ -151,9 +194,24 @@ pre {
   text-indent: 0;
 }
 
+pre.language-java {
+  border-left: 4px solid #f89820;
+}
+
+pre.language-c {
+  border-left: 4px solid #00599c;
+}
+
+/* bashのブロックは左の緑の線で区別する（紙面と同じ） */
+pre.language-bash,
+pre.language-shell {
+  border-left: 4px solid #4eaa25;
+}
+
 pre code {
   padding: 0;
   background: none;
+  color: #222222;
   font-size: 1em;
 }
 
@@ -162,76 +220,145 @@ pre .code-line {
 }
 
 pre .code-line-number {
-  color: #888;
-}
-
-pre .code-segment {
-  display: block;
-}
-
-pre .code-segment + .code-segment {
-  margin-top: 0.6em;
-  padding-top: 0.4em;
-  border-top: 1px dashed #bbb;
-}
-
-pre .code-segment-label {
-  display: block;
-  margin-bottom: 0.2em;
-  color: #555;
-  font-weight: bold;
+  color: #888888;
 }
 
 /* 実行結果（言語を指定していないブロック）は白地にする */
 pre.code-plain {
+  background-color: #ffffff;
+}
+
+/* 複数の範囲を抜き出したサンプル: 範囲ごとに枠を分け、枠の頭にファイル名と行の帯を置く（紙面と同じ） */
+pre.code-excerpt {
+  padding: 0;
+  border: none;
   background-color: transparent;
 }
 
-/* bashのブロックは左の緑の線で区別する（紙面と同じ） */
-pre.language-bash {
-  border-left: 4px solid #3c9a5f;
+pre.code-excerpt .code-segment {
+  display: block;
+  margin-top: 0.6em;
+  padding: 0 0.6em 0.5em;
+  border: 1px solid #666666;
+  background-color: #f9f9f9;
 }
 
-/* サンプルコードの番号（コードブロックの直前の段落） */
+pre.code-excerpt.after-caption .code-segment:first-child {
+  margin-top: 0;
+}
+
+pre.language-java.code-excerpt .code-segment {
+  border-left: 4px solid #f89820;
+}
+
+pre.language-c.code-excerpt .code-segment {
+  border-left: 4px solid #00599c;
+}
+
+/* 帯は枠の左右の余白（0.6em）を打ち消して枠いっぱいに広げる。文字の大きさはコードと同じにする（emがそろう） */
+pre .code-segment-label {
+  display: block;
+  margin: 0 -0.6em 0.4em;
+  padding: 0.15em 0.6em;
+  border-bottom: 1px solid #cccccc;
+  background-color: #ececec;
+  color: #444444;
+  font-family: sans-serif;
+  font-weight: bold;
+}
+
+/* サンプルコードのキャプション（紙面: 灰色の帯をコードの枠の上につなげる） */
+p.listing-caption {
+  margin-top: 1em;
+  text-indent: 0;
+}
+
 .listing-number {
   display: block;
-  margin-top: 1em;
+  padding: 0.3em 0.8em;
+  border: 1px solid #dddddd;
+  border-bottom: none;
+  background-color: #f0f0f0;
+  color: #666666;
   font-size: 0.85em;
-  color: #444;
+  text-align: left;
 }
 
-/* 構文の色分け（明るい地で読める濃い色にする） */
-.token.comment,
-.token.doc-comment {
-  color: #5c6b5c;
-  font-style: italic;
+.listing-number strong {
+  color: #555555;
 }
 
+pre.after-caption {
+  margin-top: 0;
+}
+
+/* 構文の色分け（紙面と同じ色） */
 .token.keyword,
-.token.boolean {
-  color: #0033b3;
+.token.operator {
+  color: #0066cc;
+  font-weight: bold;
 }
 
 .token.string,
 .token.char,
-.token.triple-quoted-string {
-  color: #067d17;
+.token.attr-value {
+  color: #a31515;
+}
+
+.token.comment,
+.token.doc-comment {
+  color: #4f7f3a;
+  font-style: italic;
 }
 
 .token.number {
-  color: #1750eb;
-}
-
-.token.annotation,
-.token.function {
-  color: #00627a;
+  color: #4d6a3f;
 }
 
 .token.class-name {
-  color: #000000;
+  color: #26705f;
+  font-weight: bold;
 }
 
-/* ---- 表 ---- */
+.token.function {
+  color: #af4f14;
+  font-weight: bold;
+}
+
+.token.punctuation {
+  color: #666666;
+}
+
+.token.annotation {
+  color: #1f5fa8;
+  font-weight: bold;
+  font-style: italic;
+}
+
+.token.builtin,
+.token.type {
+  color: #26705f;
+  font-style: italic;
+}
+
+.token.namespace,
+.token.attr-name {
+  color: #8a3f85;
+}
+
+.token.constant {
+  color: #0b5e8c;
+  font-weight: bold;
+}
+
+.token.boolean,
+.token.null,
+.token.tag {
+  color: #1f5fa8;
+  font-weight: bold;
+}
+
+/* ---- 表（紙面: 紫の見出しの行に白の文字、行ごとに薄い灰色の縞） ---- */
 table {
   margin: 0.8em 0;
   border-collapse: collapse;
@@ -241,13 +368,20 @@ table {
 th,
 td {
   padding: 0.25em 0.5em;
-  border: 1px solid #c8c8c8;
+  border: 1px solid #dee2e6;
   text-align: left;
   vertical-align: top;
 }
 
-th {
-  background-color: #f0f0f0;
+thead th {
+  border-color: #6f6ac4;
+  background-color: #6f6ac4;
+  color: #ffffff;
+  vertical-align: bottom;
+}
+
+tbody tr:nth-child(even) td {
+  background-color: #f8f9fa;
 }
 
 /* ---- 図 ---- */
@@ -267,6 +401,32 @@ blockquote {
   margin: 1em 0;
   padding: 0.5em 0.8em;
   border-left: 4px solid #c8c8c8;
+  background-color: #f8f9fa;
+}
+
+/* コラム（紙面: 上の青い線、薄い灰色の地、題は青の文字に下の罫線） */
+blockquote.column {
+  padding: 0.6em 1em 0.7em;
+  border: 1px solid #dee2e6;
+  border-top: 3px solid #3498db;
+}
+
+.column-section {
+  display: block;
+  margin-bottom: 0.3em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid #dee2e6;
+  color: #2c7fb8;
+}
+
+blockquote p + p,
+blockquote p + ul,
+blockquote ul + p {
+  margin-top: 0.4em;
+}
+
+blockquote.column pre {
+  background-color: #ffffff;
 }
 
 /* ---- 脚注（scripts/vfm-epub.js が文書の末尾に集める） ---- */
