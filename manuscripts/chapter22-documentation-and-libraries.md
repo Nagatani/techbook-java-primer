@@ -169,7 +169,7 @@ javadoc -d doc -windowtitle "タスク管理API" -doctitle "タスク管理シ�
 #### IntelliJ IDEA
 
 メニューの`Tools` → `Generate JavaDoc...`から生成できます。
-主な設定は次の通りです。
+主な設定は次のとおりです。
 
 - 「Output directory」に出力先（`doc`など）を指定する
 - 「Other command line arguments」に`-encoding UTF-8 -charset UTF-8`を指定する
@@ -183,7 +183,7 @@ javadoc -d doc -windowtitle "タスク管理API" -doctitle "タスク管理シ�
 
 Javaのオープンソースエコシステムは、オープンソースの開発を支える団体やツールとともに広がってきました。
 
-主な出来事は次の通りです。
+主な出来事は次のとおりです。
 
 1. 1999年
     + Apache Software Foundationの設立
@@ -231,7 +231,7 @@ java -cp .:lib/gson-2.15.0.jar Main
 
 JARファイルを手動でダウンロードしてクラスパスに加えるやり方では、そのライブラリが依存するライブラリも探して加えなければならず、版を上げるたびに同じ作業を繰り返します。そこで、MavenやGradleといった依存関係管理ツール（ビルドツール）を使うのが現代の標準的な開発スタイルです。
 
-#### Mavenの技術的アーキテクチャ
+#### Mavenの設計の考え方
 
 Mavenは2002年にJason van Zylが開発しました<span class="footnote">Mavenは、イディッシュ語で「知識を蓄える者」を意味する言葉です。ApacheのJakarta Turbineというプロジェクトのビルドを簡単にするために作られました。</span>。
 その設計は、いくつかの明確な原則に基づいています。
