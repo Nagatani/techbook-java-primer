@@ -48,6 +48,7 @@ The book follows a spiral curriculum model where concepts are introduced at basi
    - 章内に演習セクションは意図的に設けない方針
    - リンク形式: `https://github.com/Nagatani/techbook-java-primer/tree/main/exercises/chapterXX/`
    - 全26章でこの形式を採用済み
+   - 古いコードを読む教材（2026-12-02〜、著者の指示）: 本書の書き方が広まる前の古いコード（`java.util.Date`、`Vector`・`Hashtable`、`finally`での`close()`、`File`・`FileReader`、`wait`・`notifyAll`、`HttpURLConnection`）を読んで問いに答え、書き換える教材を`exercises/legacy-code-reading/`に置く。本には載せず、各章の演習のREADMEから案内する。古いコードの`Legacy〜.java`はわざと誤りを残し、書き換えの例は`answers/`に置く
 
 2. **Appendix Structure**: 付録はGitHubリポジトリへの参照として実装
    - 付録の登録表（2026-12-02〜）: 付録の並び・題名・載せる巻・関連する章の正は`scripts/appendices.js`。付録の文字は表の並びで決まり、上巻の付録を関連する章の順にA〜O、両巻に載せる付録P（よくあるエラーと対処法）、下巻の付録をQ〜Wの順にした（どちらの巻でも文字が連続し、本文の順に並ぶ）。ディレクトリ名と原稿のファイル名には文字を入れない（`appendix/<slug>/`、`manuscripts/appendix-<slug>.md`）。並べ替えたら`npm run appendix:renumber`で本文・付録・演習・docsの「付録X」を書き換え、`npm run crossref`で相互参照ガイドを作り直す（目次と付録一覧の表は手で直し、`check:structure`が登録表との食い違いを検査する）。一覧は`npm run appendix:list`。文字を並べて書くときは「付録A・付録B」と書く（「付録A・B」の2文字目は書き換えの対象にならない）。巻ごとの付録の範囲は原稿に書かず、`<span data-appendix-range="1"></span>`でビルド時に入れる

@@ -27,7 +27,7 @@ sections:
   - key: "まとめ"
     hash: 5dc09513
   - key: "章末演習"
-    hash: 9a20e39e
+    hash: c3e3151b
   - key: "よくあるエラーと対処法"
     hash: 00aa7d1b
 ---
@@ -138,3 +138,4 @@ sections:
 - 2026-11-25: 経験の問いを、入門者に起こりがちなこととして一般論で本文に入れた（著者の体験としては書いていない。docs/analysis/author-experience-questions.md）
 - 2026-12-02（章ごとの校閲）: UDPの節の「本書の課題でUDPを使う場面はなく、飛ばしてよい」が、UDPを扱う基礎課題3と食い違っていたので消した。「はじめに」の内容の順序を、節の並び（HTTPクライアント→UDP→チャット→JSON→TLS）に合わせた
 - 2026-12-02: 基礎課題2をHttpURLConnectionからHttpClientに替えた（著者の指示）。古いHttpURLConnectionの版は`exercises/chapter16/basic/reading/LegacyHttpFetch.java`に移し、読んで問いに答える補足にした。章末演習の課題構成とまとめの「接続と読み取り」を「接続と応答」に直した
+- 2026-12-02: 古いコードを読む教材をGitHubだけの`exercises/legacy-code-reading/`に移したので、章末演習の課題構成からその補足の記述を外した（本には載せない。著者の指示）
