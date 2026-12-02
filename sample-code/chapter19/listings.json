@@ -43,6 +43,14 @@
   },
   "19-5": {
     "dir": "19-05",
+    "main": "DebounceAutoSaveExample",
+    "excerpt": [
+      { "file": "DebounceAutoSaveExample.java", "from": 11, "to": 36 },
+      { "file": "DebounceAutoSaveExample.java", "from": 50, "to": 62 }
+    ]
+  },
+  "19-6": {
+    "dir": "19-06",
     "main": "SwingWorkerExample",
     "excerpt": [
       { "file": "SwingWorkerExample.java", "from": 7, "to": 8 },

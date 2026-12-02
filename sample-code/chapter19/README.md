@@ -20,4 +20,5 @@ javac -d out *.java
 | [19-2](./19-02/) | KeyboardEventAdvancedExample.java | `java -cp out KeyboardEventAdvancedExample` |
 | [19-3](./19-03/) | DocumentListenerExample.java | `java -cp out DocumentListenerExample` |
 | [19-4](./19-04/) | CustomEventExample.java | `java -cp out CustomEventExample` |
-| [19-5](./19-05/) | SwingWorkerExample.java | `java -cp out SwingWorkerExample` |
+| [19-5](./19-05/) | DebounceAutoSaveExample.java | `java -cp out DebounceAutoSaveExample` |
+| [19-6](./19-06/) | SwingWorkerExample.java | `java -cp out SwingWorkerExample` |

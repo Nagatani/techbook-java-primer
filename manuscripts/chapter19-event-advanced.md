@@ -387,7 +387,59 @@ Swingの部品どうしのドラッグ&ドロップは、`TransferHandler`で実
 
 操作が止まってからの1回で足りるならデバウンス、マウスの追跡のように動いているあいだも一定の間隔で反応させたいならスロットルを選びます。
 デバウンスは、第18章で学んだ`javax.swing.Timer`を`setRepeats(false)`にし、イベントのたびに`restart()`すれば実現できます。
-マウスの移動に両方を実装した例は、付録Tで紹介しています。
+`restart()`は、待っている途中のタイマーなら待ち時間を最初からやり直します。
+そのため、指定した時間より短い間隔でイベントが続くあいだはタイマーが動かず、イベントが止まって指定した時間がたったときに1回だけ動きます。
+
+サンプルコード19-5は、テキストエリアへの入力が1秒止まったら下書きを保存する例です（保存の代わりに、ラベルに文字数を表示します）。
+
+<span class="listing-number">**サンプルコード19-5**　DebounceAutoSaveExample.java（11〜36、50〜62行目）</span>
+
+```java
+public class DebounceAutoSaveExample {
+    // 入力が止まってから保存するまでの時間（ミリ秒）
+    private static final int DELAY_MS = 1000;
+
+    private final JFrame frame = new JFrame("自動保存（デバウンス）");
+    private final JTextArea textArea = new JTextArea(10, 30);
+    private final JLabel statusLabel = new JLabel("入力してください");
+    private final Timer saveTimer = new Timer(DELAY_MS, e -> save());
+    private int editCount = 0;
+    private int saveCount = 0;
+
+    public DebounceAutoSaveExample() {
+        // 1回だけ動くタイマーにする（繰り返さない）
+        saveTimer.setRepeats(false);
+
+        textArea.getDocument()
+                .addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                edited();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                edited();
+            }
+            // ...
+    private void edited() {
+        editCount++;
+        statusLabel.setText("入力中（変更 %d回）".formatted(editCount));
+        // 待っている途中なら、待ち時間を最初からやり直す
+        saveTimer.restart();
+    }
+
+    private void save() {
+        saveCount++;
+        statusLabel.setText("保存しました（%d文字。変更 %d回で保存 %d回）"
+                .formatted(textArea.getText().length(),
+                        editCount, saveCount));
+    }
+```
+
+文字を続けて打つあいだ、ラベルの変更の回数は1文字ごとに増えますが、保存は打つのを止めて1秒たったときに1回だけ行われます。
+20文字ほど打って手を止めると、「変更 20回で保存 1回」のように表示されます。
+スロットルの実装と、マウスの移動に両方を当てはめた例は、付録Tで紹介しています。
 
 ### SwingWorkerによる非同期処理
 
@@ -420,11 +472,11 @@ Swingの部品どうしのドラッグ&ドロップは、`TransferHandler`で実
 
 <div class="figure">
 
-![SwingWorkerによる処理の流れ（サンプルコード19-5）](images/diagrams/chapter19-swingworker.svg)
+![SwingWorkerによる処理の流れ（サンプルコード19-6）](images/diagrams/chapter19-swingworker.svg)
 
 </div>
 
-<span class="listing-number">**サンプルコード19-5**　SwingWorkerExample.java（7〜8、70〜76、80〜85、94〜133行目）</span>
+<span class="listing-number">**サンプルコード19-6**　SwingWorkerExample.java（7〜8、70〜76、80〜85、94〜133行目）</span>
 
 ```java
 public class SwingWorkerExample {

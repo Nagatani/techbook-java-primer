@@ -11,7 +11,7 @@ sections:
   - key: "ドラッグ&ドロップ"
     hash: a510750e
   - key: "パフォーマンスの最適化"
-    hash: d1ee7bc1
+    hash: 63e09d3a
   - key: "よくあるエラーと対処法"
     hash: ed90b95e
   - key: "まとめ"
@@ -42,27 +42,27 @@ sections:
 
 ## 節ごとの要約
 
-- 本章の学習目標（L3–27）
+- 本章の学習目標（L3–22）
     + 複雑なイベント処理（マウス、キーボード、DocumentListener、ドラッグ&ドロップの考え方）、カスタムイベントとパターン（Observer→カスタムイベント→`PropertyChangeSupport`）、パフォーマンスの最適化（デバウンスとスロットル、SwingWorker）の3本柱。付録Tにコード例を置く項目はそう断る
     + 前提は第18章の知識（リスナーの登録、EDT、`javax.swing.Timer`）。Observerパターンはその節で説明すると断る
-- 詳細なイベント処理の実装（L28–262）
+- 詳細なイベント処理の実装（L23–258）
     + マウスイベントの完全な処理（L30）: 18-6に`addMouseMotionListener()`を加え、クリック回数・ボタン種別・押下/解放・ドラッグを処理し、ドラッグ中に線を描く（19-1）。`MouseAdapter`が`MouseListener`と`MouseMotionListener`の両方を実装しているので1つのオブジェクトを両方に登録できること、右クリックメニューは`setComponentPopupMenu()`で付けること（開く操作のOS差を吸収する）を説明する。実行結果の説明は、カーソルが十字に変わること、出入りも記録すること（出入り以外は座標も）を含む
     + キーボードイベントの高度な処理（L100）: 18-7に加えて、HashSetで押下中のキーを追跡して同時押し（Ctrl+Shift+D）を検出し、フォーカスを失ったら集合を空にする（ダイアログが開くとキーを離したイベントが届かないため）。InputMap/ActionMapによるキーバインディング（Ctrl+D、F5）を示し（19-2）、コードのあとでInputMap・ActionMap・KeyStroke・AbstractAction・`WHEN_FOCUSED`の役割と、ショートカットにキーバインディングが向く理由を説明する
     + DocumentListenerによるテキスト変更の監視（L188）: リスナーは`getDocument()`の`Document`に登録すること、insertUpdate・removeUpdate・changedUpdate（書式の変化。JTextFieldやJPasswordFieldでは呼ばれない）の違いを説明する。メール形式・パスワード長と強度・確認パスワード一致を入力のたびに検証し、送信ボタンの有効/無効を切り替える（19-3）
-- カスタムイベントとObserverパターン（L263–370）
+- カスタムイベントとObserverパターン（L259–368）
     + Subject（観察される側）とObserver（観察する側）の役割を文章で説明し、`addActionListener()`などのリスナーもObserverパターンだと述べる。`java.util.Observer`/`Observable`はJava 9で非推奨になったことを脚注で断る
     + カスタムイベントの作成（L265）: EventObjectを継承したTemperatureChangeEvent、EventListenerを継承したリスナーインターフェイス、リスナー一覧を持つセンサーモデル。表示更新と最高/最低記録の2つのリスナーに通知する（19-4、図chapter19-observer）。40°C超・-10°C未満で警告ダイアログ
     + 標準のしくみを使う：PropertyChangeSupport（L364）: リスナーの一覧の管理と通知を任せられること、`firePropertyChange`と`PropertyChangeListener`・`PropertyChangeEvent`の関係を数文で述べ、株価の例は付録Tへ誘導する
-- ドラッグ&ドロップ（L371–377）
+- ドラッグ&ドロップ（L369–375）
     + 部品どうしは`TransferHandler`（`setDragEnabled(true)`、`canImport`・`importData`）、デスクトップからのファイルは`DropTarget`で受け付けると数文で述べ、コード例は付録Tへ誘導する
-- パフォーマンスの最適化（L378–493）
-    + イベントの処理回数を減らす: デバウンスとスロットルの定義をリストで示し、デバウンスは`setRepeats(false)`の`javax.swing.Timer`を`restart()`すれば実現できると述べる。コード例は付録T
-    + SwingWorkerによる非同期処理: 18-12のThread＋invokeLaterとの対比から入り、`SwingWorker<T, V>`の型パラメーター、doInBackground・process・done、execute、cancel/isCancelled、setProgressと`"progress"`プロパティを説明する。`cancel(true)`はスレッドへの割り込みで`sleep`中なら`InterruptedException`で終わること、キャンセル後の`get()`は`CancellationException`になるので`isCancelled()`を先に確かめることも書く。図（chapter19-swingworker）と、publish/processによる進捗表示とキャンセルの例（19-5、`done()`で`get()`の結果からアイテム数を出す）。実行結果では、processが最新の1件だけを書くので番号が飛ぶことと、キャンセルのメッセージはボタンのリスナーが出すことを断る
-- よくあるエラーと対処法（L494–509）
+- パフォーマンスの最適化（L376–547）
+    + イベントの処理回数を減らす: デバウンスとスロットルの定義をリストで示し、デバウンスは`setRepeats(false)`の`javax.swing.Timer`を`restart()`すれば実現できると述べ、`restart()`が待ち時間をやり直すしくみを説明する。テキストエリアの入力が1秒止まったら保存する例（19-5、2026-12-02に追加。ラベルに変更の回数と保存の回数を出す）。スロットルとマウスへの適用は付録T
+    + SwingWorkerによる非同期処理: 18-12のThread＋invokeLaterとの対比から入り、`SwingWorker<T, V>`の型パラメーター、doInBackground・process・done、execute、cancel/isCancelled、setProgressと`"progress"`プロパティを説明する。`cancel(true)`はスレッドへの割り込みで`sleep`中なら`InterruptedException`で終わること、キャンセル後の`get()`は`CancellationException`になるので`isCancelled()`を先に確かめることも書く。図（chapter19-swingworker）と、publish/processによる進捗表示とキャンセルの例（19-6、`done()`で`get()`の結果からアイテム数を出す）。実行結果では、processが最新の1件だけを書くので番号が飛ぶことと、キャンセルのメッセージはボタンのリスナーが出すことを断る
+- よくあるエラーと対処法（L548–564）
     + 本文に挙げる問題: SwingWorkerから直接UIを更新する、DocumentListenerのなかでのテキストの変更（`IllegalStateException`、`DocumentFilter`か`invokeLater()`で対処）、リスナーの削除忘れによるメモリリーク、ドロップが受け入れられない（`DropTarget`で受け付ける場合の`acceptDrop()`の呼び忘れ、`DataFlavor`）。詳細は`appendix/common-errors/chapters/chapter19.md`
-- まとめ（L510–525）
+- まとめ（L565–576）
     + 重要なポイント6項目と「実践での活用」の段落。`PropertyChangeSupport`・ドラッグ&ドロップ・デバウンスのコード例は付録T「Swingの発展的な機能」にあると案内する
-- 章末演習（L526–547）
+- 章末演習（L577–598）
     + GitHubの`exercises/chapter19/`への案内と課題構成（基礎: お絵かきパネル・キーバインディング・投稿画面・カスタムイベント、発展: デバウンスの検索・SwingWorkerで素数を数える、チャレンジ: タスクボード）。`examples/`の大きめの例にも触れる。第20章へ誘導する（2026-11-13に演習を用意した）
 
 ## 他章との関係
@@ -103,3 +103,4 @@ sections:
 - 2026-11-25: 著者の判断がいらない指摘（抽象語の具体化、読み飛ばしの案内、困る場面から始める導入など）を本文に反映した（docs/analysis/author-voice-points.md の仕分けで「Claude」としたもの）
 - 2026-11-25: 著者が答えた判断（どれを勧めるか）を本文とまとめに反映した（docs/guides/book-defaults.md）
 - 2026-11-25: 経験の問いを、入門者に起こりがちなこととして一般論で本文に入れた（著者の体験としては書いていない。docs/analysis/author-experience-questions.md）
+- 2026-12-02: デバウンスのコード例（19-5、入力が止まってから保存する）を本文に足した。発展の印は残した。SwingWorkerの例は19-6になった
