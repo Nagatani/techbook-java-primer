@@ -57,18 +57,8 @@ GET http://localhost:(ポート)/missing
 
 #### 補足: 古いコードを読む
 
-仕事で出会うコードは、新しく書くコードより、何年も前に書かれたコードのほうがずっと多くあります。
-[reading/LegacyHttpFetch.java](reading/LegacyHttpFetch.java)は、課題2と同じことを、Java 11より前から使われている`HttpURLConnection`で書いたものです（第16章の節「HttpURLConnectionの使用」）。
-課題2を書き終えたら、自分のコードと見比べながら読み、次の問いに答えてください。
-実行して確かめてもかまいません（`java reading/LegacyHttpFetch.java`で、コンパイルせずに実行できます）。
-
-1. 自分のコードの`connectTimeout(...)`と`timeout(...)`は、このコードのどの行に当たりますか。
-2. このコードは、404のときに`getInputStream()`を呼ばずに戻っています。呼ぶと何が起きますか。`HttpClient`の`send`との違いを1文で書いてください。
-3. このコードは文字列の本文を、どのクラスを重ねて読んでいますか。自分のコードでは、どこがその仕事を引き受けていますか。
-4. `finally`の`disconnect()`は何のためにありますか。自分のコードに同じ処理が要らないのはなぜですか。
-5. このコードを`HttpClient`に書き換えるとしたら、どの順で、何を確かめながら進めますか（第26章の「初版から改善版へ移す」も参考にしてください）。
-
-答えの例は[solutions/README.md](../solutions/README.md)の「古いコードを読む（基礎課題2の補足）」にあります。
+課題2を書き終えたら、同じ処理を古い`HttpURLConnection`で書いたコードを読み、自分のコードと見比べてみてください。
+本には載せていない、GitHubだけの教材です（[古いコードを読む：HTTP通信](../../legacy-code-reading/chapter16-http/)）。
 
 ### 課題3: UDPソケット通信
 

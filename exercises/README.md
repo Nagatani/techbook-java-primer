@@ -191,6 +191,7 @@ exercises/chapter01/
 
 ### 総合演習
 - **comprehensive/**: 複数章の知識を統合した総合的なプロジェクト課題（READMEだけで、解答例のコードはない）
+- **legacy-code-reading/**: 本書の書き方が広まる前に書かれた古いコード（`java.util.Date`、`Vector`、`finally`での`close()`、`HttpURLConnection`など）を読んで問いに答え、本書の書き方に書き換える教材。本には載せていない（[README](legacy-code-reading/README.md)）
 
 ### 付録の演習
 - 統合プロジェクト（第25・26章）の初版のコードは、`sample-code/integrated-project/`にある

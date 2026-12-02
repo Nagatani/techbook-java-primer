@@ -7,7 +7,7 @@
 
 ### 基礎課題（basic/）
 - **課題1**: TCPクライアント・サーバー通信の実装（解答例は`solutions/`の`SimpleServer.java`・`SimpleClient.java`）
-- **課題2**: HttpClientを使用したHTTP通信（解答例は`solutions/`の`HttpClientExample.java`。補足として、同じ処理を古い`HttpURLConnection`で書いた`basic/reading/LegacyHttpFetch.java`を読む問いがある）
+- **課題2**: HttpClientを使用したHTTP通信（解答例は`solutions/`の`HttpClientExample.java`）
 - **課題3**: UDPソケット通信の基礎（解答例は`solutions/`の`UdpServer.java`・`UdpClient.java`）
 - **課題4**: マルチスレッドサーバーの実装（解答例は`solutions/`の`EchoServer.java`・`EchoClient.java`）
 
@@ -30,3 +30,9 @@
 - リソースの適切な管理（ソケットのクローズ処理）
 - 並行処理の適切な実装
 - プロトコルの理解と実装の正確性
+
+## 追加の教材：古いコードを読む
+
+本書の書き方が広まる前に書かれた、`HttpURLConnection`を使うコードを読み、問いに答えて、本書の書き方に書き換える教材です。
+本には載せていない、GitHubだけの教材です。
+この章の基礎課題を済ませてから取り組んでください（[古いコードを読む：HTTP通信](../legacy-code-reading/chapter16-http/)）。

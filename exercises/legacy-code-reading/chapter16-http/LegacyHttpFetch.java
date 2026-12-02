@@ -10,9 +10,9 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
 /**
- * 古いコードを読む練習の教材（基礎課題2の補足）
+ * 古いコードを読む練習の教材（第16章のあと）
  *
- * Java 11より前から使われているHttpURLConnectionで、基礎課題2と同じことをする。
+ * Java 11より前から使われているHttpURLConnectionで、第16章の基礎課題2と同じことをする。
  * 引数にURLを渡すと、そのURLから取得する。引数を省くと、手元で小さなHTTPサーバーを立て、
  * 200を返すページと404を返すページに順にアクセスする（ネットワークにつながっていなくても試せる）。
  */
