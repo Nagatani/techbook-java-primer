@@ -95,6 +95,7 @@ public class SimpleApp {
 ```bash
 javac SimpleApp.java
 ```
+
 これにより、`SimpleApp.class`ファイルが生成されます。
 
 ### ステップ3: マニフェストファイルの作成
@@ -144,6 +145,7 @@ jar cvfm SimpleApp.jar manifest.txt SimpleApp.class
 ```bash
 java -jar SimpleApp.jar
 ```
+
 多くのデスクトップ環境では、このJARファイルをダブルクリックするだけでもアプリケーションが起動します<span class="footnote">ダブルクリックで起動するのは、`.jar`の拡張子がJavaの実行環境に関連付けられている場合です。関連付けがないときやOSのセキュリティ機能に止められたときは、`java -jar`で実行します。</span>。
 これで、JDKでコンパイルしなくても、Javaの実行環境がある人ならアプリケーションを実行できるようになりました。
 
@@ -324,6 +326,8 @@ public class ResourceApp {
 よくある失敗は、IDEで動かしたときは画像が出るのに、JARにすると出ないというものです。
 `new ImageIcon("src/icon.png")`のようにファイルのパスで読んでいると、IDEではプロジェクトのフォルダーにファイルがあるので読めますが、JARを配った先にはそのファイルがありません。
 JARに入れて配る画像や設定ファイルは、`getResource`でクラスパスから読む書き方にそろえます。
+CSVや設定ファイルのように中身を読む場合は、`getResourceAsStream("/data.csv")`で`InputStream`を受け取り、第14章のファイルと同じようにtry-with-resourcesで読みます。
+こちらも、見つからないときは`null`を返します。
 
 リソースを含むJARは、次のように作成します。
 
@@ -460,7 +464,7 @@ jpackage --type deb \
 > - コンパイルする版を`pom.xml`の`maven.compiler.release`に書き、誰がビルドしても同じ版のクラスファイルになるようにする（第22章）
 > - 第21章で学んだCIで、まっさらな環境でビルドとテストを毎回やり直し、「自分のPCにだけある何か」に頼っていないことを確かめる
 > - この節のjpackageのように、Javaのランタイムごと配布して、利用者のPCのJavaの版に左右されないようにする
-> - さらに、OSやライブラリまで含めた実行環境をまるごと固めて持ち運ぶ、コンテナ（Dockerなど）という技術もある
+> - さらに、OSやライブラリまで含めた実行環境をまるごと固めて持ち運ぶ、コンテナー（Dockerなど）という技術もある
 >
 > 「自分のPCでは動く」は、裏返せば「自分のPCでしか確かめていない」ということです。
 > 自分の環境を疑い、別の環境でも同じ結果になることを確かめる習慣が、トラブルを未然に防ぎます。
@@ -537,3 +541,5 @@ Maven/Gradleによる自動化、Fat JARの作成、jpackageの高度な活用�
     + 各OS向けのネイティブインストーラー作成
 
 詳細な課題内容と実装のヒントは、GitHubリポジトリの各課題フォルダー内のREADME.mdを参照してください<span class="footnote">各課題フォルダーは`https://github.com/Nagatani/techbook-java-primer/tree/main/exercises/chapter23/`の下の`basic/`・`advanced/`・`challenge/`です。</span>。
+
+基礎課題が完了したら、第24章「データベースプログラミング」に進みましょう。
