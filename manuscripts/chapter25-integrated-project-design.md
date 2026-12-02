@@ -827,3 +827,5 @@ GPAの計算方法のように言葉の意味がはっきりしないときは�
     + 初版のフェーズ6のアプリケーションで、大学院生も成績を持ち、保存できるようにする
 
 詳細な課題内容と実装のヒントは、GitHubリポジトリの各課題フォルダー内のREADME.mdを参照してください<span class="footnote">各課題フォルダーは`https://github.com/Nagatani/techbook-java-primer/tree/main/exercises/chapter25/`の下の`basic/`・`advanced/`・`challenge/`です。</span>。
+
+基礎課題が完了したら、第26章「統合プロジェクトの技術選定と実装」に進みましょう。
