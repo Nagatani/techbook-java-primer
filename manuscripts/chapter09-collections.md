@@ -53,6 +53,7 @@ public class StudentManager {
     }
 }
 ```
+
 実行結果：
 
 ```
@@ -182,6 +183,7 @@ public class StudentManagerImproved {
     }
 }
 ```
+
 実行結果：
 
 ```
@@ -292,6 +294,7 @@ public class ArrayListExample {
     }
 }
 ```
+
 実行結果：
 
 ```
@@ -442,6 +445,7 @@ public class HashSetExample {
     }
 }
 ```
+
 実行結果：
 
 ```
@@ -577,6 +581,7 @@ public class HashMapExample {
     }
 }
 ```
+
 実行結果：
 
 ```
@@ -690,7 +695,7 @@ for (Map.Entry<String, String> entry : map.entrySet()) {
 ### イテレーターの基本
 
 イテレーター（Iterator）は、コレクションの要素を順次アクセスするための統一されたインターフェイスです。
-付録Cで匿名クラスとして自作したイテレーター（第8章で案内しました）と同じ考え方のものが、標準の`Iterator`です。
+第8章で案内した付録Cの、匿名クラスで作るイテレーターと同じ考え方のものが、標準の`Iterator`です。
 for-each文も内部ではイテレーターを使っています。
 走査中に要素を削除するときは、イテレーターを直接使います。
 

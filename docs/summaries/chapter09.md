@@ -5,17 +5,17 @@ sections:
   - key: "本章の学習目標"
     hash: fc95dcc8
   - key: "なぜコレクションフレームワークが必要か"
-    hash: 6f034a2d
+    hash: 06fd4fd7
   - key: "コレクションフレームワークの全体像"
     hash: 0588df93
   - key: "List インターフェイス"
-    hash: b6334ee4
+    hash: 79073a10
   - key: "Set インターフェイス"
-    hash: 399d057e
+    hash: 00d3f238
   - key: "Map インターフェイス"
-    hash: 37de5ba2
+    hash: 6c12c3cd
   - key: "イテレーターとfor-each文"
-    hash: 02dfce72
+    hash: 60289501
   - key: "コレクションの選択指針"
     hash: 6fa6bee9
   - key: "今後の学習へ向けて"
@@ -126,3 +126,4 @@ sections:
 - 2026-11-25: 著者の判断がいらない指摘（抽象語の具体化、読み飛ばしの案内、困る場面から始める導入など）を本文に反映した（docs/analysis/author-voice-points.md の仕分けで「Claude」としたもの）
 - 2026-11-25: 著者が答えた判断（どれを勧めるか）を本文とまとめに反映した（docs/guides/book-defaults.md）
 - 2026-11-25: 冒頭を、C言語の配列の大きさやmalloc・reallocの苦労を思い出してもらう形にし、Integerどうしの==の防ぎ方と、equals・hashCodeを確かめる習慣を足した（著者の答えから）
+- 2026-12-02（章ごとの校閲）: イテレーターの節の「付録Cで匿名クラスとして自作した」を、読者が作ったように読めないよう「第8章で案内した付録Cの、匿名クラスで作るイテレーター」にした。コードブロックと「実行結果：」の間に空行を入れた
