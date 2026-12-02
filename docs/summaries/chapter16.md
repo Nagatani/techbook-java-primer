@@ -25,9 +25,9 @@ sections:
   - key: "多数の接続を1つのスレッドで扱う"
     hash: 17a97f5d
   - key: "まとめ"
-    hash: 0fd72525
+    hash: 5dc09513
   - key: "章末演習"
-    hash: 0434a479
+    hash: 9a20e39e
   - key: "よくあるエラーと対処法"
     hash: 00aa7d1b
 ---
@@ -137,3 +137,4 @@ sections:
 - 2026-11-25: 著者が答えた判断（どれを勧めるか）を本文とまとめに反映した（docs/guides/book-defaults.md）
 - 2026-11-25: 経験の問いを、入門者に起こりがちなこととして一般論で本文に入れた（著者の体験としては書いていない。docs/analysis/author-experience-questions.md）
 - 2026-12-02（章ごとの校閲）: UDPの節の「本書の課題でUDPを使う場面はなく、飛ばしてよい」が、UDPを扱う基礎課題3と食い違っていたので消した。「はじめに」の内容の順序を、節の並び（HTTPクライアント→UDP→チャット→JSON→TLS）に合わせた
+- 2026-12-02: 基礎課題2をHttpURLConnectionからHttpClientに替えた（著者の指示）。古いHttpURLConnectionの版は`exercises/chapter16/basic/reading/LegacyHttpFetch.java`に移し、読んで問いに答える補足にした。章末演習の課題構成とまとめの「接続と読み取り」を「接続と応答」に直した

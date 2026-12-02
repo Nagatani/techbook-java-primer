@@ -571,3 +571,14 @@ Issue #009は開いたままなので`issues-tracking.md`に移した。
 - Claudeが直せる部分: `npm run check:style`の候補（2026-11-24時点で381件。抽象語71、単調93、学習目標59、定型句45など）。著者の判断が要らない語の置き換えと文のリズムから直す
 - 2026-11-30: Claudeが直せる候補を直した（271件のうち約220件）。著者の判断が要る残り（「〜しましょう」2か所、第1章の使い分け、「現場では」の伝聞3か所、第25章の語り口）も、著者の指示で文案を入れた。`check:style`の候補は0件
 - 2026-12-01: 保留の7問に著者が答えた。第17章のよくあるエラーの並び替え、第22章Log4Shellと第23章の提出物のコラムに著者の経験、第25章に要求の確かめ方の失敗2項目、第26章の結びに本を書いた理由と講義の最終回で伝えていることを入れた。第16章のコラムと第24章のよくあるエラーは今のまま（`docs/analysis/author-experience-questions.md`）
+
+#### ~~Issue #037: 第16章の基礎課題2がHttpURLConnectionを使う（重要度：低、2026-12-02）~~ ✅ **解決済み（2026-12-02）**
+
+章ごとの校閲で見つけた点です。
+第16章の本文は、新しく書くコードには`HttpClient`を使い、`HttpURLConnection`は古いコードを読むために知っておくもの、としています（節「HttpURLConnectionの使用」）。
+一方、基礎課題2（`exercises/chapter16/basic/README.md`の「HttpURLConnectionを使用したHTTP通信」）は`HttpURLConnection`で書かせます。
+
+- 課題を`HttpClient`に替えるか、古いコードを読む練習という位置づけを課題文に書くかを、著者が決める
+- あわせて、本文の節の順（HTTP→UDP→チャット→JSON）は、HTTPをJSONの近くに置くとサンプルの番号が変わるため、はじめにの順序の文だけを直した（2026-12-02）
+
+解決: 著者の指示で、基礎課題2を`HttpClient`（`connectTimeout`と`HttpRequest`の`timeout`、ステータスの確認）に替えた。古い`HttpURLConnection`の版は`exercises/chapter16/basic/reading/LegacyHttpFetch.java`に移し、自分のコードと見比べて5つの問いに答える「古いコードを読む」補足にした（答えの例は`solutions/README.md`）。

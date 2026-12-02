@@ -1,26 +1,31 @@
 package chapter16.solutions;
 
 import com.sun.net.httpserver.HttpServer;
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.io.OutputStream;
-import java.net.HttpURLConnection;
 import java.net.InetSocketAddress;
 import java.net.URI;
-import java.net.URL;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 
 /**
- * HttpURLConnectionでGETリクエストを送る（基礎課題2の解答例）
+ * HttpClientでGETリクエストを送る（基礎課題2の解答例）
  *
  * 引数にURLを渡すと、そのURLから取得する。引数を省くと、手元で小さなHTTPサーバーを立て、
  * 200を返すページと404を返すページに順にアクセスする（ネットワークにつながっていなくても試せる）。
  */
 public class HttpClientExample {
-    private static final int TIMEOUT_MS = 5000;
+    private static final Duration TIMEOUT = Duration.ofSeconds(5);
 
-    public static void main(String[] args) throws IOException {
+    // HttpClientは使い回せるので、1つだけ作る。接続のタイムアウトはここで決める
+    private static final HttpClient CLIENT = HttpClient.newBuilder()
+            .connectTimeout(TIMEOUT)
+            .build();
+
+    public static void main(String[] args) throws IOException, InterruptedException {
         if (args.length > 0) {
             fetch(args[0]);
             return;
@@ -36,37 +41,28 @@ public class HttpClientExample {
         }
     }
 
-    static void fetch(String address) {
+    static void fetch(String address) throws InterruptedException {
         IO.println("GET " + address.replaceFirst(":\\d+/", ":(ポート)/"));
-        HttpURLConnection connection = null;
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(address))
+                // 応答を待つ時間の上限（指定しないと、いつまでも待つ）
+                .timeout(TIMEOUT)
+                .GET()
+                .build();
         try {
-            URL url = URI.create(address).toURL();
-            connection = (HttpURLConnection) url.openConnection();
-            connection.setRequestMethod("GET");
-            // 相手が応答しないときに、いつまでも待たないようにする
-            connection.setConnectTimeout(TIMEOUT_MS);
-            connection.setReadTimeout(TIMEOUT_MS);
-
-            int status = connection.getResponseCode();
+            HttpResponse<String> response = CLIENT.send(request,
+                    HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+            // HttpClientは404や500でも例外をスローしないので、自分で確かめる
+            int status = response.statusCode();
             IO.println("ステータス: " + status);
-            if (status != HttpURLConnection.HTTP_OK) {
-                IO.println("200ではないので、本文は読みません");
+            if (status != 200) {
+                IO.println("200ではないので、本文は表示しません");
                 return;
             }
-            try (BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_8))) {
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    IO.println("本文: " + line);
-                }
-            }
+            response.body().lines().forEach(line -> IO.println("本文: " + line));
         } catch (IOException e) {
-            // つながらない、タイムアウトした、などの失敗
-            System.err.println("取得できませんでした: " + e.getMessage());
-        } finally {
-            if (connection != null) {
-                connection.disconnect();
-            }
+            // つながらない、タイムアウトした（HttpTimeoutException）、などの失敗
+            System.err.println("取得できませんでした: " + e);
         }
     }
 

@@ -3,7 +3,7 @@
 最終更新：2026-12-02
 
 いま開いている課題と、継続して見直す点だけを置きます。
-解決した課題は、この文書から`docs/analysis/issues-resolved.md`へ移します（2026-11-17に分けた。Issue #001〜#008、#010〜#032、#036はそちら）。
+解決した課題は、この文書から`docs/analysis/issues-resolved.md`へ移します（2026-11-17に分けた。Issue #001〜#008、#010〜#032、#036、#037はそちら）。
 作業の状態は`TODO.md`、プロジェクトの現状は`docs/analysis/project-status.md`にあります。
 
 ## 書き方
@@ -13,15 +13,6 @@
 - 作業のたびの細かい記録は`TODO.md`の完了項目に書き、この文書には課題として残すものだけを書く
 
 ## 開いている課題
-
-#### Issue #037: 第16章の基礎課題2がHttpURLConnectionを使う（重要度：低、2026-12-02）
-
-章ごとの校閲で見つけた点です。
-第16章の本文は、新しく書くコードには`HttpClient`を使い、`HttpURLConnection`は古いコードを読むために知っておくもの、としています（節「HttpURLConnectionの使用」）。
-一方、基礎課題2（`exercises/chapter16/basic/README.md`の「HttpURLConnectionを使用したHTTP通信」）は`HttpURLConnection`で書かせます。
-
-- 課題を`HttpClient`に替えるか、古いコードを読む練習という位置づけを課題文に書くかを、著者が決める
-- あわせて、本文の節の順（HTTP→UDP→チャット→JSON）は、HTTPをJSONの近くに置くとサンプルの番号が変わるため、はじめにの順序の文だけを直した（2026-12-02）
 
 #### Issue #033: 付録B（Deep Dive、2026-12-02に15の付録に展開）の検証で残した点（重要度：低、2026-11-19）
 

@@ -29,18 +29,46 @@ Javaのネットワークプログラミングの基礎を学ぶための課題�
 送信: bye -> 返事: BYE
 ```
 
-### 課題2: HttpURLConnectionを使用したHTTP通信
+### 課題2: HttpClientを使用したHTTP通信
 
 `HttpClientExample.java`を作成し、指定されたURLからデータを取得してください。
 
 **要件:**
 
-- `HttpURLConnection`でHTTPのGETリクエストを送る（第16章の節「HttpURLConnectionの使用」）
-- ステータスコードを確認し、200のときだけ本文を読み取って表示する
-- 接続と読み取りにタイムアウトを設定する
+- `java.net.http`パッケージの`HttpClient`と`HttpRequest`でHTTPのGETリクエストを送る（第16章の節「JSON APIクライアントの実装」）
+- ステータスコードを確認し、200のときだけ本文を表示する。`HttpClient`は404や500のレスポンスでも例外をスローしないので、自分で確かめる
+- タイムアウトを2か所に設定する。接続のタイムアウトは`HttpClient.newBuilder().connectTimeout(...)`で、応答を待つ時間の上限は`HttpRequest.newBuilder().timeout(...)`で決める（第16章のコラム「タイムアウトを設定しない通信は、いつか障害になる」）
 
 解答例: `HttpClientExample.java`。引数を省くと手元で小さなHTTPサーバーを立て、ステータス200と404の両方を試します（ネットワークへの接続は要りません）。
-`SimpleHttpClient.java`は、`HttpURLConnection`を使わずにソケットでHTTPのリクエストを直接書く例で、HTTPの中身を知る参考になります。
+`SimpleHttpClient.java`は、ライブラリを使わずにソケットでHTTPのリクエストを直接書く例で、HTTPの中身を知る参考になります。
+
+**実行例**（解答例。引数を省いた場合）:
+
+```
+GET http://localhost:(ポート)/hello
+ステータス: 200
+本文: こんにちは、HTTP！
+本文: 2行目の本文です
+
+GET http://localhost:(ポート)/missing
+ステータス: 404
+200ではないので、本文は表示しません
+```
+
+#### 補足: 古いコードを読む
+
+仕事で出会うコードは、新しく書くコードより、何年も前に書かれたコードのほうがずっと多くあります。
+[reading/LegacyHttpFetch.java](reading/LegacyHttpFetch.java)は、課題2と同じことを、Java 11より前から使われている`HttpURLConnection`で書いたものです（第16章の節「HttpURLConnectionの使用」）。
+課題2を書き終えたら、自分のコードと見比べながら読み、次の問いに答えてください。
+実行して確かめてもかまいません（`java reading/LegacyHttpFetch.java`で、コンパイルせずに実行できます）。
+
+1. 自分のコードの`connectTimeout(...)`と`timeout(...)`は、このコードのどの行に当たりますか。
+2. このコードは、404のときに`getInputStream()`を呼ばずに戻っています。呼ぶと何が起きますか。`HttpClient`の`send`との違いを1文で書いてください。
+3. このコードは文字列の本文を、どのクラスを重ねて読んでいますか。自分のコードでは、どこがその仕事を引き受けていますか。
+4. `finally`の`disconnect()`は何のためにありますか。自分のコードに同じ処理が要らないのはなぜですか。
+5. このコードを`HttpClient`に書き換えるとしたら、どの順で、何を確かめながら進めますか（第26章の「初版から改善版へ移す」も参考にしてください）。
+
+答えの例は[solutions/README.md](../solutions/README.md)の「古いコードを読む（基礎課題2の補足）」にあります。
 
 ### 課題3: UDPソケット通信
 
