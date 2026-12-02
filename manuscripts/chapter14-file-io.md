@@ -384,7 +384,7 @@ public class DataStreamExample {
 例外は起きないので、読み方の誤りはプログラムを書く側が防ぐしかありません。
 なお、ファイルの終わりを越えて読もうとすると`EOFException`が発生します。
 
-`DataOutputStream`と`DataInputStream`は、数値を常にビッグエンディアン（上位のバイトから順に並べる順序）で読み書きします<span class="footnote">ビッグエンディアンとリトルエンディアンという呼び名は、『ガリバー旅行記』で、卵を太い端と細い端のどちらから割るかで争う人々の話に由来します。</span>。
+`DataOutputStream`と`DataInputStream`は、数値をつねにビッグエンディアン（上位のバイトから順に並べる順序）で読み書きします<span class="footnote">ビッグエンディアンとリトルエンディアンという呼び名は、『ガリバー旅行記』で、卵を太い端と細い端のどちらから割るかで争う人々の話に由来します。</span>。
 C言語で`int`の変数をそのまま`fwrite`すると、CPUに合わせた順序で書かれ、多くのPCではリトルエンディアン（下位のバイトから並べる順序）になります。
 C言語のプログラムが書いたファイルをJavaで読むときは、バイトの順序が合っているかを確かめてください。
 
@@ -440,8 +440,8 @@ public class FileSystemExample {
         Path dir = Path.of("my_temp_dir");
         Path file = dir.resolve("my_file.txt");
 
-        // ディレクトリ作成
-        // createDirectories()は、親ディレクトリがなければ同時に作成する
+        // ディレクトリ作成（createDirectory()は1階層だけを作る）
+        // 親も作るときはcreateDirectories()を使う
         if (Files.notExists(dir)) {
             Files.createDirectory(dir);
             IO.println("ディレクトリを作成しました: " + dir);

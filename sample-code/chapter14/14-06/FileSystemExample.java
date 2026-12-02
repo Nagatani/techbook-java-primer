@@ -7,8 +7,8 @@ public class FileSystemExample {
         Path dir = Path.of("my_temp_dir");
         Path file = dir.resolve("my_file.txt");
 
-        // ディレクトリ作成
-        // createDirectories()は、親ディレクトリがなければ同時に作成する
+        // ディレクトリ作成（createDirectory()は1階層だけを作る）
+        // 親も作るときはcreateDirectories()を使う
         if (Files.notExists(dir)) {
             Files.createDirectory(dir);
             IO.println("ディレクトリを作成しました: " + dir);
