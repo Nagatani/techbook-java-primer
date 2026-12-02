@@ -19,8 +19,10 @@
 4. 保存先の実装とテスト
     - `StudentRepository`をH2で実装し、`StudentService`を変えずに保存先を差し替えられる
     - メモリ上の実装（フェイク）を使って、データベースなしでサービスの規則をテストできる
-5. 改善版への移行
-    - テストを先に書き、動くアプリケーションを保ったまま小さな手順で構造を移せる
+5. 配布
+    - 利用者の環境と要求に照らして配り方を選び、jpackageでJavaのないパソコンに配れる形にできる
+6. 改善版への移行
+    - いまの振る舞いを書き留めるテストを先に書き、動くアプリケーションを保ったまま小さな手順で構造を移せる
 
 技術の選択に、どんな場合にも通用する正解はありません。
 本章の事例では、第25章で決めた要求（扱う量・利用者・環境・配布）を根拠にして選びます。
@@ -109,11 +111,11 @@ CSVやJSONのように仕様が文書で決まっていて例外の多い処理�
 |---|---|
 | 目的に合うか | 公式のドキュメントの機能一覧。小さな試作で、自分の入力データを実際に読ませる |
 | 保守が続いているか | Maven Centralの版の一覧と公開日。GitHubなどでのIssueへの対応 |
-| ライセンス | ライブラリのpom.xmlの`<licenses>`（サンプルコード22-5） |
+| ライセンス | ライブラリのpom.xmlの`<licenses>`（サンプルコード22-6） |
 | 推移的な依存 | ライブラリのpom.xmlの`<dependencies>`、`mvn dependency:tree` |
 | 大きさ | Maven CentralにあるJARファイルの大きさ（依存を含めて合計する） |
 | Javaの版 | 動作するJavaの版。新しいJavaで警告が出ないか |
-| 脆弱性 | OWASP Dependency-Check（サンプルコード22-7）などのツール |
+| 脆弱性 | OWASP Dependency-Check（サンプルコード22-8）などのツール |
 | 取り替えやすさ | 呼び出す場所を1つのクラスに閉じ込められるか |
 
 人気やダウンロード数は参考になりますが、それだけで選ぶのは避けます。
@@ -554,6 +556,53 @@ SQLiteは`jdbc:sqlite::memory:`でメモリ上にデータベースを作れま�
 サンプルコード26-1の全文の`JdbcDemo`と同じように、テストのたびに空のデータベースを作って確かめられます。
 サービスの規則はフェイクで、SQLは本物のデータベースで、と確かめる対象を分けると、どちらのテストも短く保てます。
 
+## 事例6：できあがったアプリケーションをどう配るか
+
+第25章の非機能要求には、「Windows・macOS・Linuxのどれでも動く」と「ファイルをコピーするだけで使い始められる」がありました。
+第23章では、JARと`lib`ディレクトリをまとめて渡す方法と、jpackageで配る方法を学びました。
+これに、依存ライブラリを1つのJARにまとめる方法を加えた3つを比べます。
+学生管理システムはSQLiteのドライバーとCommons CSVを使うので、どの配り方でもこの2つのJARを一緒に届けます。
+
+| 配り方 | 利用者のパソコンにJava | OSごとの作業 | 配るもの |
+|---|---|---|---|
+| JARと`lib`ディレクトリ（第23章） | 要る | なし | JARと、ライブラリを入れた`lib`ディレクトリ |
+| 依存ライブラリをまとめた1つのJAR（Fat JAR） | 要る | なし | JAR1つ |
+| jpackageの`app-image`（第23章） | 要らない | OSごとにビルドする | Javaの実行環境を含むフォルダー |
+
+表を見ると、決め手は利用者のパソコンにJavaが入っているかどうかだとわかります。
+課題として提出するなら、採点する側にはJavaがあるので、第23章で勧めたとおりJARと`lib`ディレクトリで足ります。
+しかし、学生管理システムを使うのは教務の担当者で、そのパソコンにJavaが入っているとは限りません。
+「コピーするだけで使い始められる」を満たすには、Javaの実行環境ごと配る`app-image`を選びます。
+依存ライブラリをまとめた1つのJARは、Mavenのプラグインで作れます<span class="footnote">作り方は付録V「高度なビルドとデプロイメント技術」の「Fat JARの詳細な作成方法」にあります（`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/build-and-deploy/`）。</span>。
+ただし、Javaが要る点はJARと`lib`ディレクトリと同じなので、この要求では選びません。
+
+`input`ディレクトリには、マニフェストの`Class-Path`に`lib/`のJARを書いたアプリケーションのJARと、`lib`ディレクトリを置きます。
+jpackageは`input`の中身をそのままアプリケーションのフォルダーに写すので、第23章と同じ`Class-Path`の書き方でライブラリが読まれます。
+事例1で決めたSQLiteの起動オプションは、`--java-options`で渡します。
+
+```bash
+jpackage --type app-image \
+         --name "StudentManager" \
+         --input ./input \
+         --main-jar student-manager.jar \
+         --java-options "--enable-native-access=ALL-UNNAMED" \
+         --dest ./output
+```
+
+この判断を設計判断記録に書くと、「影響」の欄には次の3つが入ります。
+
+- jpackageは実行しているOS向けのアプリケーションしか作れないので、Windows・macOS・Linuxのそれぞれでビルドする
+    + 3台のパソコンを用意できなければ、第21章で触れたCIで、OSごとの環境を借りてビルドする
+    + sqlite-jdbcのJARは主要なOS向けのネイティブライブラリを含むので、3つのOSで同じJARを使える
+- Javaの実行環境を含むので、配るフォルダーはJARだけより大きくなる
+- データベースのファイルを、アプリケーションのフォルダーの外に置く
+    + 初版は`jdbc:sqlite:student_management.db`のように、起動したときの作業ディレクトリからの相対パスで保存していた
+    + 配ったアプリケーションをアイコンから起動すると、どのフォルダーが作業ディレクトリになるかは起動のしかたで決まり、書き込めない場所になることもある
+    + 新しい版のフォルダーで古い版を置き換えたときにデータも消えないよう、`Path.of(System.getProperty("user.home"), "student-manager", "students.db")`のように利用者のホームディレクトリの下に保存する
+
+最後の点は、開発中に`java`コマンドで起動しているかぎり気付きません。
+配る形にしたら、開発に使ったのとは別のパソコンで、アイコンから起動して確かめてください。
+
 ## 初版から改善版へ移す
 
 ### 一度に書き換えない
@@ -584,6 +633,68 @@ SQLiteは`jdbc:sqlite::memory:`でメモリ上にデータベースを作れま�
 6. 画面をつなぎ替える
     + 画面の起動の処理で、`JdbcStudentRepository`を作って`StudentService`に渡す
 
+手順1で書くのは、初版が正しいかを確かめるテストではなく、初版がいまどう動いているかを書き留めるテストです<span class="footnote">このようなテストは、キャラクタリゼーションテスト（characterization test）と呼ばれます。マイケル・フェザーズが『レガシーコード改善ガイド』で名付けました。</span>。
+サンプルコード26-5は、初版（フェーズ6）の`StudentService`に対するテストです。
+JUnitの`@TempDir`を付けたフィールドには、テストごとに空の一時フォルダーが入り、テストが終わると消されます。
+
+<span class="listing-number">**サンプルコード26-5**　CurrentBehaviorTest.java（12〜58行目）</span>
+
+```java
+class CurrentBehaviorTest {
+    // テストごとに空のフォルダーを作り、終わったら消す
+    @TempDir
+    Path dir;
+    private String dbUrl;
+    private StudentService service;
+
+    @BeforeEach
+    void setUp() throws Exception {
+        dbUrl = "jdbc:sqlite:" + dir.resolve("test.db");
+        service = new StudentService(dbUrl);
+        service.registerStudent(
+                new GradeableStudent("S001", "山田太郎", 20, "工学部"));
+    }
+
+    @AfterEach
+    void tearDown() {
+        service.shutdown();
+    }
+
+    // 記録した成績は、サービスを作り直しても残っている
+    @Test
+    void gradeSurvivesRestart() throws Exception {
+        service.updateGrade("S001", "線形代数", 3.0);
+        service.shutdown();
+        service = new StudentService(dbUrl);
+        assertEquals(3.0, service.getStudent("S001")
+                .getGrades().get("線形代数"));
+    }
+
+    // 削除した学生は見つからない
+    @Test
+    void deletedStudentIsNotFound() throws Exception {
+        service.deleteStudent("S001");
+        assertThrows(StudentNotFoundException.class,
+                () -> service.getStudent("S001"));
+    }
+
+    // 今のGPAは単位数を考えない単純な平均（改善版で変える振る舞い）
+    @Test
+    void gpaIsSimpleAverageToday() throws Exception {
+        service.updateGrade("S001", "プログラミング演習", 4.0);
+        service.updateGrade("S001", "線形代数", 3.0);
+        assertEquals(3.5, service.getStudent("S001").calculateGPA(),
+                1e-9);
+    }
+}
+```
+
+3つめのテストは、GPAが単純な平均の3.5になることを確かめています。
+第25章の事例3で見たとおり、これは改善版で直したい振る舞いです。
+それでも手順1では今の値をそのまま書き、手順2〜6の間はこのテストが通り続けることを確かめます。
+構造を変える作業と振る舞いを変える作業を分けておくと、テストが失敗したときに、どちらの作業で壊したのかがすぐにわかります。
+GPAを単位数で重み付けする変更は、移し終えたあとの別の作業にし、そのときにこのテストの期待値を書き換えます。
+
 手順を小さくすると、テストが失敗したときに、直前の手順で変えた部分だけを調べれば済みます。
 統合プロジェクトのように何日もかけて作るものは、始めるときからGitのようなバージョン管理システムで管理してください。
 手順ごとに変更をコミット（記録）しておけば、うまくいかなかったときにその手順の前に戻れます。
@@ -604,6 +715,26 @@ SQLiteは`jdbc:sqlite::memory:`でメモリ上にデータベースを作れま�
 利用者が多いシステムでは、表の構造の変更を自動で適用するツール（FlywayやLiquibaseなど）を使うことがあります。
 
 ## 作ったものを振り返る
+
+### 改善版の全体像
+
+第25章と本章で少しずつ示してきた改善版の部品を、1枚の図にまとめます。
+それぞれの部品に、書くのに使った技術と、それを学んだ章を添えました。
+
+<div class="figure">
+
+![改善版の部品と、それぞれに使った技術を学んだ章](images/diagrams/chapter26-improved-overview.svg)
+
+</div>
+
+図の矢印は、どの部品がどの部品を使うかを表します。
+実線の矢印はすべて上から下へ向かい、下の部品は上の部品を知りません。
+そのため、画面を作り替えても、保存先をSQLiteからH2に替えても、`Student`や`Transcript`はそのまま使えます。
+アプリケーションを配るときには、事例6のとおり第23章のjpackageを使います。
+
+この図に、本書の章がほとんど現れていることに気付くでしょう。
+1つの章の技術だけで作れる部品はなく、どの部品も複数の章の知識を組み合わせてできています。
+第1章から積み上げてきた内容は、ばらばらの知識ではなく、1つのアプリケーションを作るための部品だったのです。
 
 ### 振り返りの観点
 

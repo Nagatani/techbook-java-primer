@@ -44,7 +44,7 @@ const APPENDICES = [
   { slug: 'advanced-patterns', title: '並行処理とネットワークの発展的なパターン', volume: 2, chapters: [13, 15, 16] },
   { slug: 'swing-advanced', title: 'Swingの発展的な機能', volume: 2, chapters: [19, 20] },
   { slug: 'testing-strategies', title: 'テスト戦略', volume: 2, chapters: [21, 26], deepDive: true },
-  { slug: 'build-and-deploy', title: '高度なビルドとデプロイメント技術', volume: 2, chapters: [22, 23] },
+  { slug: 'build-and-deploy', title: '高度なビルドとデプロイメント技術', volume: 2, chapters: [22, 23, 26] },
   { slug: 'library-examples', title: '外部ライブラリの使用例', volume: 2, chapters: [22, 24, 26] },
 ].map((a, i) => ({ ...a, letter: String.fromCharCode(65 + i), file: `appendix-${a.slug}.md`, dir: `appendix/${a.slug}` }));
 

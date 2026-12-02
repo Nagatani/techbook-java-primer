@@ -1,0 +1,28 @@
+---
+config:
+  flowchart:
+    rankSpacing: 26
+    nodeSpacing: 12
+    wrappingWidth: 400
+---
+flowchart TB
+    GUI["画面<br/>StudentManagementGUI<br/>Swing・JTable<br/>（第17〜20章）"]
+    IMP["StudentCsvImporter<br/>Record・例外の設計<br/>（第8・13章）"]
+    RDR["StudentCsvReader<br/>Commons CSV<br/>（第22・26章）"]
+    FILE[("CSVファイル<br/>BOM<br/>（第14章）")]
+    SVC["StudentService<br/>Stream・Optional<br/>（第11・12章）<br/>依存性の注入<br/>（第21章）"]
+    MODEL["Student<br/>Transcript・Grade<br/>合成・不変・Record<br/>（第5・6・8章）"]
+    ENR["Enrollment<br/>sealed<br/>（第8章）"]
+    REPO["StudentRepository<br/>インターフェイス<br/>（第7・10章）"]
+    MEM["InMemory<br/>StudentRepository<br/>LinkedHashMap<br/>（第9章）"]
+    JDBC["Jdbc<br/>StudentRepository<br/>JDBC<br/>（第24章）"]
+    GUI --> SVC
+    GUI --> IMP
+    IMP --> RDR
+    RDR --> FILE
+    IMP --> SVC
+    SVC --> MODEL
+    MODEL --> ENR
+    SVC --> REPO
+    MEM -. 実装する .-> REPO
+    JDBC -. 実装する .-> REPO

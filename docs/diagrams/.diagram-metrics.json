@@ -383,6 +383,12 @@
     "overflows": [],
     "collisions": []
   },
+  "chapter26-improved-overview": {
+    "minFont": 16,
+    "overlaps": [],
+    "overflows": [],
+    "collisions": []
+  },
   "chapter26-library-selection": {
     "minFont": 16,
     "overlaps": [],

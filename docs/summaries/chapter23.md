@@ -9,7 +9,7 @@ sections:
   - key: "実行可能JARファイルの作成"
     hash: 85eaa1f7
   - key: "jpackageによるネイティブアプリケーション化"
-    hash: c9911a66
+    hash: ffe118a9
   - key: "よくあるエラーと対処法"
     hash: b82cfe28
   - key: "まとめ"
@@ -40,29 +40,29 @@ sections:
 
 ## 節ごとの要約
 
-- 本章の学習目標（L3–33）
+- 本章の学習目標（L3–34）
     + JARのしくみ、マニフェスト、実行可能JAR、jpackage、ビルドとパッケージングの流れの5項目
     + 前提知識は第1章、第14章（基本的なI/O操作）、第17章（Swing）、第22章（クラスパスとJAR）、コマンドライン操作。「次の知識があると、より理解が深まります。」として第21章、CI/CD（継続的インテグレーションと継続的デリバリー）、デプロイ、OS差異
-- なぜビルドと配布が必要か（L34–51）
+- なぜビルドと配布が必要か（L35–56）
     + ソースコードをそのまま渡せないこと、「ビルド」（コンパイルしてクラスファイルを作る）「パッケージング」（クラスファイルとリソースを1つにまとめる）「配布」（ユーザーに届ける）を分けて定義し、ソースから配布形式までの図（chapter23-build-flow）を示す
-- 実行可能JARファイルの作成（L52–299）
+- 実行可能JARファイルの作成（L57–349）
     + JARはZIP形式のアーカイブで、第22章のライブラリのJARと同じ形式に自分のプログラムをまとめ、Main-Classを加えると`java -jar`で実行できる
     + ステップ1〜5: Swingの最小アプリ（23-1）、`javac`、マニフェストのMain-Classと半角スペース・末尾改行の注意（23-2）、`jar cvfm`とオプション（脚注で`jar --create --main-class`と`jar cvfe`の書き方も紹介）、`java -jar`での実行
     + 応用: TodoAppとTodoInputPanel（23-3、抜粋にコンストラクターを含む）と複数クラスのJAR作成・`jar tf`での確認
     + 外部ライブラリを使うアプリケーションのJAR: `java -jar`では`-cp`が無視されるため、マニフェストの`Class-Path`（JARからの相対パス）にライブラリを書き、`lib`ディレクトリと一緒に配布する。Fat JARはまとめへ誘導（コードブロックなし）
     + `getResource`で画像を読むResourceApp（23-4、nullでNullPointerExceptionになる注意と、icon.pngとmanifest.txtを全文と同じ場所に用意したこと）とリソース込みのJAR作成
     + IntelliJ IDEAのArtifacts機能でのJAR作成手順
-- jpackageによるネイティブアプリケーション化（L300–402）
+- jpackageによるネイティブアプリケーション化（L350–467）
     + JARはJREが必要という限界と、ランタイムを同梱するjpackage（Java 16で正式導入）の利点
     + 入力ディレクトリと出力ディレクトリを分ける準備とディレクトリ図（罫線は`├──`・`│`・`└──`）
     + app-imageの作成とオプション解説
     + jpackageは実行しているOS向けのものしか作れないこと（クロスビルド不可）を述べたうえで、Windows・macOS・Linux向けの例。インストーラーにはWiX Toolset・dpkg-deb・fakeroot・rpmbuildなどの追加ツールが要ること（脚注。2026-11-14に、Linuxではapp-imageを作るときにもobjcopy（binutils）が要ることを追加）、app-imageはインストーラーでないことを述べる
     + コラム「「自分のPCでは動くのに」をなくす工夫」（2026-11-19）。クラスファイルの版の違い（69と65）とUnsupportedClassVersionError、改行・パス・文字コードの差、著者の講義でもJavaの版の違いで提出されたJARが動かないことがよくあり、絶対パスで動かない提出物も毎年数人出ること（2026-12-01、著者の答え）、maven.compiler.release・CI・jpackage・コンテナで差を減らすこと
-- よくあるエラーと対処法（L383–401）
+- よくあるエラーと対処法（L468–486）
     + メイン・マニフェスト属性がない（Main-Classの欠落、最終行の改行）、`NoClassDefFoundError`（`java -jar`では`-cp`が無視される）、`getResource`や`getResourceAsStream`が`null`を返す、`UnsupportedClassVersionError`、jpackageのエラー。詳細は`appendix/common-errors/chapters/chapter23.md`
-- まとめ（L402–433）
+- まとめ（L487–522）
     + 発展技術としてビルド自動化ツール（第22章で紹介したMaven、`mvn package`）、Fat JAR（Maven Shade Plugin、Spring Bootのプラグインなど）、GraalVMネイティブイメージ、コンテナー化、CI/CD（第21章のGitHub Actions）を列挙し、付録Vへ誘導する。「今後の学習に向けて」で第24章と第25・26章へ案内する
-- 章末演習（L434–450）
+- 章末演習（L523–539）
     + `exercises/chapter23/`へのリンク。基礎（実行可能JAR）・発展（リソース込みJAR）・チャレンジ（各OS向けインストーラー）の3課題
 
 ## 他章との関係
@@ -91,3 +91,4 @@ sections:
 - 2026-11-25: 著者の判断がいらない指摘（抽象語の具体化、読み飛ばしの案内、困る場面から始める導入など）を本文に反映した（docs/analysis/author-voice-points.md の仕分けで「Claude」としたもの）
 - 2026-11-25: 著者が答えた判断（どれを勧めるか）を本文とまとめに反映した（docs/guides/book-defaults.md）
 - 2026-11-25: 経験の問いを、入門者に起こりがちなこととして一般論で本文に入れた（著者の体験としては書いていない。docs/analysis/author-experience-questions.md）
+- 2026-12-02: 配り方の勧めの「統合プロジェクトのようにライブラリを使うもの」を、Javaの入っている相手に限り、Javaのない利用者に配る選び方は第26章の事例6へ案内する形にした
