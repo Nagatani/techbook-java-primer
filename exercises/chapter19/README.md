@@ -47,3 +47,8 @@ cd exercises/chapter19/examples
 javac InteractiveDrawing.java
 java InteractiveDrawing
 ```
+
+## この課題での生成AIの使い方
+
+- 基礎課題はコードを生成させずに手で書き、発展課題は書いたあとのレビューにだけ使い、チャレンジ課題は生成してもよいがやりとりと採否の理由を残す（[演習全体のREADME](../README.md#生成aiの使い方)）
+- 生成されたコードを読むときは、時間のかかる処理に`SwingWorker`ではなく`Thread`を直接使い、別スレッドから画面を書き換えていないかを確かめる
