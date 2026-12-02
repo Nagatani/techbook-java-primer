@@ -6,6 +6,8 @@
 
 <p class="toc-volume-note volume-2">本書は上巻と下巻の2冊に分かれています。この下巻には第14〜26章と<span data-appendix-range="2"></span>を、上巻には第1〜13章と<span data-appendix-range="1"></span>を収録しています（付録Pは両方の巻にあります）。章の番号は2冊を通して付けています。</p>
 
+- [はじめに](preface.md)
+
 ## 本編
 
 ### 1部：基礎編

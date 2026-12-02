@@ -1,5 +1,6 @@
 const markdownFiles = [
   'table-of-contents.md',
+  'preface.md',
   'chapter01-introduction.md',
   'chapter02-getting-started.md',
   'chapter03-oop-basics.md',
@@ -74,8 +75,9 @@ const outputPath = {
     : `./output/techbook-java-primer-${edition}${volumeSuffix}.pdf`,
 }[target];
 
-// 前付け（表紙・目次）のノンブルはローマ数字にし、本文は第1章を1ページとして数え直す
-const frontMatter = ['table-of-contents.md'];
+// 前付け（表紙・目次・はじめに）のノンブルはローマ数字にし、本文は巻の最初の章を1ページとして数え直す
+// はじめに（preface.md）は両方の巻に入れる（本全体の考え方・構成・読み方・GitHubリポジトリ）
+const frontMatter = ['table-of-contents.md', 'preface.md'];
 // 巻の最初の章（下巻は第14章）
 const volumeFiles = markdownFiles.filter((file) => fileInVolume(file, volume));
 const bodyStart = volumeFiles.find((file) => file.startsWith('chapter'));
@@ -93,7 +95,8 @@ const frontEntries = target === 'epub'
       ? ['./theme/my-theme/cover-theme.css', './theme/my-theme/kdp-title-theme.css']
       : './theme/my-theme/cover-theme.css'
   }];
-const bodyFiles = target === 'epub' ? volumeFiles.filter((file) => !frontMatter.includes(file)) : volumeFiles;
+// EPUBの目次はVivliostyleが作るので、原稿の目次は入れない（はじめには入れる）
+const bodyFiles = target === 'epub' ? volumeFiles.filter((file) => file !== 'table-of-contents.md') : volumeFiles;
 
 module.exports = {
   title: '大学2年生のための実践的プログラミング入門 オブジェクト指向言語 Java'

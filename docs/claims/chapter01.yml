@@ -1,21 +1,6 @@
 # 第1章の主張と、その確かめ方（node scripts/check-claims.js ch01）
 jdk: 25
 claims:
-  - id: lambda-stream-8
-    claim: ラムダ式とStream APIはJava 8で導入された
-    text: Java 8以降で導入されたモダンな機能、とくにラムダ式とStream API
-    sources:
-      - title: "JEP 126: Lambda Expressions & Virtual Extension Methods"
-        url: https://openjdk.org/jeps/126
-        anchor: Release 8
-      - title: "JEP 107: Bulk Data Operations for Collections"
-        url: https://openjdk.org/jeps/107
-        anchor: Release 8
-    verify:
-      kind: since
-      probe: LambdaStream.java
-      version: 8
-
   - id: security-manager-disabled-24
     claim: セキュリティマネージャーはJava 24で無効になった（JDK 25では設定しようとすると例外になる）
     text: サンドボックスを支えたセキュリティマネージャーもJava 24で無効になりました

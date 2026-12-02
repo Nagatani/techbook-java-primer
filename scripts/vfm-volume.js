@@ -3,6 +3,8 @@
  *
  * - class="volume-1"・"volume-2"・"volume-all" を付けた要素は、その巻のときだけ残す
  *   （volume-all は2冊を合わせた版だけ）。classのない要素はどの巻にも出す
+ * - 見出しに付けたとき（`### 下巻を読み始める前に {.volume-2 .volume-all}`）は、見出しから次の見出しまでの
+ *   節（VFMが作る section）を丸ごと出し分ける。VFMは見出しで節を区切るので、見出しを <div> で囲んでも節は囲めない
  * - 目次（.book-toc）から、その巻にない章・付録の項目を取り除き、項目のなくなった部の見出しも取り除く
  * - その巻にない原稿へのリンク（chapter15-*.md など）は、リンクを外して文字だけにする
  *   （PDFでは開けないURLになり、EPUBでは壊れたリンクになるため）
@@ -109,11 +111,13 @@ function rehypeVolume() {
   const volume = currentVolume();
   return (tree) => {
     fillAppendixRanges(tree);
-    removeAll(tree, (n) => {
+    const hidden = (n) => {
       if (!isElement(n)) return false;
       const marks = classesOf(n).filter((c) => /^volume-(1|2|all)$/.test(c));
       return marks.length > 0 && !marks.includes(`volume-${volume}`);
-    });
+    };
+    const firstHeading = (n) => (n.children || []).find((c) => isElement(c) && /^h[1-6]$/.test(c.tagName));
+    removeAll(tree, (n) => hidden(n) || (isElement(n, 'section') && Boolean(firstHeading(n)) && hidden(firstHeading(n))));
     if (volume === 'all') return;
     filterToc(tree, volume);
     unwrapLinks(tree, volume);

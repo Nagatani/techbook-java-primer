@@ -2213,3 +2213,7 @@ a.code-url[href^='http'] {
   text-align: end;
   border-block-end: 1px dotted #999;
 }
+/* 前付け（はじめに）のページはローマ数字で数える（frontmatter-theme.css） */
+.book-toc li a[href^="preface"]::after {
+  content: target-counter(attr(href url), page, lower-roman);
+}
