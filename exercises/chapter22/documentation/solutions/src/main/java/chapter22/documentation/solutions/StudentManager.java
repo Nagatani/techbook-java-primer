@@ -40,8 +40,6 @@ public class StudentManager {
         // GsonBuilderでカスタマイズされたGsonインスタンスを作成
         this.gson = new GsonBuilder()
                 .setPrettyPrinting()  // 整形されたJSON出力
-                .setFieldNamingPolicy(FieldNamingPolicy.LOWER_CASE_WITH_UNDERSCORES)  // フィールド名の変換
-                .excludeFieldsWithoutExposeAnnotation()  // @Exposeアノテーションがないフィールドを除外しない
                 .serializeNulls()  // null値も出力
                 .setDateFormat("yyyy-MM-dd HH:mm:ss")  // 日付フォーマット
                 .disableHtmlEscaping()  // HTML文字をエスケープしない

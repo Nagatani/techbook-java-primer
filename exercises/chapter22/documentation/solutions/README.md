@@ -6,18 +6,23 @@
 
 ```
 solutions/
-├── Book.java                 # 課題1: Javadocコメント付きBookクラス
-├── BookNotAvailableException.java
-├── Library.java             # 課題1: Javadocコメント付きLibraryクラス
-├── Student.java             # 課題2: Gsonで使用するStudentモデル
-├── Course.java              # 課題2: Gsonで使用するCourseモデル
-├── StudentManager.java      # 課題2: Gsonを使用したJSON処理
-├── TextProcessor.java       # 課題3: Apache Commons Lang活用
-├── TextProcessorTest.java   # 課題3: テストケース
+├── src/
+│   ├── main/java/chapter22/documentation/solutions/
+│   │   ├── Book.java                       # 課題1: Javadocコメント付きBookクラス
+│   │   ├── BookNotAvailableException.java
+│   │   ├── Library.java                    # 課題1: Javadocコメント付きLibraryクラス
+│   │   ├── Student.java                    # 課題2: Gsonで使用するStudentモデル
+│   │   ├── Course.java                     # 課題2: Gsonで使用するCourseモデル
+│   │   ├── StudentManager.java             # 課題2: Gsonを使用したJSON処理
+│   │   └── TextProcessor.java              # 課題3: Apache Commons Lang活用
+│   └── test/java/chapter22/documentation/solutions/
+│       └── TextProcessorTest.java          # 課題3: テストケース
 ├── pom.xml                  # 課題4: Maven設定ファイル
 ├── build.gradle             # 課題4: Gradle設定ファイル
-└── README.md               # このファイル
+└── README.md                # このファイル
 ```
+
+MavenとGradleが決まりとして探す場所（本体は`src/main/java`、テストは`src/test/java`）に、パッケージのディレクトリを切ってソースを置いています。
 
 ## 課題1: Javadocコメントの作成
 
@@ -32,7 +37,7 @@ solutions/
 **Mavenの場合:**
 ```bash
 mvn javadoc:javadoc
-# target/site/apidocs/index.html で確認
+# target/reports/apidocs/index.html で確認
 ```
 
 **Gradleの場合:**
@@ -43,6 +48,7 @@ gradle javadoc
 
 **javadocコマンドの場合:**
 ```bash
+cd src/main/java/chapter22/documentation/solutions
 javadoc -d docs -encoding UTF-8 -charset UTF-8 -author -version \
   -windowtitle "Library System API" \
   Book.java BookNotAvailableException.java Library.java
@@ -61,7 +67,9 @@ javadoc -d docs -encoding UTF-8 -charset UTF-8 -author -version \
 ### 実行方法
 ```bash
 # コンパイルと実行（Gson JARが必要。クラスはchapter22.documentation.solutionsパッケージに属する）
-javac -d out -cp gson-2.15.0.jar StudentManager.java Student.java Course.java
+# gson-2.15.0.jarはsolutions/に置き、solutions/で実行する
+SRC=src/main/java/chapter22/documentation/solutions
+javac -d out -cp gson-2.15.0.jar $SRC/StudentManager.java $SRC/Student.java $SRC/Course.java
 java -cp out:gson-2.15.0.jar chapter22.documentation.solutions.StudentManager
 ```
 
@@ -77,6 +85,12 @@ java -cp out:gson-2.15.0.jar chapter22.documentation.solutions.StudentManager
       "courseName": "プログラミング基礎",
       "credits": 4,
       "grade": 3.5
+    },
+    {
+      "courseId": "MA201",
+      "courseName": "線形代数",
+      "credits": 3,
+      "grade": 4.0
     }
   ]
 }

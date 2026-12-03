@@ -103,7 +103,7 @@
                     <author>true</author>
                     <version>true</version>
                     <use>true</use>
-                    <windowTitle>${project.name} ${project.version} API</windowTitle>
+                    <windowtitle>${project.name} ${project.version} API</windowtitle>
                 </configuration>
                 <executions>
                     <execution>
