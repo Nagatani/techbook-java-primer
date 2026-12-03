@@ -18,7 +18,7 @@ class ThreadStopExample {
     }
     
     public void stopWorker() {
-        // volatileにより、このあとでflagを読むほかのスレッドは、この変更を必ず見る
+        // volatileなので、このあとで読むほかのスレッドは、この変更を必ず見る
         stopRequested = true;
         IO.println("Stop requested");
     }

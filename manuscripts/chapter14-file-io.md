@@ -107,7 +107,7 @@ public class ScannerExample {
         String csvData = "リンゴ,150,赤\nバナナ,100,黄";
         try (Scanner scanner = new Scanner(csvData)) {
             IO.println("\n--- デリミターを使った読み込み ---");
-            scanner.useDelimiter(",|\\n");  // コンマまたは改行で区切る
+            scanner.useDelimiter(",|\\n");  // カンマまたは改行で区切る
             while (scanner.hasNext()) {
                 IO.println(scanner.next());
             }
@@ -306,12 +306,12 @@ public class CharacterEncodingExample {
 > この形式はWindows-31Jで保存されるので、UTF-8を前提にした`Files.readAllLines`で読むと`MalformedInputException`になります。
 > 文字コードを正しく指定していても起きる、2つのつまずきを紹介します。
 >
-> 1つめは、BOM（バイトオーダーマーク）です。
+> 1つ目は、BOM（バイトオーダーマーク）です。
 > UTF-8のファイルには、先頭に「EF BB BF」という3バイトの目印が付いたものがあります。
 > Javaの`UTF-8`の読み込みはこの目印を取り除かないので、`Files.readAllLines`で読むと、1行目の先頭に目に見えない文字（U+FEFF）が残ります。
 > CSVの1行目が`id,name`に見えるのに`startsWith("id")`が`false`になり、列名で探す処理が「列が見つからない」と失敗する、というのが典型的な症状です。
 >
-> 2つめは、同じ「〜」が別の文字になることです。
+> 2つ目は、同じ「〜」が別の文字になることです。
 > Shift_JISで0x8160のバイト列を、Javaの`Shift_JIS`で読むとU+301C（波ダッシュ）に、`windows-31j`で読むとU+FF5E（全角チルダ）になります。
 > 見た目はほとんど同じでも、別の文字なので`equals`は`false`です。
 > 検索で見つからない、変換し直すと「?」に化ける、といったトラブルの原因になります。

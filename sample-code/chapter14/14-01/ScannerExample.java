@@ -24,7 +24,7 @@ public class ScannerExample {
         String csvData = "リンゴ,150,赤\nバナナ,100,黄";
         try (Scanner scanner = new Scanner(csvData)) {
             IO.println("\n--- デリミターを使った読み込み ---");
-            scanner.useDelimiter(",|\\n");  // コンマまたは改行で区切る
+            scanner.useDelimiter(",|\\n");  // カンマまたは改行で区切る
             while (scanner.hasNext()) {
                 IO.println(scanner.next());
             }

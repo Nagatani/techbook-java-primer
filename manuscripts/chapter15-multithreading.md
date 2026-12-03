@@ -55,7 +55,7 @@
 
 レストランの厨房を想像してください。
 
-#### シングルスレッド（一人のシェフ）の場合
+#### シングルスレッド（1人のシェフ）の場合
 
 ```
 1. お客様Aの前菜を作る（5分）
@@ -436,7 +436,7 @@ class ThreadStopExample {
     }
     
     public void stopWorker() {
-        // volatileにより、このあとでflagを読むほかのスレッドは、この変更を必ず見る
+        // volatileなので、このあとで読むほかのスレッドは、この変更を必ず見る
         stopRequested = true;
         IO.println("Stop requested");
     }

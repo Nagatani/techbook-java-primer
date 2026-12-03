@@ -88,7 +88,7 @@ Javaの`enum`は、暗黙的に`java.lang.Enum`クラスを継承しており、
 - `valueOf(String name)`
     + 指定された名前の列挙子を返す
 - `name()`
-    + 列挙子の名前（定義した通りの文字列）を返す
+    + 列挙子の名前（定義したとおりの文字列）を返す
 - `ordinal()`
     + 列挙子の定義順序（ゼロから始まる）を返す
 
@@ -127,7 +127,7 @@ public class EnumMethodsExample {
 
 ### フィールドとメソッドを持つenum
 
-`enum`は単なる定数の集合ではなく、フィールドやメソッドを持つことができます。
+`enum`は単なる定数の集合ではなく、フィールドやメソッドを持てます。
 `int`の定数で惑星を表すと、質量を求めるには`switch (planet) { case MERCURY: return 3.303e+23; ... }`のような分岐を書き、半径にも同じ分岐をもう1つ書くことになります。
 次の`Planet`のようにフィールドを持つenumにすれば、値は列挙子の宣言に並べておけるので、`planet.surfaceGravity()`と呼ぶだけで済み、`switch`は要りません。
 
@@ -200,7 +200,7 @@ public class TrafficLight {
 
 ### 列挙子ごとのメソッド実装
 
-各列挙子でメソッドをオーバーライドすることで、列挙子ごとに異なる振る舞いをさせることができます。
+各列挙子でメソッドをオーバーライドすることで、列挙子ごとに異なる振る舞いをさせられます。
 
 <span class="listing-number">**サンプルコード8-6**　Operation.java（1〜5、14〜31行目）</span>
 
@@ -262,7 +262,7 @@ enumの列挙子はプログラムのなかで1つずつしか作られないの
 
 ### インターフェイスの実装
 
-`enum`はインターフェイスを実装することもできます。
+`enum`はインターフェイスも実装できます。
 
 <span class="listing-number">**サンプルコード8-7**　Printable.java、DocumentType.java（1〜7、14〜20行目）</span>
 
@@ -1054,7 +1054,7 @@ public class LocalClassExample {
 
 次のサンプルでは、配列を並べ替える`Arrays.sort()`に、並べ方を決める`Comparator`インターフェイスを実装した匿名クラスのオブジェクトを渡しています。
 `Comparator<String>`の`<String>`は、比べる要素が文字列であることを表します（型の指定のしかたは第10章「ジェネリクス」で学びます）。
-`compare()`は、1つめの引数を先に並べるなら負の数、後に並べるなら正の数を返します。
+`compare()`は、1つ目の引数を先に並べるなら負の数、後に並べるなら正の数を返します。
 ここでは`s2.compareTo(s1)`を返すことで、辞書順の逆に並べています。
 
 <span class="listing-number">**サンプルコード8-27**　AnonymousClassExample.java</span>

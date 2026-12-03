@@ -152,8 +152,8 @@ claims:
         - '^HashSet nulls: 1$'
 
   - id: linkedhashmap-access-order
-    claim: LinkedHashMapのコンストラクターの3つめの引数にtrueを渡すと、並び順がアクセス順になる
-    text: コンストラクターの3つめの引数にtrueを渡して並び順をアクセス順にし
+    claim: LinkedHashMapのコンストラクターの3つ目の引数にtrueを渡すと、並び順がアクセス順になる
+    text: コンストラクターの3つ目の引数にtrueを渡して並び順をアクセス順にし
     sources:
       - title: LinkedHashMap（Java SE 25 API）
         url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/LinkedHashMap.html

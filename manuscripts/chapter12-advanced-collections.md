@@ -98,7 +98,7 @@ Stream操作の基本の形は`コレクション.stream().中間操作1().中�
     + 無限ストリームを生成する
 
 2つ目のフェーズは中間操作（Intermediate Operations）です。
-中間操作は新しいストリームを返すため、メソッドチェインで連結できます。
+中間操作は新しいストリームを返すため、メソッドチェーンで連結できます。
 主な中間操作は次のとおりです<span class="footnote">Java 24からは、`gather`メソッドに`Gatherer`を渡して、標準にない中間操作（決まった数ずつ要素を区切るなど）を組み立てることもできます。よく使うものは`java.util.stream.Gatherers`クラスに用意されています。</span>。
 
 - `filter(Predicate)`
@@ -336,7 +336,7 @@ Java 8で導入されたOptionalクラス<span class="footnote">同じ考え方�
 戻り値が`String`のままでは、nullが返るかどうかはドキュメントを読むまでわからず、確かめる`if`文を書き忘れることもあります。
 また、`Optional`から値を取り出すには`orElse`などのメソッドを呼びます。
 値がない場合の扱いを書き忘れにくくなります。
-さらに、`map`、`filter`、`flatMap`などの操作をチェインして、値がある場合の処理をつなげて書けます。
+さらに、`map`、`filter`、`flatMap`などの操作をつないで、値がある場合の処理をつなげて書けます。
 
 ### Optionalの作成
 
@@ -761,7 +761,7 @@ public class OptionalAntiPatternsExample {
 受け取った`Optional`は、その場で`orElse`や`orElseThrow`などで値を決め、`Optional`のまま別のメソッドへ持ち回らないようにします。
 また、Stream APIと組み合わせると、Optionalを返す操作の結果をそのまま次の処理へつなげられます。
 
-Optionalをメソッドの戻り値やチェイン操作で使うと、NullPointerExceptionを防ぎ、安全で読みやすいコードを書けます。
+Optionalをメソッドの戻り値や、操作をつなぐ書き方で使うと、NullPointerExceptionを防ぎ、安全で読みやすいコードを書けます。
 
 > **コラム：Optionalはどこまで使うか**{.column-section}
 >

@@ -68,7 +68,7 @@ public class StudentManager {
 
 #### 問題1: サイズが固定
 
-新学期になって6人目の学生が転入してきたとします。配列のサイズは作成時に決まるため、後から変更できません。
+新学期になって6人目の学生が転入してきたとします。配列のサイズは作成時に決まるため、あとから変更できません。
 
 以下のコードは、固定サイズ配列の限界を示すものです。すでに5人分のデータで配列が満杯になっている状況で、6人目を追加しようとするとArrayIndexOutOfBoundsExceptionが発生します。
 
@@ -604,7 +604,7 @@ Alice: 95点
 ### HashMap vs TreeMap vs LinkedHashMap
 
 Map実装の選択は、データ量、検索頻度、順序の重要性によって決まります。
-辞書アプリではTreeMapで見出し語を並べ替えた順に保ち、キャッシュではLinkedHashMapでLRU（最近最少使用）を実装します<span class="footnote">LRUはLeast Recently Usedの略です。LinkedHashMapでLRUを作るには、コンストラクターの3つめの引数に`true`を渡して並び順をアクセス順にし、`removeEldestEntry`メソッドをオーバーライドします。</span>。
+辞書アプリではTreeMapで見出し語を並べ替えた順に保ち、キャッシュではLinkedHashMapでLRU（最近最少使用）を実装します<span class="footnote">LRUはLeast Recently Usedの略です。LinkedHashMapでLRUを作るには、コンストラクターの3つ目の引数に`true`を渡して並び順をアクセス順にし、`removeEldestEntry`メソッドをオーバーライドします。</span>。
 順序が要らず、キーで値を探すだけならHashMapを使います。
 
 <span class="listing-number">**サンプルコード9-14**</span>
