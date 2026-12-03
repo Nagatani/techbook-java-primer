@@ -113,17 +113,17 @@ javac Book.java Loan.java LoanException.java BookCatalog.java LoanRepository.jav
 java LibraryApp
 ```
 
-テストは、IntelliJ IDEAで第21章の手順どおりにJUnit 5とMockito（`org.mockito:mockito-junit-jupiter`）を追加して実行します。
+テストは、IntelliJ IDEAで第21章の手順どおりにJUnitとMockito（`org.mockito:mockito-junit-jupiter`）を追加して実行します。
 コマンドラインで実行するときは、Maven Centralから次のJARを入手してフォルダーに置き、クラスパスに加えます。
 
-- `junit-platform-console-standalone-1.14.4.jar`
+- `junit-platform-console-standalone-6.1.3.jar`
 - `mockito-core-5.24.0.jar`、`mockito-junit-jupiter-5.24.0.jar`
 - Mockitoが使う`byte-buddy`・`byte-buddy-agent`・`objenesis`のJAR（`mockito-core`のpomに書かれた版）
 
 ```bash
-CP="junit-platform-console-standalone-1.14.4.jar:mockito-core-5.24.0.jar:mockito-junit-jupiter-5.24.0.jar:byte-buddy-1.17.7.jar:byte-buddy-agent-1.17.7.jar:objenesis-3.3.jar"
+CP="junit-platform-console-standalone-6.1.3.jar:mockito-core-5.24.0.jar:mockito-junit-jupiter-5.24.0.jar:byte-buddy-1.17.7.jar:byte-buddy-agent-1.17.7.jar:objenesis-3.3.jar"
 javac -cp "$CP" -d out *.java
-java -jar junit-platform-console-standalone-1.14.4.jar execute -cp "out:$CP" --scan-class-path --details=tree
+java -jar junit-platform-console-standalone-6.1.3.jar execute -cp "out:$CP" --scan-class-path --details=tree
 ```
 
 WindowsではJARの区切りの`:`を`;`にします。

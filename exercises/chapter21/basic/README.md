@@ -2,7 +2,7 @@
 
 ## 学習目標
 
-- JUnit 5の`@Test`・`@BeforeEach`・`@DisplayName`・`@Nested`と、`assertEquals`・`assertTrue`・`assertThrows`などのアサーションを使う
+- JUnit 6の`@Test`・`@BeforeEach`・`@DisplayName`・`@Nested`と、`assertEquals`・`assertTrue`・`assertThrows`などのアサーションを使う
 - 正常な値だけでなく、境界の値（0、負の数、空の配列）と異常な値をテストする
 - テストを先に書き、失敗を確かめてから実装する（Red・Green・Refactor）
 - Mockitoで依存するオブジェクトを差し替え、呼び出しを`verify`で確かめる
@@ -76,9 +76,9 @@
 JUnitとMockitoのJARが要ります。JARの入手と、MavenやGradleでの設定は、第21章の本文と[docs/code-verification.md](../../../docs/guides/code-verification.md)を参照してください。
 
 ```bash
-# junit-platform-console-standalone-1.14.4.jar を同じフォルダーに置いた場合
-javac -cp junit-platform-console-standalone-1.14.4.jar -d out JUnitBasics.java SimpleCalculatorTest.java
-java -jar junit-platform-console-standalone-1.14.4.jar execute -cp out --scan-class-path
+# junit-platform-console-standalone-6.1.3.jar を同じフォルダーに置いた場合
+javac -cp junit-platform-console-standalone-6.1.3.jar -d out JUnitBasics.java SimpleCalculatorTest.java
+java -jar junit-platform-console-standalone-6.1.3.jar execute -cp out --scan-class-path
 ```
 
 ## ヒント

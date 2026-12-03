@@ -15,7 +15,7 @@
 advanced/task1-shopping-cart/
 ├── ShoppingCart.java      買い物かご（テスト対象）
 ├── CartItem.java          かごに入った1種類の商品
-└── ShoppingCartTest.java  JUnit 5のテスト
+└── ShoppingCartTest.java  JUnit 6のテスト
 ```
 
 ネットショップの買い物かごを、テストを先に書くTDDの手順で作成してください。
@@ -125,15 +125,15 @@ advanced/task2-grade-evaluator/
 
 ## コンパイルと実行
 
-IntelliJ IDEAでは、第21章の手順でJUnit 5をプロジェクトに追加し、テストクラスの左に出る実行ボタンを押します。
+IntelliJ IDEAでは、第21章の手順でJUnitをプロジェクトに追加し、テストクラスの左に出る実行ボタンを押します。
 
-コマンドラインで実行するときは、Maven Centralから`junit-platform-console-standalone`のJAR（JUnit 5.14.4に対応する1.14.4）を入手し、課題のフォルダーに置きます。
+コマンドラインで実行するときは、Maven Centralから`junit-platform-console-standalone`のJAR（JUnit 6.1.3。JUnit 6からはPlatformとJupiterの版が同じ）を入手し、課題のフォルダーに置きます。
 JARをクラスパスに加えてコンパイルし、同じJARでテストを実行します。
 
 ```bash
 cd task1-shopping-cart
-javac -cp junit-platform-console-standalone-1.14.4.jar -d out *.java
-java -jar junit-platform-console-standalone-1.14.4.jar execute -cp out --scan-class-path --details=tree
+javac -cp junit-platform-console-standalone-6.1.3.jar -d out *.java
+java -jar junit-platform-console-standalone-6.1.3.jar execute -cp out --scan-class-path --details=tree
 ```
 
 課題2も、フォルダーを`task2-grade-evaluator`に変えて同じように実行します。

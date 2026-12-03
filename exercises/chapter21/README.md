@@ -2,12 +2,12 @@
 
 ## 章の概要
 
-この章では、テスト駆動開発（TDD）の手法とJUnit 5を使用した効果的なテスト作成について学習します。単体テストから統合テスト、モックの活用まで、品質の高いソフトウェア開発に必要なテスト技術を習得します。
+この章では、テスト駆動開発（TDD）の手法とJUnit 6を使用した効果的なテスト作成について学習します。単体テストから統合テスト、モックの活用まで、品質の高いソフトウェア開発に必要なテスト技術を習得します。
 
 ## 学習目標
 
 - テスト駆動開発（TDD）の概念と手法を理解する
-- JUnit 5の機能を効果的に活用できる
+- JUnit 6の機能を効果的に活用できる
 - モックオブジェクトを使用したテストができる
 - パラメーター化テストによる効率的なテストが書ける
 - テストスイートによる体系的なテスト管理ができる
@@ -15,7 +15,7 @@
 ## 課題構成
 
 ### basic/
-JUnit 5の基本とTDD、モックを練習する課題です。このフォルダーのJavaファイルは、テストや実装を書き足して完成させる雛形です。
+JUnit 6の基本とTDD、モックを練習する課題です。このフォルダーのJavaファイルは、テストや実装を書き足して完成させる雛形です。
 
 - **課題1: JUnitの基本**（`JUnitBasics.java`） - できあがっている`SimpleCalculator`のテストを書く
 - **課題2: テスト駆動開発で作る計算機**（`TestDrivenCalculator.java`） - テストを先に書きながら、メソッドをつなげて呼べる計算機を作る
@@ -47,7 +47,7 @@ DIとテストダブルを使って、依存を持つクラスをテストする
 
 ### 1. テストの基礎から開始
 ```bash
-# JUnit 5の基本機能を理解
+# JUnit 6の基本機能を理解
 cd basic/
 # JUnitBasics.java の SimpleCalculator のテストから始める
 ```
@@ -96,7 +96,7 @@ public class Calculator {
 }
 ```
 
-## JUnit 5の主要機能
+## JUnit 6の主要機能
 
 ### 基本的なアノテーション
 ```java
@@ -274,7 +274,7 @@ Java 25で動作を確認した版です（Mockito 4系とJaCoCo 0.8.13以前は
 <dependency>
     <groupId>org.junit.jupiter</groupId>
     <artifactId>junit-jupiter</artifactId>
-    <version>5.14.4</version>
+    <version>6.1.3</version>
     <scope>test</scope>
 </dependency>
 <dependency>
@@ -287,7 +287,7 @@ Java 25で動作を確認した版です（Mockito 4系とJaCoCo 0.8.13以前は
 <dependency>
     <groupId>org.junit.platform</groupId>
     <artifactId>junit-platform-suite</artifactId>
-    <version>1.14.4</version>
+    <version>6.1.3</version>
     <scope>test</scope>
 </dependency>
 ```
@@ -327,7 +327,7 @@ mvn test -Dgroups=fast
 
 ### 基本レベル (60-70点)
 - [ ] 基本的な単体テストが書ける
-- [ ] JUnit 5のアノテーションが使用できる
+- [ ] JUnit 6のアノテーションが使用できる
 - [ ] アサーションが適切に使用できる
 
 ### 応用レベル (70-85点)

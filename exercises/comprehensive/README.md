@@ -137,7 +137,7 @@
 
 ### 推奨ライブラリ
 - **Swing拡張**: JGoodies、FlatLaf等のLook&Feel
-- **テスト**: JUnit 5、Mockito
+- **テスト**: JUnit 6、Mockito
 - **ログ**: SLF4J + Logback
 - **データ処理**: Apache Commons、Jackson（JSON）
 
@@ -151,7 +151,7 @@
 ### オンライン資料
 - Oracle Java Documentation
 - Java Swing Tutorial
-- JUnit 5 User Guide
+- JUnit User Guide
 
 ## 成果物と発表
 

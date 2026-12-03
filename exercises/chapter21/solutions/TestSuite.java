@@ -1,7 +1,7 @@
 /**
  * 第21章 課題4: テストスイート - 解答例
  * 
- * JUnit 5を使用したテストスイートの構築と実行制御
+ * JUnit 6を使用したテストスイートの構築と実行制御
  * 
  * 学習ポイント:
  * - @Suite アノテーションによるテストスイート構築
@@ -548,10 +548,11 @@ public class TestSuite {
         }
         
         @Test
-        @EnabledOnJre(JRE.JAVA_11)
-        @DisplayName("Java 11専用テスト")
-        void testOnJava11() {
-            assertTrue(System.getProperty("java.version").startsWith("11"));
+        // JUnit 6はJava 17以降で動くので、JAVA_8〜JAVA_16の定数は削除予定になっている
+        @EnabledOnJre(JRE.JAVA_25)
+        @DisplayName("Java 25専用テスト")
+        void testOnJava25() {
+            assertEquals(25, Runtime.version().feature());
         }
         
         @Test
