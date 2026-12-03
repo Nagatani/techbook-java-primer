@@ -5,7 +5,7 @@ sections:
   - key: "本章の学習目標"
     hash: 9f4acbc8
   - key: "統合プロジェクトの全体像"
-    hash: d4e295ea
+    hash: c6e44641
   - key: "要求を整理する"
     hash: d61caa5e
   - key: "設計判断を記録する"
@@ -15,7 +15,7 @@ sections:
   - key: "事例2：継承か合成か"
     hash: f8247e66
   - key: "事例3：計算で求められる値を保存するか"
-    hash: 67adffb8
+    hash: 1abea3cb
   - key: "事例4：層に分けて依存の向きを決める"
     hash: d19bcffc
   - key: "事例5：例外をどこで投げ、どこで受け止めるか"

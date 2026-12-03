@@ -13,7 +13,7 @@ sections:
   - key: "行を操作する"
     hash: 76897f2f
   - key: "DAOパターン"
-    hash: c24058dc
+    hash: c3996a0c
   - key: "日付と時刻の列とjava.time"
     hash: e1ed8fb4
   - key: "トランザクション"
@@ -23,7 +23,7 @@ sections:
   - key: "よくあるエラーと対処法"
     hash: 77324588
   - key: "まとめ"
-    hash: 72f6486d
+    hash: 85a2ef49
   - key: "章末演習"
     hash: ca3699ec
 ---

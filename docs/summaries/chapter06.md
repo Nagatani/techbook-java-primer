@@ -5,7 +5,7 @@ sections:
   - key: "本章の学習目標"
     hash: 17bde165
   - key: "不変性の概念と重要性"
-    hash: bba4c048
+    hash: ebe06609
   - key: "finalキーワードの3つの用途"
     hash: de3658fc
   - key: "不変オブジェクトの設計パターン"
@@ -15,7 +15,7 @@ sections:
   - key: "日付と時刻（java.time）"
     hash: a6176907
   - key: "数値の正確な計算（BigDecimal）"
-    hash: 3b431312
+    hash: 01e761f6
   - key: "よくあるエラーと対処法"
     hash: 5a874dd8
   - key: "まとめ"

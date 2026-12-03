@@ -5,7 +5,7 @@ sections:
   - key: "本章の学習目標"
     hash: 83bf2bf6
   - key: "抽象化の必要性"
-    hash: 14da7096
+    hash: bd3812ca
   - key: "抽象クラスと抽象メソッド"
     hash: bd9ab340
   - key: "インターフェイス：振る舞いの契約"

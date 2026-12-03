@@ -7,17 +7,17 @@ sections:
   - key: "C言語、Java、そして現代的ソフトウェア開発のしくみ"
     hash: d4dd039e
   - key: "Javaとオブジェクト指向：データと処理を一体化する"
-    hash: 34bf35f8
+    hash: a076887a
   - key: "Javaの特徴"
-    hash: 10ee34ca
+    hash: 908beb2e
   - key: "開発環境の準備"
-    hash: ba4cda5f
+    hash: ca74b63e
   - key: "最初のJavaプログラム"
     hash: 64a4ad41
   - key: "Javaプログラムの基本構文"
     hash: 1e6d94ee
   - key: "標準入出力を扱うサンプルを動かしてみよう"
-    hash: d417f5a3
+    hash: 76366e41
   - key: "よくあるエラーと対処法"
     hash: 9f40f37a
   - key: "まとめ"

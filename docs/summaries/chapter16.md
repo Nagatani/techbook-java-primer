@@ -17,11 +17,11 @@ sections:
   - key: "UDP通信の実装"
     hash: f224ddbf
   - key: "実践的な例：チャットアプリケーション"
-    hash: 04048d09
+    hash: 82203d69
   - key: "JSON APIクライアントの実装"
     hash: 23b1f6bb
   - key: "セキュリティの考慮事項"
-    hash: 499cf216
+    hash: 698267f5
   - key: "多数の接続を1つのスレッドで扱う"
     hash: 17a97f5d
   - key: "まとめ"

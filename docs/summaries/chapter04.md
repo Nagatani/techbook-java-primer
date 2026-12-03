@@ -17,11 +17,11 @@ sections:
   - key: "設計上やってしまいやすい問題とその解決方法"
     hash: c566b40c
   - key: "よくあるエラーと対処法"
-    hash: f3c1553e
+    hash: 1fb9a6b2
   - key: "まとめ"
     hash: d2fbb10c
   - key: "章末演習"
-    hash: f7594b25
+    hash: 0a28ff3a
 ---
 
 # 第4章 カプセル化とクラス設計 要約

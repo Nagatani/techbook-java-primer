@@ -5,19 +5,19 @@ sections:
   - key: "本章の学習目標"
     hash: adeceb07
   - key: "基本データ型"
-    hash: 52bd3761
+    hash: 60207340
   - key: "変数の宣言と初期化"
-    hash: acccfa95
+    hash: 29b7b8d4
   - key: "演算子"
-    hash: 199c34d6
+    hash: 52bbe30c
   - key: "型変換"
-    hash: bb2ce246
+    hash: cdda4c28
   - key: "コンソール入出力"
     hash: ec826f5d
   - key: "制御構造"
     hash: e7f3ebde
   - key: "配列"
-    hash: b6fb83d5
+    hash: 43840ca6
   - key: "メソッド（staticメソッドの基本）"
     hash: fd73f95e
   - key: "文字列処理"

@@ -5,11 +5,11 @@ sections:
   - key: "本章の学習目標"
     hash: d9e3fb9e
   - key: "並行処理の世界への招待"
-    hash: fb297e46
+    hash: 69a4f9e7
   - key: "マルチスレッドプログラミングの基礎"
     hash: 9ccb1115
   - key: "共有リソースと同期制御"
-    hash: 9b622199
+    hash: c51d605c
   - key: "Executorフレームワークと非同期処理"
     hash: bb17265a
   - key: "スレッド間の協調"

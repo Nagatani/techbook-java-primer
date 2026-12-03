@@ -7,9 +7,9 @@ sections:
   - key: "技術を選ぶ前に考えること"
     hash: 76512292
   - key: "事例1：データをどこに保存するか"
-    hash: 13858996
+    hash: af5cfed3
   - key: "事例2：CSVを自分で読むか、ライブラリを使うか"
-    hash: ef2a9f90
+    hash: b1aa51b3
   - key: "事例3：画面を何で作るか"
     hash: fa299c50
   - key: "事例4：ログを何で出すか"
@@ -17,11 +17,11 @@ sections:
   - key: "事例5：テストに何を使うか"
     hash: 1ea75666
   - key: "事例6：できあがったアプリケーションをどう配るか"
-    hash: 76bfe522
+    hash: 1915890c
   - key: "初版から改善版へ移す"
-    hash: 5625bbbd
+    hash: fc21afeb
   - key: "作ったものを振り返る"
-    hash: 93b9c3d5
+    hash: d2211f9b
   - key: "技術選定と実装でよくある失敗"
     hash: 07f72652
   - key: "まとめ"
