@@ -19,7 +19,7 @@ sections:
   - key: "例外処理とログ記録"
     hash: 9545a3aa
   - key: "業務アプリケーションでの例外設計"
-    hash: 797dab6a
+    hash: c83496b2
   - key: "例外処理のベストプラクティス"
     hash: cc26eb16
   - key: "よくあるエラーと対処法"
@@ -93,7 +93,7 @@ sections:
 - 業務アプリケーションでの例外設計（L687–877）
     + 検査例外のBusinessException（抽象）と非検査例外のSystemException（抽象）の基底クラス、InsufficientBalanceException（13-14、金額はBigDecimal）
     + enumによるエラーコードとメッセージの一元管理、`BusinessException(ErrorCode)`のコンストラクターとそれを使うInsufficientBalanceException、ErrorResponse（13-15）。13-14の文字列のコードをenumに置き換えられる旨
-    + 送金サービスでのビジネス例外の伝播と、予期せぬ例外を`RuntimeException`に包んで投げ直す処理（13-16、Springに依存しない形。Loggerで記録する）
+    + 送金サービスでのビジネス例外の伝播と、予期せぬ例外を`RuntimeException`に包んで投げ直す処理（13-16、Springに依存しない形。2026-12-03に、送金処理ではログを書かず、最後に受け止める呼び出し元で1回だけ書く形にそろえた。Issue #038）
 - 例外処理のベストプラクティス（L878–891）
     + 空のcatchを避ける、具体的な例外だけをcatch、try-with-resources、ユーザー向けメッセージとログの分離を文章で示す
     + 性能面の詳細は付録O「例外処理のパフォーマンス」で扱う旨
