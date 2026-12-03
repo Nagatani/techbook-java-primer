@@ -58,10 +58,10 @@
     "@textlint-ja/textlint-rule-preset-ai-writing": "^1.7.0",
     "@vivliostyle/cli": "^11.4.0",
     "@vivliostyle/theme-techbook": "^3.1.0",
-    "glob": "^14.0.4",
-    "js-yaml": "^4.3.2",
+    "glob": "^15.0.0",
+    "js-yaml": "^5.5.0",
     "subset-font": "2.8.0",
-    "textlint": "^15.8.0",
+    "textlint": "^16.1.4",
     "textlint-rule-ja-hiraku": "^1.4.0",
     "textlint-rule-no-mixed-zenkaku-and-hankaku-alphabet": "^1.0.1",
     "textlint-rule-preset-ja-technical-writing": "^12.0.2",
@@ -76,6 +76,7 @@
     "vite": "~8.1.7",
     "prismjs": "^1.30.0",
     "trim": "0.0.3",
-    "puppeteer-core": "25.16.0"
+    "puppeteer-core": "25.16.0",
+    "fast-xml-parser": "5.12.1"
   }
 }

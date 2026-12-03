@@ -68,7 +68,8 @@ function references(file) {
 }
 
 function main() {
-  const config = fs.existsSync(CONFIG) ? yaml.load(fs.readFileSync(CONFIG, 'utf8')) || {} : {};
+  // js-yaml 5のloadは空の（コメントだけの）文書で例外を投げるので、loadAllの最初の文書を使う
+  const config = fs.existsSync(CONFIG) ? yaml.loadAll(fs.readFileSync(CONFIG, 'utf8'))[0] || {} : {};
   const allow = new Set(Object.keys(config.allow || {}));
   const files = fs.readdirSync(MANUSCRIPTS).filter((f) => f.endsWith('.md'))
     .filter((f) => !filters.length || filters.some((x) => f.startsWith(x.replace(/\.md$/, ''))))

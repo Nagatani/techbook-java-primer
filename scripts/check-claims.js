@@ -194,7 +194,8 @@ function loadLedger(sec) {
   if (!fs.existsSync(file)) return null;
   let data;
   try {
-    data = yaml.load(fs.readFileSync(file, 'utf8'), { schema: yaml.JSON_SCHEMA }) || {};
+    // js-yaml 5のloadは空の（コメントだけの）文書で例外を投げるので、loadAllの最初の文書を使う
+    data = yaml.loadAll(fs.readFileSync(file, 'utf8'), { schema: yaml.JSON_SCHEMA })[0] || {};
   } catch (e) {
     // YAMLの書き間違い（値の中の「: 」など）は、台帳と行だけを示して止める
     const line = e.mark ? e.mark.line + 1 : '?';
