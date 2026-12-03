@@ -31,6 +31,7 @@ public class Course {
      * @param courseName 科目名
      * @param credits 単位数（1以上）
      * @param grade 成績（0.0～4.0）
+     * @throws NullPointerException 科目IDまたは科目名が{@code null}の場合
      * @throws IllegalArgumentException 単位数または成績が範囲外の場合
      */
     public Course(String courseId, String courseName, int credits, double grade) {
@@ -40,27 +41,59 @@ public class Course {
         setGrade(grade);
     }
     
-    // Getters and Setters
+    /**
+     * 科目IDを返します。
+     *
+     * @return 科目ID
+     */
     public String getCourseId() {
         return courseId;
     }
     
+    /**
+     * 科目IDを設定します。
+     *
+     * @param courseId 科目ID
+     * @throws NullPointerException 科目IDが{@code null}の場合
+     */
     public void setCourseId(String courseId) {
         this.courseId = Objects.requireNonNull(courseId, "科目IDはnullにできません");
     }
     
+    /**
+     * 科目名を返します。
+     *
+     * @return 科目名
+     */
     public String getCourseName() {
         return courseName;
     }
     
+    /**
+     * 科目名を設定します。
+     *
+     * @param courseName 科目名
+     * @throws NullPointerException 科目名が{@code null}の場合
+     */
     public void setCourseName(String courseName) {
         this.courseName = Objects.requireNonNull(courseName, "科目名はnullにできません");
     }
     
+    /**
+     * 単位数を返します。
+     *
+     * @return 単位数（1以上）
+     */
     public int getCredits() {
         return credits;
     }
     
+    /**
+     * 単位数を設定します。
+     *
+     * @param credits 単位数（1以上）
+     * @throws IllegalArgumentException 単位数が1未満の場合
+     */
     public void setCredits(int credits) {
         if (credits < 1) {
             throw new IllegalArgumentException("単位数は1以上である必要があります");
@@ -68,10 +101,21 @@ public class Course {
         this.credits = credits;
     }
     
+    /**
+     * 成績を返します。
+     *
+     * @return 成績（0.0～4.0）
+     */
     public double getGrade() {
         return grade;
     }
     
+    /**
+     * 成績を設定します。
+     *
+     * @param grade 成績（0.0～4.0）
+     * @throws IllegalArgumentException 成績が0.0～4.0の範囲外の場合
+     */
     public void setGrade(double grade) {
         if (grade < 0.0 || grade > 4.0) {
             throw new IllegalArgumentException("成績は0.0～4.0の範囲である必要があります");

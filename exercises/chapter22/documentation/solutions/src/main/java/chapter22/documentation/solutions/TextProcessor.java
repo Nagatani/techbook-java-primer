@@ -19,6 +19,12 @@ import java.util.stream.Collectors;
 public class TextProcessor {
     
     /**
+     * 文字列処理のインスタンスを作成します。
+     */
+    public TextProcessor() {
+    }
+    
+    /**
      * 文字列が空（null、空文字、空白のみ）かチェックします。
      * 
      * <h4>使用例:</h4>
@@ -208,6 +214,8 @@ public class TextProcessor {
     
     /**
      * デモ用のメインメソッド
+     *
+     * @param args コマンドライン引数（使用しない）
      */
     public static void main(String[] args) {
         TextProcessor processor = new TextProcessor();

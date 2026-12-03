@@ -265,6 +265,8 @@ public class StudentManager {
     
     /**
      * デモ用のメインメソッド
+     *
+     * @param args コマンドライン引数（使用しない）
      */
     public static void main(String[] args) {
         StudentManager manager = new StudentManager();
