@@ -119,8 +119,8 @@ java -jar message-app.jar
 - エラーハンドリングと検証
 
 ### 使用ライブラリ
-- Gson 2.10.1
-- Apache Commons CLI 1.6.0
+- Gson 2.15.0
+- Apache Commons CLI 1.9.0
 
 ### Fat JAR作成方法
 
@@ -134,8 +134,8 @@ java -jar message-app.jar
 ```bash
 # 1. ライブラリをダウンロード
 mkdir lib
-curl -L https://repo1.maven.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar -o lib/gson.jar
-curl -L https://repo1.maven.org/maven2/commons-cli/commons-cli/1.6.0/commons-cli-1.6.0.jar -o lib/commons-cli.jar
+curl -L https://repo1.maven.org/maven2/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar -o lib/gson.jar
+curl -L https://repo1.maven.org/maven2/commons-cli/commons-cli/1.9.0/commons-cli-1.9.0.jar -o lib/commons-cli.jar
 
 # 2. コンパイル
 javac -cp "lib/*" -d build JsonTool.java

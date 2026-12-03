@@ -17,20 +17,19 @@ repositories {
 }
 
 dependencies {
-    // JUnit 5
-    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.1'
-    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.1'
+    // JUnit（api・params・engineをまとめたもの）
+    testImplementation 'org.junit.jupiter:junit-jupiter:6.1.3'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'  // Gradle 9以降は明示が必要
     
     // Gson
-    implementation 'com.google.code.gson:gson:2.10.1'
+    implementation 'com.google.code.gson:gson:2.15.0'
     
     // Apache Commons Lang
-    implementation 'org.apache.commons:commons-lang3:3.18.0'
+    implementation 'org.apache.commons:commons-lang3:3.22.0'
     
     // SLF4J + Logback
-    implementation 'org.slf4j:slf4j-api:2.0.9'
-    implementation 'ch.qos.logback:logback-classic:1.5.18'
+    implementation 'org.slf4j:slf4j-api:2.0.20'
+    implementation 'ch.qos.logback:logback-classic:1.6.8'
 }
 
 application {

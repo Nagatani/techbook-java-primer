@@ -18,10 +18,10 @@ gradlew.bat build
 
 ```bash
 # Gradle Wrapperの再生成（版は2026-11時点の例）
-./gradlew wrapper --gradle-version=9.9.1
+./gradlew wrapper --gradle-version=9.9.3
 
 # 特定のディストリビューションタイプを指定
-./gradlew wrapper --gradle-version=9.9.1 --distribution-type=all
+./gradlew wrapper --gradle-version=9.9.3 --distribution-type=all
 ```
 
 ### 2. 依存関係の競合解決

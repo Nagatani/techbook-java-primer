@@ -17,8 +17,8 @@ JAR_NAME="json-tool.jar"
 MAIN_CLASS="chapter23.solutions.JsonTool"
 
 # 必要なライブラリのURL（実際の使用時は最新版を確認）
-GSON_URL="https://repo1.maven.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar"
-COMMONS_CLI_URL="https://repo1.maven.org/maven2/commons-cli/commons-cli/1.6.0/commons-cli-1.6.0.jar"
+GSON_URL="https://repo1.maven.org/maven2/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar"
+COMMONS_CLI_URL="https://repo1.maven.org/maven2/commons-cli/commons-cli/1.9.0/commons-cli-1.9.0.jar"
 
 # 色付き出力
 GREEN='\033[0;32m'

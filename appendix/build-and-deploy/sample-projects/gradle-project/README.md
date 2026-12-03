@@ -14,7 +14,7 @@ gradle-project/
 ├── gradlew                 # Gradle Wrapper（macOS/Linux）
 ├── gradlew.bat             # Gradle Wrapper（Windows）
 ├── gradle/
-│   └── wrapper/            # Wrapperの本体と、使うGradleの版（9.9.1）
+│   └── wrapper/            # Wrapperの本体と、使うGradleの版（9.9.3）
 ├── src/
 │   ├── main/
 │   │   ├── java/
