@@ -1,10 +1,8 @@
 import java.math.BigDecimal;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
+// 途中の層なので、ログは書かない。例外は呼び出し元（TransferDemo）で
+// 受け止め、そこで1回だけログに書く（第13章の「効果的なログレベルの選択」）
 public class TransferService {
-    private static final Logger logger =
-        Logger.getLogger(TransferService.class.getName());
     private final AccountRepository accountRepository;
     private final TransactionRepository transactionRepository;
     
@@ -56,14 +54,10 @@ public class TransferService {
             IO.println("送金処理完了: " + result);
             return result;
         } catch (BusinessException e) {
-            // ビジネス例外は記録してから呼び出し元に伝える
-            logger.log(Level.WARNING, "送金処理でビジネスエラー: "
-                    + e.getMessage());
+            // ビジネス例外は、包まずにそのまま呼び出し元に伝える
             throw e;
         } catch (Exception e) {
-            // 予期せぬエラー（DataAccessExceptionなども含む）
-            logger.log(Level.SEVERE,
-                    "送金処理中に予期せぬエラーが発生しました", e);
+            // 予期せぬエラー（DataAccessExceptionなども含む）は、
             // 非検査例外に包み、原因の例外を渡して投げ直す
             throw new RuntimeException(
                     "送金処理中に予期せぬエラーが発生しました", e);

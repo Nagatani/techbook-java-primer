@@ -1817,9 +1817,9 @@ public class StructuredExceptionLogger {
 コードの抜粋（コンパイルできる全文：[code/TransferService/](code/TransferService/)のTransferService.java）
 
 ```java
+// 途中の層なので、ログは書かない。例外は呼び出し元（TransferDemo）で
+// 受け止め、そこで1回だけログに書く（第13章の「効果的なログレベルの選択」）
 public class TransferService {
-    private static final Logger logger =
-        Logger.getLogger(TransferService.class.getName());
         // ...
     public TransferResult transfer(String fromAccountId,
             String toAccountId, BigDecimal amount)
@@ -1853,14 +1853,10 @@ public class TransferService {
             transactionRepository.save(transaction);
             // ...
         } catch (BusinessException e) {
-            // ビジネス例外は記録してから呼び出し元に伝える
-            logger.log(Level.WARNING, "送金処理でビジネスエラー: "
-                    + e.getMessage());
+            // ビジネス例外は、包まずにそのまま呼び出し元に伝える
             throw e;
         } catch (Exception e) {
-            // 予期せぬエラー（DataAccessExceptionなども含む）
-            logger.log(Level.SEVERE,
-                    "送金処理中に予期せぬエラーが発生しました", e);
+            // 予期せぬエラー（DataAccessExceptionなども含む）は、
             // 非検査例外に包み、原因の例外を渡して投げ直す
             throw new RuntimeException(
                     "送金処理中に予期せぬエラーが発生しました", e);
@@ -1873,8 +1869,10 @@ public class TransferService {
 予期しない例外は、原因を保ったまま非検査例外に包んで投げ直しています。
 この例では短くするため`RuntimeException`で包んでいますが、実際のアプリケーションでは、第13章の「ビジネス例外とシステム例外の分離」で定義した`SystemException`を継承したクラスで包むと、エラーIDや発生時刻もあわせて記録できます。
 
-ビジネス例外の`catch`では`WARNING`、予期しない例外の`catch`では`SEVERE`と、ログレベルも例外の種類で分けています。
-どちらの`catch`もログに書いてから投げ直しているので、呼び出し元では同じ例外を再びログに書かないようにします（二重に記録されるため）。
+`TransferService`は送金の途中の層なので、どちらの`catch`でもログを書かずに投げ直します。
+ログを書くのは、例外を最後に受け止める`TransferDemo`の1か所だけです（第13章の「効果的なログレベルの選択」）。
+途中の層でもログに書くと、呼び出し元でも書いたときに、同じ失敗が二重に記録されます。
+`TransferDemo`は、ビジネス例外を`WARNING`で記録して利用者に理由を伝え、予期しない例外（`RuntimeException`）を原因ごと`SEVERE`で記録して、利用者には短いメッセージだけを伝えます。
 
 
 ## オブジェクトの直列化（シリアライズ）（第14章）
