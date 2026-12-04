@@ -15,6 +15,7 @@
 | [05-kindle-epub.md](05-kindle-epub.md) | 電子書籍（EPUB）の作成とKindleへの入稿 | `npm run build:epub` |
 | [06-press.md](06-press.md) | 印刷所へ入稿するPDF（トンボ・塗り足し・PDF/X-1a） | `npm run build:press` |
 | [07-release.md](07-release.md) | 出版の日に書き換えるところと、版を重ねるときの手順 | ― |
+| [08-lecture.md](08-lecture.md) | 講義で履修者に配る講義用の版（配布先と再配布禁止を入れたPDF、章を選んで作る） | `npm run build:lecture` |
 
 ## 出力の一覧
 
@@ -25,6 +26,7 @@
 | 正規版のPDF | `npm run build:release` | `output/techbook-java-primer-release-vol1.pdf`・`-vol2.pdf` | release | 電子版のPDF、確認用 |
 | KDPの本文PDF | `npm run build:kdp` | `output/techbook-java-primer-kdp-vol1.pdf`・`-vol2.pdf` | release | KDPのペーパーバック |
 | EPUB | `npm run build:epub` | `output/techbook-java-primer-vol1.epub`・`-vol2.epub` | release（`BOOK_EDITION=alpha`でALPHA版） | Kindleなどの電子書籍 |
+| 講義用の版のPDF | `BOOK_LECTURE="配布先" npm run build:lecture` | `output/techbook-java-primer-lecture-vol1.pdf`・`-vol2.pdf`（`BOOK_CHAPTERS`で章を選ぶと`-vol1-ch1-5.pdf`など） | lecture | 講義の履修者への配布（LMSなど、公開しない場所） |
 | 入稿用PDF | `npm run build:press` | `output/techbook-java-primer-press-vol1.pdf`・`-vol2.pdf` | release | 印刷所（PDF/X-1a） |
 
 ALPHA版のPDF・正規版のPDF・KDPの本文PDF・EPUBは、`npm run build:all`でまとめて作れます（図の変換は1回だけ。1つが失敗しても残りを作り、最後に結果の一覧を出す。約6分）。入稿用PDFはDockerが要るので含みません。
@@ -36,7 +38,7 @@ ALPHA版のPDF・正規版のPDF・KDPの本文PDF・EPUBは、`npm run build:al
 - 目次・索引・相互参照ガイドからは、その巻にない章と付録を自動で取り除く。ほかの巻の原稿へのリンクは文字だけにする
 - HTMLとプレビューは、2冊を合わせた1冊（`BOOK_VOLUME=all`、既定）で作る。片方の巻をプレビューするときは`BOOK_VOLUME=1 npm run preview`
 
-版（`BOOK_EDITION`）によって変わるのは次の3か所です。
+版（`BOOK_EDITION`）によって変わるのは次の3か所です（講義用の版は、さらに各ページの下中央に配布先を出す。[08-lecture.md](08-lecture.md)）。
 
 - 表紙の「ALPHA VERSION／執筆中の版」の表示（ALPHA版だけに出る）
 - 奥付の日付と版の表示（ALPHA版はビルドした日と「ALPHA版（執筆中の版）」、正規版は`manuscripts/colophon.md`に書いた発行日）

@@ -8,12 +8,23 @@
 
 | もの | 対応 |
 |---|---|
-| GitHub Pagesへの公開（`.github/workflows/deploy.yml`） | ワークフローを削除し、リポジトリの設定でPagesの公開を外した |
-| GitHubのリリースへのPDF・EPUBの添付（`.github/workflows/release.yml`） | ワークフローを削除し、`v0.9.0-alpha.1`のリリースを消した（タグは残した） |
+| GitHub Pagesへの公開（`.github/workflows/deploy.yml`） | ワークフローを削除した。リポジトリの設定でPagesの公開を外す（下の「GitHubの側で行うこと」） |
+| GitHubのリリースへのPDF・EPUBの添付（`.github/workflows/release.yml`） | ワークフローを削除した。`v0.9.0-alpha.1`のリリースを消す（タグは残す） |
 | READMEのWeb版へのリンク | 消した |
 | 表紙・奥付の「Web配布版」の表示 | 「執筆中の版」にした |
 
 `npm run build4web`は残しています。手元でHTMLを確かめるためと、依存を変えたときの確認（`CLAUDE.md`）に使います。出力の`dist/`はリポジトリに入れません。
+
+## GitHubの側で行うこと
+
+ワークフローを消しても、公開済みのページとリリースは残ります。著者が次のコマンドで消します（リポジトリの「Settings」→「Pages」の「Unpublish site」と、「Releases」の画面からも消せます）。
+
+```bash
+gh api -X DELETE repos/Nagatani/techbook-java-primer/pages   # Pagesの公開を外す
+gh release delete v0.9.0-alpha.1 --yes                         # リリースと添付のPDF・EPUBを消す（タグは残る）
+gh api repos/Nagatani/techbook-java-primer/pages               # 404（Not Found）なら外れている
+gh release list                                                # 何も出なければ消えている
+```
 
 ## 本文を外に出さないための注意
 
