@@ -236,10 +236,9 @@ public class PersonalInfo {
      * 成人判定を取得します
      */
     private static String getAdultStatus(int age) {
-        if (age >= 20) {
+        // 2022年4月から、日本の成年年齢は18歳
+        if (age >= 18) {
             return "成人";
-        } else if (age >= 18) {
-            return "18歳以上（選挙権あり）";
         } else {
             return "未成年";
         }

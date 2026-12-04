@@ -1156,8 +1156,8 @@ public class BookTest {
 
 ### アクセス修飾子の基本的な使い分け
 
-本章で使うアクセス修飾子は、`public`と`private`の2つだけです。
-`protected`と、修飾子を付けないパッケージプライベートを含めたアクセス修飾子の全体は、第4章「カプセル化とクラス設計」で学びます。
+本章で使い分けを学ぶアクセス修飾子は、`public`と`private`の2つです。
+継承の例（サンプルコード3-6）で先取りした`protected`と、修飾子を付けないパッケージプライベートを含めたアクセス修飾子の全体は、第4章「カプセル化とクラス設計」で学びます。
 
 1. public修飾子
     + どこからでもアクセス可能
@@ -1191,7 +1191,7 @@ public class Student {
     
     // privateメソッド - クラス内部でのみ使用
     private boolean isAdult() {
-        return age >= 20;
+        return age >= 18;
     }
     
     // publicメソッドからprivateメソッドを呼び出す

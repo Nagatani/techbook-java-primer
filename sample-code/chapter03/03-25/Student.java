@@ -18,7 +18,7 @@ public class Student {
     
     // privateメソッド - クラス内部でのみ使用
     private boolean isAdult() {
-        return age >= 20;
+        return age >= 18;
     }
     
     // publicメソッドからprivateメソッドを呼び出す
