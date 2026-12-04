@@ -44,7 +44,7 @@ epubcheck output/techbook-java-primer-vol2.epub
 
 ### 2. Kindle Previewerで見る
 
-Kindle Previewer 3（Amazonの無料のアプリ。「Kindle Previewer」で検索するとKDPのページから入手できる）でEPUBを開きます。開くとKindleの形式への変換が行われ、問題があれば一覧に出ます。
+Kindle Previewer（2026-12-02の時点で版4。Amazonの無料のアプリ。「Kindle Previewer」で検索するとKDPのページから入手できる）でEPUBを開きます。開くとKindleの形式への変換が行われ、問題があれば一覧に出ます。
 
 端末の種類（タブレット、スマートフォン、Kindle端末）を切り替えて、次の点を見ます。
 
