@@ -1,50 +1,36 @@
-# Web版（GitHub Pages）
+# Web版の公開をやめたこと（2026-12-04〜）
 
-ALPHA版をHTMLにしてGitHub Pagesで公開しています。公開は自動で、手で行う作業はmainへのpushと結果の確認だけです。
+本文は書籍として出版し、読者には購入してもらう形にしました（著者の判断）。
+それまでALPHA版をGitHub Pagesで公開し、`v*`のタグでGitHubのリリースにPDFとEPUBを添付していましたが、どちらもやめました。
+大学の講義で配るときは、講義用の版をLMSなどで履修者だけに配ります（[08-lecture.md](08-lecture.md)）。
 
-## しくみ
+## やめたもの
 
-mainへpushすると、GitHub Actionsの`.github/workflows/deploy.yml`が次のことを行います。本の中身にかかわるファイル（`manuscripts/`・`theme/`・`scripts/`・`docs/diagrams/`・`vivliostyle.config.js`・`package.json`・`package-lock.json`）を変えたときだけ動きます（2026-11-26〜）。それ以外の変更のあとに公開し直したいときは、「Actions」タブの「Deploy Vivliostyle to GitHub Pages」から「Run workflow」で動かします。
-
-1. `npm ci`で依存を入れる
-2. `npm run build4web`でALPHA版をHTMLにする（出力先は`dist/`）。PDFとEPUBは上巻・下巻に分けているが、Web版は2冊を合わせた1冊にする（`BOOK_VOLUME=all`）
-3. `dist/`をGitHub Pagesに公開する
-
-Web版は常にALPHA版です。正規版をWebで公開するしくみはありません。正規版を出版した後もWeb版を続けるかどうかは、[07-release.md](07-release.md)の「出版の前に決めること」で決めます。
-
-## 公開する前に手元で確かめる
-
-```bash
-npm run build4web
-python3 -m http.server -d dist 8000   # http://localhost:8000 で開く（Ctrl+Cで止める）
-```
-
-ふだんの確認は`npm run preview`で足ります。`build4web`を手元で流すのは、ビルドの設定を変えたときです。
-
-## 公開の結果を確かめる
-
-```bash
-gh run list --workflow deploy.yml --limit 3   # 直近の公開の結果
-gh run view --log-failed                      # 失敗したときのログ
-```
-
-GitHubのリポジトリの「Actions」タブでも同じものを見られます。公開されたページは、リポジトリの「Settings」→「Pages」に表示されるURLで開きます。
-
-確かめることは次のとおりです。
-
-- 公開のジョブが成功している
-- 表紙に「ALPHA VERSION」が出ている
-- 奥付の日付がpushした日になっている
-- 直した箇所が反映されている（ブラウザーのキャッシュで古いページが出ることがあるので、強制的に再読み込みする）
-
-## 失敗したとき
-
-| 症状 | 原因と対処 |
+| もの | 対応 |
 |---|---|
-| `npm ci`で止まる | `package.json`と`package-lock.json`が食い違っている。lockファイルを手で直さず、`npm install`で作り直す（`CLAUDE.md`の「依存関係の管理」） |
-| ビルドで止まる | 手元で`npm run build4web`を流して同じエラーが出るか確かめる |
-| 図が古い | 図のSVGを作り直したのにコミットしていない。`manuscripts/images/diagrams/`の変更をコミットする |
+| GitHub Pagesへの公開（`.github/workflows/deploy.yml`） | ワークフローを削除し、リポジトリの設定でPagesの公開を外した |
+| GitHubのリリースへのPDF・EPUBの添付（`.github/workflows/release.yml`） | ワークフローを削除し、`v0.9.0-alpha.1`のリリースを消した（タグは残した） |
+| READMEのWeb版へのリンク | 消した |
+| 表紙・奥付の「Web配布版」の表示 | 「執筆中の版」にした |
+
+`npm run build4web`は残しています。手元でHTMLを確かめるためと、依存を変えたときの確認（`CLAUDE.md`）に使います。出力の`dist/`はリポジトリに入れません。
+
+## 本文を外に出さないための注意
+
+- このリポジトリは公開なので、`manuscripts/`の原稿はGitHub上で読めます。gitの履歴にも過去の版が残っています。原稿を外から見えなくするには、原稿を非公開のリポジトリへ移す必要があります（保留。`TODO.md`）
+- 公開リポジトリでは、GitHub Actionsの成果物（Artifacts）も、GitHubにサインインした人ならだれでも取得できます。本文のPDF・EPUB・HTMLを作るワークフローを足さないでください
+- PDF・EPUB・講義用の版は手元で作ります。`output/`と`dist/`はリポジトリに入れません（`.gitignore`）
+- すでに配ったALPHA版（Pages、リリース、フォーク、各種のキャッシュ）は回収できません
+
+## 戻すとき
+
+Web版を公開し直すときは、削除したワークフローをgitの履歴から戻し、リポジトリの「Settings」→「Pages」で「Source」を「GitHub Actions」にします。
+
+```bash
+git log --oneline --diff-filter=D -- .github/workflows/deploy.yml   # 削除したコミットを探す
+git checkout <削除したコミット>^ -- .github/workflows/deploy.yml
+```
 
 ---
 
-最終更新：2026-11-19
+最終更新：2026-12-04

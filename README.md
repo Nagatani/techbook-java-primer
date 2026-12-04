@@ -2,10 +2,10 @@
 
 大学2年生のための実践的プログラミング入門 オブジェクト指向言語 Java
 
-## オンライン閲覧
+## 本文の公開について
 
-https://vivliostyle.org/viewer/#src=https://nagatani.github.io/techbook-java-primer/publication.json
-
+本文のWeb版（GitHub Pages）の公開は、2026-12-04にやめました。本は書籍として出版する予定です。
+サンプルコード（`sample-code/`）、付録の資料（`appendix/`）、演習（`exercises/`）は、このリポジトリで引き続き公開します。
 
 ## ライセンス
 
@@ -13,7 +13,7 @@ https://vivliostyle.org/viewer/#src=https://nagatani.github.io/techbook-java-pri
 
 ## 開発環境
 
-- Node.js 22.12以上（`@vivliostyle/cli` 11の要件。CIとGitHub Pagesへのデプロイは24を使う）
+- Node.js 22.12以上（`@vivliostyle/cli` 11の要件。CIは24を使う）
 - JDK 25（サンプルコード・付録・演習のコードの検査に使う）
 
 ### セットアップ
@@ -34,7 +34,7 @@ pushとプルリクエストでは、GitHub Actions（`.github/workflows/check.y
 ## ビルドコマンド
 
 ### build
-PDF形式で書籍を生成します。Webで配布するALPHA版（表紙に「ALPHA VERSION」、奥付にビルドした日付）になります。出力先: `output/techbook-java-primer-vol1.pdf`（上巻）・`output/techbook-java-primer-vol2.pdf`（下巻）
+PDF形式で書籍を生成します。執筆中のALPHA版（表紙に「ALPHA VERSION」、奥付にビルドした日付）になります。出力先: `output/techbook-java-primer-vol1.pdf`（上巻）・`output/techbook-java-primer-vol2.pdf`（下巻）
 
 ```
 npm run build
@@ -102,7 +102,7 @@ npm run build:all -- --volume 2   # 下巻だけ
 ```
 
 ### build4web
-Web公開用にHTML形式で生成します。Web版は上巻と下巻を合わせた1冊です。出力先: `dist/`
+上巻と下巻を合わせた1冊をHTML形式で生成します（手元での確認用。公開はしていません）。出力先: `dist/`
 
 ```
 npm run build4web

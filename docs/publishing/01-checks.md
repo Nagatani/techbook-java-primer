@@ -56,7 +56,7 @@ npm run index:check    # 古くなった要約を一覧にする
 
 検査が通ったら、直した内容を種類ごとに分けてコミットします（`fix:`・`docs:`などの接頭辞、日本語のメッセージ）。コミットの前に`check:structure`と`check:compliance`が自動で動き、問題があればコミットが止まります。`--no-verify`で飛ばさず、中身を直してください。
 
-mainへpushすると、軽い検査（`.github/workflows/check.yml`、1分ほど）が動きます。`sample-code/`・`appendix/`・`exercises/`を変えたときはコードのコンパイル（`code.yml`）が、原稿・テーマ・図などを変えたときはWeb版の公開（[03-web.md](03-web.md)）が動きます。いくつかのコミットをまとめてpushする前に`npm run check:local`を流しておきます。
+mainへpushすると、軽い検査（`.github/workflows/check.yml`、1分ほど）が動きます。`sample-code/`・`appendix/`・`exercises/`を変えたときは、コードのコンパイル（`code.yml`）も動きます。本文は公開しないので、pushで本が作られたり公開されたりすることはありません（2026-12-04〜）。いくつかのコミットをまとめてpushする前に`npm run check:local`を流しておきます。
 
 ---
 

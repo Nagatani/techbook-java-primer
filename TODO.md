@@ -17,8 +17,6 @@
 - [ ] 電子版の奥付の表示（「初版第1刷発行」は印刷の言い方。電子版だけ「電子版発行」などにするなら、`BOOK_TARGET`で出し分けるしくみをClaudeが足す）
 - [ ] 入稿先とその仕様（KDPだけか、印刷所にも出すか。PDF/X-1aか、塗り足しの幅、表紙を本文と別のファイルにするか、総ページの条件）
 - [ ] ISBN（KDPが割り当てるものか、自分で取得するか）
-- [ ] 正規版を出版した後もWeb版（ALPHA版）の公開を続けるか
-- [ ] 正規版のPDF・EPUBをGitHubのリリースで配ってよいか（決まるまでは「-」を含むタグのALPHA版だけを使う）
 
 ### 作るもの・確かめるもの
 
@@ -29,6 +27,10 @@
 - [ ] 印刷所にも出す場合: `npm run build:press`（PDF/X-1aへの変換）を最後まで流したことがないので、一度流して確かめる（`docs/publishing/06-press.md`）
 - [ ] 出版の前に、Deep Diveの付録の日付つきの記述（JEP 401の状態、PIT・jqwik・Testcontainersの最新版、JEP 523など）を読み直す（Issue #033）
 - [ ] 付録A「開発環境の構築」のWindowsの手順（WSL2、Mavenの`Path`の設定）を実機で確かめる（2026-11-10にJDK 25へ書き直したときから未確認）
+
+## 保留（2026-12-04、著者の判断）
+
+- [ ] 原稿を非公開のリポジトリへ移し、公開のリポジトリには`sample-code/`・`exercises/`・`appendix/`だけを置く。Web版の公開はやめたが、`manuscripts/`の原稿と履歴は公開のリポジトリで読める（`docs/publishing/03-web.md`）。本文のURL（`github.com/Nagatani/techbook-java-primer/tree/main/exercises/…`）は生かす必要がある
 
 ## Claudeが進められるもの
 

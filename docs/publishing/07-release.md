@@ -7,11 +7,10 @@
 - 正規版の発行日
 - 奥付に載せる項目（発行者、印刷所など。入稿先のサービスの指定に合わせる）
 - 電子版の奥付の表示（「初版第1刷発行」は印刷の言い方。電子版では「電子版発行」などにするか）
-- 正規版を出版した後も、Web版（ALPHA版）の公開を続けるか
-- 正規版のPDF・EPUBをGitHubのリリースで配ってよいか（下の「GitHubのリリースでPDFとEPUBを配る」）
 - ISBN（KDPが割り当てるものを使うか、自分で取得するか）
 
 ビルドのしくみ（`scripts/`・`theme/`など）のライセンスは、2026-11-24にMITと決めた（`LICENSE-CODE`。表紙のデザインは除く）。
+Web版（ALPHA版）の公開とGitHubのリリースでの配布は、2026-12-04にやめると決めた（[03-web.md](03-web.md)）。
 
 ## 奥付を書き換える
 
@@ -36,34 +35,24 @@ npm run build:release                      # 奥付のページを目で確か�
 
 確かめたら`docs: 正規版の奥付に発行日を入れる`のようにコミットします。
 
-## GitHubのリリースでPDFとEPUBを配る
+## 版に印（タグ）を付ける
 
-`v`で始まるタグをpushすると、GitHub Actions（`.github/workflows/release.yml`）が上巻・下巻のPDFとEPUBを作り、GitHubのリリースに添付します（2026-11-26〜。2026-12-01から2冊分の4ファイル）。タグの名前で版が決まります。
-
-| タグの例 | 作る版 | リリースの扱い | 添付するファイル |
-|---|---|---|---|
-| `v0.9.0-alpha.1`（「-」を含む） | ALPHA版 | プレリリース | `techbook-java-primer-v0.9.0-alpha.1-vol1.pdf`・`-vol1.epub`・`-vol2.pdf`・`-vol2.epub` |
-| `v1.0.0`（「-」を含まない） | 正規版 | リリース | `techbook-java-primer-v1.0.0-vol1.pdf`・`-vol1.epub`・`-vol2.pdf`・`-vol2.epub` |
-
-リリースは公開されるので、だれでもファイルを取得できます。正規版を有料で出す場合に正規版のファイルを配ってよいかは、出版の前に決めてください。決まるまでは「-」を含むタグ（ALPHA版）だけを使います。
+出版に使ったコミットにはタグを付けておきます。後で同じものを作り直せます。
 
 ```bash
 npm run check:local                       # 手元の検査をすべて通す（01-checks.md）
-git tag -a v0.9.0-alpha.1 -m "ALPHA版 2026-11"
-git push origin v0.9.0-alpha.1            # これでリリースが作られる
+git tag -a v1.0.0 -m "初版第1刷"
+git push origin v1.0.0                    # pushするときだけ
 ```
 
-タグを付けずに試しに作るときは、「Actions」タブの「Release PDF and EPUB」から「Run workflow」で版を選んで動かします。リリースは作らず、できたファイルをワークフローの成果物（Artifacts、7日間保存）に置きます。
-
-KDPの本文PDFと入稿用PDFは、入稿先に合わせて手元で作ります（[04-kdp-paperback.md](04-kdp-paperback.md)・[06-press.md](06-press.md)）。
+タグをpushしても、PDFやEPUBは作られず、どこにも公開されません（2026-12-04〜）。
+それまではタグをpushするとGitHubのリリースにPDFとEPUBを添付していましたが（`.github/workflows/release.yml`）、本文を書籍として出版することにしたため、ワークフローを削除しました。
+公開リポジトリでは、ワークフローの成果物（Artifacts）もGitHubにサインインした人ならだれでも取得できるので、本文のPDFやEPUBをGitHub Actionsで作ることもやめています。
+PDFとEPUBは手元で`npm run build:all`で作ります。
 
 ## 出版した後
 
-- 出版に使ったコミットに印（タグ）を付けておくと、後で同じものを作り直せる。上の「GitHubのリリースでPDFとEPUBを配る」のとおり、タグをpushするとリリースが作られる
-    ```bash
-    git tag -a v1.0.0 -m "初版第1刷"
-    git push origin v1.0.0    # pushするときだけ。正規版のリリースが作られる
-    ```
+- 出版に使ったコミットに、上の「版に印（タグ）を付ける」のとおりタグを付ける
 - `TODO.md`の「著者が決めること」の項目を消し、決めた内容（発行日、入稿先、判型と紙、ISBN）をこの手順書に書き残す
 - 入稿したファイル（`output/`の中身と表紙）を、リポジトリの外に保管しておく。`output/`はビルドのたびに上書きされる
 
@@ -76,8 +65,6 @@ KDPの本文PDFと入稿用PDFは、入稿先に合わせて手元で作りま�
 3. [01-checks.md](01-checks.md)の検査を通す
 4. 出している形ごとに作り直して入れ替える（[04-kdp-paperback.md](04-kdp-paperback.md)・[05-kindle-epub.md](05-kindle-epub.md)・[06-press.md](06-press.md)の「内容を直して入れ替えるとき」）
 5. タグを付ける（`v1.1.0`など）
-
-Web版（ALPHA版）は、mainへpushするたびに直した内容で公開し直されます。
 
 ---
 

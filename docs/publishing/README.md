@@ -10,7 +10,7 @@
 |---|---|---|
 | [01-checks.md](01-checks.md) | 出版の前に行う原稿とコードの検査（どの出力でも最初に行う） | `npm run lint`、`npm run check:*` |
 | [02-pdf.md](02-pdf.md) | PDF（ALPHA版・正規版）を作り、紙面を目で確かめる | `npm run build`、`npm run build:release` |
-| [03-web.md](03-web.md) | Web版（GitHub Pages）の公開 | `npm run build4web`、mainへのpush |
+| [03-web.md](03-web.md) | Web版（GitHub Pages）の公開をやめたことと、本文を公開しないための注意 | ― |
 | [04-kdp-paperback.md](04-kdp-paperback.md) | Amazon KDPのペーパーバック（本文PDFと表紙）の入稿 | `npm run build:kdp` |
 | [05-kindle-epub.md](05-kindle-epub.md) | 電子書籍（EPUB）の作成とKindleへの入稿 | `npm run build:epub` |
 | [06-press.md](06-press.md) | 印刷所へ入稿するPDF（トンボ・塗り足し・PDF/X-1a） | `npm run build:press` |
@@ -20,12 +20,11 @@
 
 | 出力 | コマンド | 出力先 | 版 | 用途 |
 |---|---|---|---|---|
-| ALPHA版のPDF | `npm run build` | `output/techbook-java-primer-vol1.pdf`・`-vol2.pdf` | alpha | Webでの無料配布 |
-| Web版（HTML） | `npm run build4web` | `dist/` | alpha | GitHub Pages（mainへのpushで自動公開）。上下巻を合わせた1冊 |
+| ALPHA版のPDF | `npm run build` | `output/techbook-java-primer-vol1.pdf`・`-vol2.pdf` | alpha | 執筆中の確認用 |
+| HTML | `npm run build4web` | `dist/` | alpha | 手元での確認用（公開しない）。上下巻を合わせた1冊 |
 | 正規版のPDF | `npm run build:release` | `output/techbook-java-primer-release-vol1.pdf`・`-vol2.pdf` | release | 電子版のPDF、確認用 |
 | KDPの本文PDF | `npm run build:kdp` | `output/techbook-java-primer-kdp-vol1.pdf`・`-vol2.pdf` | release | KDPのペーパーバック |
 | EPUB | `npm run build:epub` | `output/techbook-java-primer-vol1.epub`・`-vol2.epub` | release（`BOOK_EDITION=alpha`でALPHA版） | Kindleなどの電子書籍 |
-| GitHubのリリース | `v*`のタグをpush | リリースの添付ファイル（PDF・EPUB） | タグで決まる | 配布（[07-release.md](07-release.md)） |
 | 入稿用PDF | `npm run build:press` | `output/techbook-java-primer-press-vol1.pdf`・`-vol2.pdf` | release | 印刷所（PDF/X-1a） |
 
 ALPHA版のPDF・正規版のPDF・KDPの本文PDF・EPUBは、`npm run build:all`でまとめて作れます（図の変換は1回だけ。1つが失敗しても残りを作り、最後に結果の一覧を出す。約6分）。入稿用PDFはDockerが要るので含みません。
@@ -35,12 +34,12 @@ ALPHA版のPDF・正規版のPDF・KDPの本文PDF・EPUBは、`npm run build:al
 - 章の番号は2冊を通して付ける。下巻のノンブルは第14章を1ページとして数える
 - 表紙と奥付の巻の表示、目次と付録一覧の案内文は、原稿の`class="volume-1"`・`"volume-2"`・`"volume-all"`の要素で出し分ける
 - 目次・索引・相互参照ガイドからは、その巻にない章と付録を自動で取り除く。ほかの巻の原稿へのリンクは文字だけにする
-- Web版とプレビューは、2冊を合わせた1冊（`BOOK_VOLUME=all`、既定）で作る。片方の巻をプレビューするときは`BOOK_VOLUME=1 npm run preview`
+- HTMLとプレビューは、2冊を合わせた1冊（`BOOK_VOLUME=all`、既定）で作る。片方の巻をプレビューするときは`BOOK_VOLUME=1 npm run preview`
 
 版（`BOOK_EDITION`）によって変わるのは次の3か所です。
 
-- 表紙の「ALPHA VERSION／Web配布版」の表示（ALPHA版だけに出る）
-- 奥付の日付と版の表示（ALPHA版はビルドした日と「ALPHA版（Web配布版）」、正規版は`manuscripts/colophon.md`に書いた発行日）
+- 表紙の「ALPHA VERSION／執筆中の版」の表示（ALPHA版だけに出る）
+- 奥付の日付と版の表示（ALPHA版はビルドした日と「ALPHA版（執筆中の版）」、正規版は`manuscripts/colophon.md`に書いた発行日）
 - 奥付の「本書は執筆中のALPHA版です」の注意書き（ALPHA版だけに出る）
 
 `output/`と`dist/`はリポジトリに入れません（`.gitignore`）。
@@ -75,4 +74,4 @@ KDPの数値（のどの最小値、ページ数の上限、背幅の計算、�
 
 ---
 
-最終更新：2026-11-26
+最終更新：2026-12-04

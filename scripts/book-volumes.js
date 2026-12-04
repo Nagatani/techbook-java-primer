@@ -4,7 +4,7 @@
  * 巻は環境変数 BOOK_VOLUME で選ぶ（vivliostyle.config.js と scripts/vfm-volume.js が読む）。
  *   1    上巻「言語とオブジェクト指向編」（第1〜13章と、volume が 1 か both の付録）
  *   2    下巻「アプリケーション開発編」（第14〜26章と、volume が 2 か both の付録）
- *   all  2冊を合わせた1冊（既定）。Web版（build4web）とプレビュー、検査に使う
+ *   all  2冊を合わせた1冊（既定）。プレビュー、HTML（build4web）、検査に使う
  *
  * 章の番号は2冊を通して付ける（サンプルコードの番号、演習のディレクトリ、GitHubのURLを変えない）。
  * 付録をどの巻に載せるかは、付録の登録表（scripts/appendices.js）の volume で決める。

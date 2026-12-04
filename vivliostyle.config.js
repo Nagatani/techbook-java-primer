@@ -38,14 +38,14 @@ const markdownFiles = [
 // 章の中のセクション見出し（h2）に章番号を付ける（表示はテーマのh2::before）
 const { documentProcessor } = require('./scripts/vfm-section-label.js');
 
-// 版（BOOK_EDITION）: alpha はWeb配布のALPHA版（既定）、release は出版する正規版。
+// 版（BOOK_EDITION）: alpha は執筆中のALPHA版（既定）、release は出版する正規版。
 // 表紙・奥付の出し分けは scripts/vfm-edition.js、PDFの名前は下の output
 const { currentEdition } = require('./scripts/vfm-edition.js');
 const edition = currentEdition();
 
 // 出力先（BOOK_TARGET）: pdf は通常のPDF（既定）、kdp はAmazon KDPのペーパーバックの本文PDF、
 // epub は電子書籍（scripts/vfm-epub.js）。kdp は正規版（BOOK_EDITION=release）で作る。
-// epub は正規版が既定で、GitHubのリリース（.github/workflows/release.yml）ではALPHA版も作る。
+// epub は正規版が既定で、BOOK_EDITION=alpha でALPHA版も作れる。
 // kdp では1ページ目を白地の本扉にし（kdp-title-theme.css）、のどを広げる（kdp-theme.css）。
 // epub では紙面のテーマを使わず epub-theme.css だけを当て、表紙を画像にし（scripts/epub-assets.js が作る）、
 // 目次を原稿（table-of-contents.md）ではなくVivliostyleが作るもの（リーダーの目次にも使われる）にする。

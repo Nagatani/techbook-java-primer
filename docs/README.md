@@ -17,7 +17,7 @@
 
 | 分類 | ディレクトリ | 内容 |
 |---|---|---|
-| 出版で読む | `publishing/` | 著者向けの出版作業マニュアル（検査、PDF、Web版、KDPのペーパーバック、EPUBとKindle、入稿用PDF、出版の日の書き換え） |
+| 出版で読む | `publishing/` | 著者向けの出版作業マニュアル（検査、PDF、Web版をやめたこと、KDPのペーパーバック、EPUBとKindle、入稿用PDF、出版の日の書き換え、講義用の版） |
 | 校閲で読む | `guides/` | 文章の規約・校正の手順・コードの確かめ方・表記の検査・箇条書き／コードブロック／コラムの書き方 |
 | 校閲で読む | `summaries/` | 章・付録ごとの要約（索引のハッシュで古くなったことを検出する） |
 | 校閲で読む | `analysis/` | 開いている課題（`issues-tracking.md`）、解決済みの課題と作業の記録（`issues-resolved.md`）、現状の要約（`project-status.md`）、検査のレポート（`java-sample-check.md`・`deep-dive-claims.md`・`manuscript-claims.md`・`ai-style-report.md`、生成物。作り直し方は`project-status.md`） |
@@ -51,7 +51,7 @@
 
 ```bash
 npm run build                    # PDFを生成する（上巻・下巻）
-npm run build4web                # Web版を生成する（GitHub Pagesへのデプロイで使う）
+npm run build4web                # 2冊を合わせたHTMLを生成する（手元での確認用。公開しない）
 npm run preview                  # プレビュー
 npm run lint                     # textlintで原稿を検査する
 npm run check:compliance         # CLAUDE.mdの表記ルールへの違反を検査する（pre-commitフックでも実行）

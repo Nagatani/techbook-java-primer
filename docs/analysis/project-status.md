@@ -7,7 +7,7 @@
 
 ## 構成
 
-- 上下巻の2冊（2026-12-01〜）。上巻「言語とオブジェクト指向編」は第1〜13章と付録A〜P、下巻「アプリケーション開発編」は第14〜26章と付録P〜W。前付けの「はじめに」は両方の巻に入る。Web版は2冊を合わせた1冊
+- 上下巻の2冊（2026-12-01〜）。上巻「言語とオブジェクト指向編」は第1〜13章と付録A〜P、下巻「アプリケーション開発編」は第14〜26章と付録P〜W。前付けの「はじめに」は両方の巻に入る。Web版（GitHub Pages）の公開とGitHubのリリースでの配布は2026-12-04にやめた（`docs/publishing/03-web.md`）
 - 本文は全26章・7部。章タイトルの正は`manuscripts/chapterXX-*.md`の1行目、順序の正は`vivliostyle.config.js`。章ごとの節構成は`docs/summaries/`、全体の見取り図は`docs/summaries/overview.md`
 - 付録はA〜Wの23。並び・題名・載せる巻の正は`scripts/appendices.js`、一覧は`npm run appendix:list`。中身は`appendix/<slug>/`（ディレクトリ名に文字を入れない）。うち15はJDKの内部を観察して確かめるDeep Diveの付録
 - 演習は`exercises/chapter01`〜`chapter26`（章番号と一致）と、古いコードを読む教材`exercises/legacy-code-reading/`。本文の章末には演習へのリンクだけを置く
