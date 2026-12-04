@@ -90,7 +90,7 @@ sentences:
   - id: hearsay
     pattern: "現場では|現場の(エンジニア|開発者)|よく口にされ|と(言|い)われています"
     kind: 伝聞
-    hint: 著者の体験や講義での実例に置き換えられないか見る（docs/analysis/author-voice-points.md）
+    hint: 著者の体験や講義での実例に置き換えられないか見る（体験談は作らない）
   - id: next-chapter
     pattern: "^(次章|次の章)では.{0,60}(学習|学び|扱い|見て)(します|ます)。$"
     kind: まとめ
