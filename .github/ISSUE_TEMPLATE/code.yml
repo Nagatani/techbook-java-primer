@@ -1,0 +1,50 @@
+name: コードの不具合
+description: サンプルコード・演習・付録のコードがコンパイルできない、READMEのとおりに動かない、解答例が誤っている
+title: "[コード] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        報告をありがとうございます。Issueはだれでも読めます。氏名・学籍番号などの個人情報は書かないでください。
+  - type: input
+    id: path
+    attributes:
+      label: ファイルやディレクトリ
+      placeholder: 例）sample-code/chapter05/05-03/Main.java、exercises/chapter06/basic/
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 実行したこと
+      description: 実行したコマンドを順に書いてください
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 起きたこと
+      description: 表示されたエラーメッセージは、省かずに全文を貼ってください
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待していたこと
+  - type: input
+    id: os
+    attributes:
+      label: OS
+      placeholder: 例）Windows 11（WSL2のUbuntu 24.04）、macOS 15
+    validations:
+      required: true
+  - type: textarea
+    id: java
+    attributes:
+      label: java -version の表示
+      render: text
+    validations:
+      required: true

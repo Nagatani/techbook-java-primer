@@ -1,0 +1,57 @@
+name: 本文の誤り
+description: 誤字・脱字、説明の誤り、図や表の誤り、紙面のコードの誤りを知らせる
+title: "[正誤] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        報告をありがとうございます。正誤表（https://nagatani.github.io/techbook-java-primer/errata.html）に載っていないか、先に確かめてください。
+        Issueはだれでも読めます。氏名・学籍番号などの個人情報は書かないでください。
+  - type: dropdown
+    id: volume
+    attributes:
+      label: 巻
+      options:
+        - 上巻（言語とオブジェクト指向編）
+        - 下巻（アプリケーション開発編）
+        - わからない
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: 読んでいる版
+      options:
+        - 紙の書籍
+        - 電子書籍
+        - 講義で配られたPDF
+        - そのほか
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: 場所
+      description: 章・節の見出し、紙の書籍ならページ、サンプルコードの番号など
+      placeholder: 例）第5章「オーバーライド」の節、123ページ、サンプルコード5-3
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: 書かれている内容
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: 正しいと思う内容と、その理由
+      description: 根拠になる資料（Javaの仕様やAPIのドキュメントなど）があれば添えてください
+    validations:
+      required: true
+  - type: input
+    id: printing
+    attributes:
+      label: 刷・発行日（わかれば）
+      description: 奥付に書かれています
