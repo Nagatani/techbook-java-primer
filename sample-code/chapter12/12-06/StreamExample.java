@@ -9,7 +9,7 @@ public class StreamExample {
         students.add(new Student("David", 75, 170));
         students.add(new Student("Charlie", 92, 180));
 
-        // 点数が80点より高く身長が170cm以上の生徒の名前を、アルファベット順で取得
+        // 点数が80点より高く身長が170cm以上の学生の名前を、アルファベット順で取得
         List<String> result = students.stream() // 1. ストリームを生成
             .filter(s -> s.getScore() > 80)      // 2. 点数でフィルタリング
             .filter(s -> s.getHeight() >= 170)   // 3. 身長でフィルタリング

@@ -148,7 +148,7 @@ Stream操作の基本の形は`コレクション.stream().中間操作1().中�
 
 ```java
 List<Student> list = ...;
-// 点数が90点以上の生徒だけを抽出
+// 点数が90点以上の学生だけを抽出
 List<Student> highScorers = list.stream()
     .filter(s -> s.getScore() >= 90)
     .toList();
@@ -164,7 +164,7 @@ List<Student> highScorers = list.stream()
 <span class="listing-number">**サンプルコード12-3**</span>
 
 ```java
-// 生徒のリストから、名前のリストを生成
+// 学生のリストから、名前のリストを生成
 List<String> names = list.stream()
     .map(Student::getName)
     .toList();
@@ -295,7 +295,7 @@ public class StreamExample {
         students.add(new Student("David", 75, 170));
         students.add(new Student("Charlie", 92, 180));
 
-        // 点数が80点より高く身長が170cm以上の生徒の名前を、アルファベット順で取得
+        // 点数が80点より高く身長が170cm以上の学生の名前を、アルファベット順で取得
         List<String> result = students.stream() // 1. ストリームを生成
             .filter(s -> s.getScore() > 80)      // 2. 点数でフィルタリング
             .filter(s -> s.getHeight() >= 170)   // 3. 身長でフィルタリング
