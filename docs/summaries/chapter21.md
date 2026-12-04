@@ -25,9 +25,9 @@ sections:
   - key: "よくあるエラーと対処法"
     hash: c00674bf
   - key: "まとめ"
-    hash: 575113e0
+    hash: c60df3fc
   - key: "章末演習"
-    hash: b9afc1da
+    hash: 33c3a15d
 ---
 
 # 第21章 ユニットテストと品質保証 要約
@@ -93,7 +93,7 @@ sections:
 - まとめ（L763–781）
     + 単体テスト、疎結合、DI、TDD（Red-Green-Refactor）、ツール活用の5点
 - 章末演習（L782–801）
-    + 演習リンクは`exercises/chapter21/`。基礎（JUnit）、発展（TDD）、チャレンジ（モック）の3段構成。次のステップとして第22章を案内する
+    + 演習リンクは`exercises/chapter21/`。基礎（JUnit）、発展（TDD）、チャレンジ（モック）の3段構成。「次のステップ」で次の章への橋渡しを置く（2026-12-04）
 
 ## 他章との関係
 

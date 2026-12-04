@@ -15,7 +15,7 @@ sections:
   - key: "Map インターフェイス"
     hash: debb1ddb
   - key: "イテレーターとfor-each文"
-    hash: 60289501
+    hash: 3c3ae4bb
   - key: "コレクションの選択指針"
     hash: 6fa6bee9
   - key: "今後の学習へ向けて"
@@ -23,9 +23,9 @@ sections:
   - key: "よくあるエラーと対処法"
     hash: 9840f6c5
   - key: "まとめ"
-    hash: f22a216e
+    hash: c5a1dcbc
   - key: "章末演習"
-    hash: 21714ef0
+    hash: 1369dec7
 ---
 
 # 第9章 コレクションフレームワーク 要約

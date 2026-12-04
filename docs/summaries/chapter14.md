@@ -21,11 +21,11 @@ sections:
   - key: "Text Blocks：複数行の文字列を読みやすく書く"
     hash: 19c361e3
   - key: "まとめ"
-    hash: e8b768f3
+    hash: b82ef60d
   - key: "よくあるエラーと対処法"
     hash: e3acbc96
   - key: "章末演習"
-    hash: 44fea0e4
+    hash: 2621c2da
 ---
 
 # 第14章 ファイルI/O 要約

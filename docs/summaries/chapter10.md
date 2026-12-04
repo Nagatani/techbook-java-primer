@@ -19,9 +19,9 @@ sections:
   - key: "よくあるエラーと対処法"
     hash: 45016f48
   - key: "まとめ"
-    hash: 680b314b
+    hash: 3d903118
   - key: "章末演習"
-    hash: 09ab44ca
+    hash: 2384b88a
 ---
 
 # 第10章 ジェネリクス 要約

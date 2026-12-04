@@ -23,9 +23,9 @@ sections:
   - key: "よくあるエラーと対処法"
     hash: 77324588
   - key: "まとめ"
-    hash: 85a2ef49
+    hash: 579fcc68
   - key: "章末演習"
-    hash: ca3699ec
+    hash: 18f0f8e4
 ---
 
 # 第24章 データベースプログラミング 要約

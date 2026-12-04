@@ -15,9 +15,9 @@ sections:
   - key: "よくあるエラーと対処法"
     hash: 03b52460
   - key: "まとめ"
-    hash: e70b190d
+    hash: f58a7310
   - key: "章末演習"
-    hash: cbe507f0
+    hash: 613b4305
 ---
 
 # 第8章 Javaの特殊なクラス形式（列挙型とレコード） 要約

@@ -7,9 +7,9 @@ sections:
   - key: "なぜカプセル化が重要なのか"
     hash: 745662cd
   - key: "カプセル化とアクセス制御"
-    hash: 1985bd0d
+    hash: ac69e30e
   - key: "実践的なクラス設計例"
-    hash: e74f7fdd
+    hash: 84c11aea
   - key: "パッケージシステムとクラスの組織化"
     hash: 6168c384
   - key: "コンストラクターとthisキーワード"
@@ -19,9 +19,9 @@ sections:
   - key: "よくあるエラーと対処法"
     hash: 1fb9a6b2
   - key: "まとめ"
-    hash: cc506153
+    hash: ffa083fe
   - key: "章末演習"
-    hash: 0a28ff3a
+    hash: 5aab6d2a
 ---
 
 # 第4章 カプセル化とクラス設計 要約

@@ -5,15 +5,15 @@ sections:
   - key: "本章の学習目標"
     hash: 0b98b298
   - key: "基本コンポーネントとレイアウト"
-    hash: 817ae22c
+    hash: fc3b0466
   - key: "カスタムコンポーネントの作成"
-    hash: 5886f7b0
+    hash: 476549e6
   - key: "よくあるエラーと対処法"
     hash: 1607490f
   - key: "まとめ"
-    hash: bc1dbff3
+    hash: 5c96e71c
   - key: "章末演習"
-    hash: d78bdb69
+    hash: 02f69f94
 ---
 
 # 第17章 GUIプログラミングの基礎 要約

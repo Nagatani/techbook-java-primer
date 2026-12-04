@@ -7,11 +7,11 @@ sections:
   - key: "不変性の概念と重要性"
     hash: ebe06609
   - key: "finalキーワードの3つの用途"
-    hash: de3658fc
+    hash: 74efeb8c
   - key: "不変オブジェクトの設計パターン"
     hash: 7ad94afc
   - key: "防御的コピーとビルダーパターン"
-    hash: 2dc13b3c
+    hash: 851db065
   - key: "日付と時刻（java.time）"
     hash: a6176907
   - key: "数値の正確な計算（BigDecimal）"
@@ -19,9 +19,9 @@ sections:
   - key: "よくあるエラーと対処法"
     hash: 5a874dd8
   - key: "まとめ"
-    hash: 689f5cd5
+    hash: 0983327d
   - key: "章末演習"
-    hash: 68ddbf2c
+    hash: 53596a37
 ---
 
 # 第6章 不変性とfinal 要約

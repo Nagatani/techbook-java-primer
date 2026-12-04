@@ -17,13 +17,13 @@ sections:
   - key: "`Object`クラスのメソッド（toString・equals・hashCode）"
     hash: 6abaeb72
   - key: "実践的な継承設計パターン"
-    hash: 9ad4822c
+    hash: 668a2a2f
   - key: "よくあるエラーと対処法"
     hash: 1a378069
   - key: "まとめ"
-    hash: 4c880cb9
+    hash: 49628445
   - key: "章末演習"
-    hash: ffeea43e
+    hash: 6773aacb
 ---
 
 # 第5章 継承とポリモーフィズム 要約
@@ -98,7 +98,7 @@ sections:
     + 継承、オーバーライド、ポリモーフィズム、instanceofとキャスト、Objectクラスのメソッドの5項目と、第6章への導入（継承と例外の項目は節の移動に伴いなくなった）
 - 章末演習（L1849–1884）
     + 演習リンクは`exercises/chapter05/`。基礎課題3（従業員クラスの継承階層: Employee・Manager・Engineer、手当のオーバーライド）のヒントと実装のポイント
-    + 次のステップとして第6章を案内する
+    + 「次のステップ」で次の章への橋渡しを置く（2026-12-04）
 
 ## 他章との関係
 

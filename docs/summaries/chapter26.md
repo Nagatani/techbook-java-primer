@@ -9,13 +9,13 @@ sections:
   - key: "事例1：データをどこに保存するか"
     hash: af5cfed3
   - key: "事例2：CSVを自分で読むか、ライブラリを使うか"
-    hash: b1aa51b3
+    hash: 3cbf60ab
   - key: "事例3：画面を何で作るか"
     hash: fa299c50
   - key: "事例4：ログを何で出すか"
     hash: 5f5e963e
   - key: "事例5：テストに何を使うか"
-    hash: 1ea75666
+    hash: 43b99ec0
   - key: "事例6：できあがったアプリケーションをどう配るか"
     hash: 1915890c
   - key: "初版から改善版へ移す"

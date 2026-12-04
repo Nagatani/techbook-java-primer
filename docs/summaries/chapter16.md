@@ -25,9 +25,9 @@ sections:
   - key: "多数の接続を1つのスレッドで扱う"
     hash: 17a97f5d
   - key: "まとめ"
-    hash: 5dc09513
+    hash: f320a809
   - key: "章末演習"
-    hash: c3e3151b
+    hash: 4e4b5f54
   - key: "よくあるエラーと対処法"
     hash: 00aa7d1b
 ---
@@ -95,7 +95,7 @@ sections:
     + 接続ごとにスレッドを使うと、数千の接続でスレッドとメモリが足りなくなる。`java.nio`のノンブロッキングのチャネルと`Selector`で、準備のできた接続だけを1つのスレッドで順に処理できる。エコーサーバーの例は付録Sにあると案内する
 - まとめ（L991–1023）
     + 重要なポイント5点（パフォーマンスはNIOのSelector、コード例は付録S）
-    + 次のステップでREST（リソース、HTTPメソッド、ステートレス、Spring Boot・JAX-RS）とWebSocket（双方向通信、`HttpClient.newWebSocketBuilder()`）を説明し、gRPC、マイクロサービスを挙げる
+    + 小見出し「この章の先にある技術」（2026-12-04に「次のステップ」から改めた）でREST（リソース、HTTPメソッド、ステートレス、Spring Boot・JAX-RS）とWebSocket（双方向通信、`HttpClient.newWebSocketBuilder()`）を説明し、gRPC、マイクロサービスを挙げる
 - 章末演習（L1024–1044）
     + 演習リンクは`exercises/chapter16/`。最後の文で第17章へ誘導する（「次のステップ：」の見出し語は2026-11-18に除いた）
 - よくあるエラーと対処法（L1045–1059）

@@ -11,13 +11,13 @@ sections:
   - key: "設計判断を記録する"
     hash: 3b9ac38d
   - key: "事例1：クラスの候補を見つけて責務を割り当てる"
-    hash: 5eacea13
+    hash: 7f37f550
   - key: "事例2：継承か合成か"
     hash: f8247e66
   - key: "事例3：計算で求められる値を保存するか"
     hash: 1abea3cb
   - key: "事例4：層に分けて依存の向きを決める"
-    hash: d19bcffc
+    hash: 31b21e32
   - key: "事例5：例外をどこで投げ、どこで受け止めるか"
     hash: bbda31ae
   - key: "段階的に作る計画を立てる"
@@ -25,9 +25,9 @@ sections:
   - key: "設計でよくある失敗"
     hash: e7ce0190
   - key: "まとめ"
-    hash: 649f1bde
+    hash: ec4aceef
   - key: "章末演習"
-    hash: b9e15ff9
+    hash: 4e6e0f41
 ---
 
 # 第25章 統合プロジェクトの設計 要約

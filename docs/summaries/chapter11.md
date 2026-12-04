@@ -7,7 +7,7 @@ sections:
   - key: "匿名クラスからラムダ式へ"
     hash: 726a0598
   - key: "関数型インターフェイス"
-    hash: caa76b8f
+    hash: 3aa086d9
   - key: "メソッド参照"
     hash: 596c3c46
   - key: "ラムダ式の応用例"
@@ -17,9 +17,9 @@ sections:
   - key: "よくあるエラーと対処法"
     hash: c6bb9b4b
   - key: "まとめ"
-    hash: 728b91dd
+    hash: f95a9f2d
   - key: "章末演習"
-    hash: 05747321
+    hash: c0247a39
 ---
 
 # 第11章 ラムダ式と関数型インターフェイス 要約

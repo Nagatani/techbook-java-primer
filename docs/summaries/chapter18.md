@@ -17,9 +17,9 @@ sections:
   - key: "よくあるエラーと対処法"
     hash: 98ff47d6
   - key: "まとめ"
-    hash: 40e85958
+    hash: 8484bab1
   - key: "章末演習"
-    hash: 4de8d186
+    hash: 610f7611
 ---
 
 # 第18章 基本的なイベント処理 要約

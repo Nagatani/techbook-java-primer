@@ -7,15 +7,15 @@ sections:
   - key: "なぜビルドと配布が必要か"
     hash: 89891709
   - key: "実行可能JARファイルの作成"
-    hash: 07953048
+    hash: 9346fcac
   - key: "jpackageによるネイティブアプリケーション化"
     hash: 22d6a96f
   - key: "よくあるエラーと対処法"
     hash: b82cfe28
   - key: "まとめ"
-    hash: 8d24429e
+    hash: f30f2325
   - key: "章末演習"
-    hash: 5095d541
+    hash: 3920a4a2
 ---
 
 # 第23章 ビルドとデプロイ 要約
