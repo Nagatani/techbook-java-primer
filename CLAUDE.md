@@ -229,7 +229,7 @@ The book follows a spiral curriculum model where concepts are introduced at basi
 - `npm run check:claims`: Verify the factual claims of the manuscript chapters with the same engine (`scripts/check-claims.js`). Ledgers are `docs/claims/chapterXX.yml` with probes in `docs/claims/chapterXX/`; each claim quotes part of a manuscript sentence in `text` instead of a marker (the manuscript stays clean, and editing the sentence makes the check fail so the claim is reviewed). `kind: since` checks "since Java N" claims by compiling the probe with `--release N` and failing with `N-1`. Lines stating a Java version without a ledger entry are listed as candidates
 - `npm run check:api-names`: Check that JDK API names written in the manuscripts' inline code (`Objects.equals`, `List.of()`, `Collectors::toList`, `java.util.concurrent`, `Vector`) exist in JDK 25 and are not deprecated for removal (deprecated ones are notices). Classes declared in the book's own code are skipped. Intentional exceptions go in `docs/claims/api-names.yml` with a reason. Runs in pre-commit for staged manuscripts and in CI (`scripts/java/ApiNames.java` does the lookup)
 - `npm run check:deep-dive`: Verify the claims of the Deep Dive appendices (the 15 appendices with `deepDive: true` in `scripts/appendices.js`, formerly the sections of appendix B) against JDK 25. Each has a ledger `appendix/<slug>/claims.yml` (claim, how to verify: `javap` / `run` with JVM logs / `flag` default value / `manual` with sources and the date checked) linked to `<!-- claim: id -->` markers in its README; observation programs live in `verify/`, and `-- --update` writes their real output into `<!-- output: id -->` blocks. `-- --static` checks only ledger/marker consistency and `-XX:` flag names (pre-commit), `-- --online` also checks source URLs, `-- --report` writes `docs/analysis/deep-dive-claims.md`. Procedure: `docs/guides/claim-verification.md`
-- `npm run check:style`: List passages that read as AI-written (abstract words, declarative openings, generic closings, unresolved comparisons, hearsay columns, noun-phrase learning objectives, list-only summaries, monotonous sentence endings/lengths) using `docs/guides/ai-style-rules.yml`. Informational only; `-- chapter07`, `--kind 判断`, `--all`, `--report` (writes `docs/analysis/ai-style-report.md`). Accepted passages go in the rules' `exceptions`. Points that need the author's own judgment or teaching experience are listed per chapter in `docs/analysis/author-voice-points.md` (2026-11-24); do not invent anecdotes for them
+- `npm run check:style`: List passages that read as AI-written (abstract words, declarative openings, generic closings, unresolved comparisons, hearsay columns, noun-phrase learning objectives, list-only summaries, monotonous sentence endings/lengths) using `docs/guides/ai-style-rules.yml`. Informational only; `-- chapter07`, `--kind 判断`, `--all`, `--report` (writes `docs/analysis/ai-style-report.md`). Accepted passages go in the rules' `exceptions`. Do not invent anecdotes; optional points where the author's own teaching experience would help are listed in `TODO.md` (the per-chapter question lists were answered and deleted on 2026-12-04)
 - `npm run check:structure`: Check that chapters, exercises, appendices, glossary, and cross references agree (exercise directories and links, appendix headings in manuscripts and GitHub READMEs, the ToC and appendix index table against `scripts/appendices.js`, `付録X「題名」`, `第N章「題名」`, glossary chapter refs, generated cross-reference guide). Runs in the shared pre-commit hook and CI
 - Git hooks: the shared pre-commit hook is `scripts/git-hooks/pre-commit` (enable once per clone with `git config core.hooksPath scripts/git-hooks`). It runs `check:structure`, `check:compliance`, `check-claims.js --static` for the staged appendix sections and chapters, and `check:api-names` for the staged manuscripts (about 2 seconds) and blocks the commit on failure. Do not bypass it with `--no-verify`; fix the content or the check script instead. Changes to `scripts/git-hooks/` and `scripts/` run on every contributor's machine, so review them before merging
 - CI (2026-11-26〜、Actionsの負荷を抑えるため軽い検査とリリースだけ): `.github/workflows/check.yml` runs only quick checks on push and pull requests (`check:structure`, `index:check`, `check:samples -- --no-compile`, `check:diagrams`, `check:api-names`, `check-claims.js --static`; about 1 minute). `code.yml` compiles the published code (`check:samples -- --no-run`, `check:public-code -- --no-test`) only when `sample-code/`, `appendix/`, or `exercises/` change. `deploy.yml` publishes the web edition only when the book's sources change. `release.yml` builds the PDF and EPUB on a `v*` tag and attaches them to a GitHub release (a tag with `-`, like `v0.9.0-alpha.1`, builds the ALPHA edition as a prerelease; otherwise the release edition). Slow checks (run-mode samples, `check:java:run`, JUnit tests, claim verification, textlint, `check:code-wrap`) are local only: `npm run check:local` (about 20 minutes; `-- quick` for the CI checks plus textlint). Do not add slow steps to CI. `check:compliance` runs only in the pre-commit hook
@@ -239,7 +239,7 @@ The book follows a spiral curriculum model where concepts are introduced at basi
 ### Configuration
 - Book configuration is in `vivliostyle.config.js`
 - Markdown sources are in `manuscripts/` directory
-- PDF output goes to `output/techbook-java-primer.pdf`
+- PDF output goes to `output/techbook-java-primer-vol1.pdf` / `-vol2.pdf`
 - textlint configuration is in `.textlintrc.json`. `prh-rules.yml` (restored 2026-11-11) holds the spelling rules for loanword long vowels and 「インターフェイス」
 
 ## Architecture
@@ -277,7 +277,7 @@ The build process converts the Markdown files listed in the `entry` array (chapt
    - サンプルの出力や「実行結果：」を変更したら `npm run check:java:run -- chapterXX` で実行結果と照合する
    - 全文を公開したサンプル（`listings.json`にあるもの）は `npm run check:samples -- chapterXX` で検査する（check:javaの対象外）
    - 付録・演習のコードを変更したら、`docs/guides/code-verification.md`の手順でJava 25でのコンパイル・実行・テストを確かめる
-10. Update `TODO.md` after completing tasks
+10. Update `TODO.md` after completing tasks (it holds open tasks only: delete finished items, and record what matters in `docs/analysis/issues-resolved.md` or the summaries)
 
 ## Important Directory Structure Rules
 
@@ -322,19 +322,9 @@ When performing any modifications to the book content, you must:
    - Never create analysis files in `manuscripts/` directory
    - Always use absolute paths when referencing files in analysis
 
-### Critical Project Issues (as of 2026-11-16)
+### Open issues
 
-The following issues require ongoing attention and should be referenced during any work:
-
-1. ~~**High Priority**: Appendix B system incomplete~~ ✅ **Resolved** - GitHubリンク形式で実装完了 (2025-07-19)
-2. ~~**High Priority**: GitHub repository placeholders unresolved~~ ✅ **Resolved** (2025-07-13)
-3. ~~**High Priority**: Code listing numbering inconsistency~~ ✅ **Resolved** - 1,221個を「サンプルコードX-Y」形式に統一 (2025-07-23)
-4. ~~**Medium Priority**: Chapter 15 exercise format inconsistency~~ ✅ **Resolved** - 全章GitHubリンク形式で統一
-5. ~~**Medium Priority**: Chapter ordering optimization (Chapter 21 placement)~~ ✅ **Resolved** - 現状配置を維持する方針決定
-6. ~~**Medium Priority**: textlint errors remaining~~ ✅ **解消** - 2026-11-16時点で`npm run lint`のエラーは0件
-7. ~~**High Priority**: 演習ディレクトリ（`exercises/chapterXX`）の番号と内容が章構成とずれている（Issue #010）~~ ✅ **Resolved** - 演習ディレクトリを現行の章番号に組み替え (2026-11-09)
-8. ~~**High Priority**: 付録Bの節番号が原稿（appendix-b-index-revised.md）と`appendix/bXX-*`で不一致、相互参照ガイドは旧構成のまま（Issue #011）~~ ✅ **Resolved** - ディレクトリ番号に統一し、相互参照ガイドを生成方式にした (2026-11-09)
-9. ~~**Medium Priority**: 用語集に本文に存在しない用語が約30件残存（Issue #012）~~ ✅ **Resolved** - 不在語を削除し、章番号を現行構成に修正 (2026-11-09)
+Open issues and points to revisit are only in `docs/analysis/issues-tracking.md`, and open tasks only in `TODO.md` (2026-12-04〜). The former list of critical issues here was all resolved (#001–#012; records in `docs/analysis/issues-resolved.md`).
 
 ### 章番号の注意（2026-11-07）
 - 章番号の正はファイル名（`chapterXX-*.md`）と`vivliostyle.config.js`の順序。章タイトルの正は各章ファイルの1行目
