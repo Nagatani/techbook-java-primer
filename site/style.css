@@ -1,0 +1,183 @@
+/* 書籍サイトのスタイル（site/）。ビルドせずにそのまま公開する */
+:root {
+  --navy: #0e2a4a;
+  --navy-light: #e8eef5;
+  --accent: #f2a65a;
+  --text: #1f2933;
+  --muted: #5f6b7a;
+  --line: #d9e0e8;
+  --link: #1d5fa8;
+  --bg: #ffffff;
+  --code-bg: #f4f6f8;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 100%; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: "BIZ UDPGothic", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+a { color: var(--link); }
+a:hover { text-decoration-thickness: 2px; }
+
+code {
+  font-family: "Source Code Pro", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.9em;
+  background: var(--code-bg);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.8em 1em;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+pre code { background: none; padding: 0; }
+
+.wrap {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ヘッダーとナビゲーション */
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  border-bottom: 4px solid var(--accent);
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+.site-title {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.05rem;
+}
+.site-title span {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: normal;
+  color: #b9c8da;
+}
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+.site-nav a { color: #fff; text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+main.wrap { padding-top: 2rem; padding-bottom: 3rem; }
+
+h1 { font-size: 1.6rem; line-height: 1.4; margin: 0 0 1rem; color: var(--navy); }
+h2 {
+  font-size: 1.25rem;
+  margin: 2.5rem 0 0.8rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--line);
+  color: var(--navy);
+}
+h3 { font-size: 1.05rem; margin: 1.8rem 0 0.5rem; }
+
+p, ul, ol { margin: 0 0 1rem; }
+li + li { margin-top: 0.2rem; }
+
+.lead { font-size: 1.05rem; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+
+/* トップページの書籍紹介 */
+.hero { margin-bottom: 1rem; }
+.hero .series { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.hero h1 { font-size: 1.9rem; margin: 0.2rem 0 0.6rem; }
+.hero h1 small { display: block; font-size: 1rem; color: var(--text); font-weight: normal; }
+
+.volumes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.card {
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--navy);
+  border-radius: 4px;
+  padding: 1rem 1.1rem 0.4rem;
+}
+.card h3 { margin-top: 0; }
+
+.notice {
+  background: var(--navy-light);
+  border-left: 4px solid var(--navy);
+  padding: 0.8rem 1rem;
+  margin: 1rem 0 1.5rem;
+}
+.notice p:last-child { margin-bottom: 0; }
+
+/* 表 */
+.table-wrap { overflow-x: auto; margin: 0 0 1.2rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td {
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--navy-light); white-space: nowrap; }
+
+/* お知らせの一覧 */
+.news { list-style: none; padding: 0; }
+.news li { display: flex; gap: 1rem; border-bottom: 1px dashed var(--line); padding: 0.3rem 0; }
+.news time { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* 目次 */
+.toc-part { margin-bottom: 1.2rem; }
+.toc-part h3 { margin-bottom: 0.3rem; }
+.toc-part ul { list-style: none; padding-left: 0; }
+.toc-part li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; border-bottom: 1px dotted var(--line); padding: 0.15rem 0; }
+.toc-part .links { font-size: 0.85rem; white-space: nowrap; margin-left: auto; }
+.toc-part .links a + a { margin-left: 0.8rem; }
+
+.button {
+  display: inline-block;
+  background: var(--navy);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.45rem 1rem;
+  border-radius: 4px;
+  margin: 0 0.5rem 0.5rem 0;
+}
+.button:hover { background: #1b416d; }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 1.2rem 0 2rem;
+}
+.site-footer p { margin: 0 0 0.3rem; }
