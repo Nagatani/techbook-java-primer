@@ -617,6 +617,7 @@ Factoryパターンは、オブジェクトの生成を専門に行うクラス�
 もっとも基本的なFactoryパターンの実装例を見てみましょう。
 図形を表す共通の型は、サンプルコード7-1の抽象クラス`Shape`と区別するため、`Figure`という名前のインターフェイスにしています。
 `CircleFigure`などの実装クラスは`Figure`を実装し、ファクトリの`FigureFactory`がこれらを生成します。
+`createFigure`の引数の`double... params`は可変長引数という書き方で、呼び出す側は`double`の値をいくつでも並べて渡せ、メソッドのなかでは`double`の配列`params`として受け取ります。
 
 <div class="figure">
 

@@ -607,6 +607,8 @@ public class StringCalculator {
 
 ### よいテストの特徴（FIRST原則）
 
+よいテストが備える性質は、5つの英語の頭文字を取ってFIRST原則と呼ばれます。
+
 - Fast（高速）
     + テストは素早く実行される
 - Independent（独立）

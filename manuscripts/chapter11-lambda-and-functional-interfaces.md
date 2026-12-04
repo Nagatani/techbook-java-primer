@@ -833,8 +833,6 @@ public class ValidationFramework {
 }
 ```
 
-`validEmail`の`matches`は、文字列が正規表現（文字の並び方の規則を表す文字列）に合うかを調べるメソッドで、ここでは「文字の並び、`@`、ドメイン名」の形かどうかを判定しています。
-
 実行結果：
 
 ```
@@ -847,6 +845,8 @@ isValidUser: true, false
 無効: 名前は必須です, 有効なメールアドレスを入力してください, パスワードは8文字以上である必要があります
 ```
 
+`validEmail`の`matches`は、文字列が正規表現（文字の並び方の規則を表す文字列）に合うかを調べるメソッドで、ここでは「文字の並び、`@`、ドメイン名」の形かどうかを判定しています。
+
 `minLength`は、最小の文字数を受け取り、その文字数以上かを判定する`Predicate`を返す関数です。
 `minLength.apply(8)`のように数を変えるだけで、別の条件の検証関数を作れます。
 `isValidUser`は3つの検証を`&&`でつないで結果だけを返し、`validateUserWithErrors`は満たさなかった条件をすべてエラーメッセージとして集めます。
@@ -857,6 +857,7 @@ isValidUser: true, false
 ラムダ式が深く入れ子になったら名前を付けたメソッドに分けてメソッド参照で渡し、外の変数を書き換えずに結果を戻り値で返すと、処理を読みやすく保てます。
 詳しい説明とコード例は付録C「オブジェクト指向と言語機能の発展的な内容」の「関数型プログラミングの実践例」にあります<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 付録では、ラムダ式が`invokedynamic`命令でオブジェクトになるしくみも扱います。
+関数型プログラミングの考え方そのものは、付録D「プログラミングパラダイム」で扱います<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/programming-paradigms/`</span>。
 
 ## よくあるエラーと対処法
 
@@ -890,8 +891,6 @@ isValidUser: true, false
 発展課題の成績一覧の並べ替えで、`Comparator.comparing`に「何で比べるか」を渡すだけで条件を組み立てられるのは、そのためです。
 
 第12章のStream APIでは、`filter`に`Predicate`を、`map`に`Function`を渡してコレクションを処理するので、この章のラムダ式とメソッド参照がそのまま部品になります。
-
-本章の高度な内容については、付録D「プログラミングパラダイム」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/programming-paradigms/`</span>。
 
 ## 章末演習
 
