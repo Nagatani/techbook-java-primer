@@ -1,0 +1,45 @@
+name: Deploy book site to GitHub Pages
+
+# 書籍のサポートサイト（site/）だけをGitHub Pagesに公開する。
+# 本文（manuscripts/）からPDF・EPUB・HTMLを作る手順は入れない。公開リポジトリでは成果物もだれでも取得できる
+# （docs/publishing/03-web.md）。site/ はビルドせず、そのまま公開する
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'site/**'
+      - '.github/workflows/site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 続けてpushしたら、待っている古い公開は取り消す（公開中のものは最後まで動かす）
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: site
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: './site'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
