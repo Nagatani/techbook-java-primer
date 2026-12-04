@@ -1091,8 +1091,6 @@ Java 25の`StructuredTaskScope`は、まだプレビュー機能（正式にな�
 この章でいちばん持ち帰ってほしいのは、複数のスレッドが同じデータを読み書きすると、1行に見える`count++`でも途中にほかのスレッドが割り込むということです。
 発展課題の映画館の座席予約で、空いているか調べる処理と予約する処理を1つの`synchronized`メソッドにまとめるのは、そのためです。
 
-第16章のサーバーは、接続してきたクライアントごとの処理をスレッドプールに任せるので、この章の`ExecutorService`が複数のクライアントを同時に相手にする土台になります。
-
 本章の高度な内容については、付録R「Javaメモリモデル」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/java-memory-model/`</span>。
 
 ## 章末演習
@@ -1117,4 +1115,8 @@ Java 25の`StructuredTaskScope`は、まだプレビュー機能（正式にな�
 各課題の要求仕様・実行例・実装のヒントは、GitHubリポジトリの各課題フォルダー内のREADME.mdにあります。
 基礎課題の解答例は`solutions/`に、発展課題とチャレンジ課題の解答例は各課題のフォルダーにあります<span class="footnote">基礎課題の解答例は`https://github.com/Nagatani/techbook-java-primer/tree/main/exercises/chapter15/solutions/`にあります。</span>。
 
-基礎課題が完了したら、第16章「ネットワークプログラミング」に進みましょう。
+### 次のステップ
+
+次の章のサーバーは、接続してきたクライアントごとの処理をスレッドプールに任せるので、この章の`ExecutorService`が複数のクライアントを同時に相手にする土台になります。
+
+基礎課題が完了したら、次の章に進みましょう。

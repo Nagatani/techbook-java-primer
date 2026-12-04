@@ -1928,7 +1928,7 @@ getterとsetterはすべてのフィールドに機械的に作らず、外か�
 この章でいちばん持ち帰ってほしいのは、データを書き換える処理は、そのデータを持っているクラスに任せるということです。
 チャレンジ課題の自動販売機では、在庫を減らす処理を`Drink`に任せるので、在庫がマイナスにならないための確認を`Drink`のなかに書くだけで済みます。
 
-次の第4章では、この章で`public`と`private`の2つから始めたアクセス制御を4つの修飾子とパッケージに広げ、銀行口座のクラスを組み立て直しながら設計を見直します。
+本章の高度な内容については、付録E「ソフトウェア設計原則」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/software-design-principles/`です。</span>。
 
 ## 章末演習
 
@@ -1954,7 +1954,6 @@ getterとsetterはすべてのフィールドに機械的に作らず、外か�
 
 ### 次のステップ
 
-課題が完了したら、第4章「カプセル化とクラス設計」に進みましょう。
-第4章では、より高度なクラス設計と、複数クラスの連携について学びます。
+次の章では、この章で`public`と`private`の2つから始めたアクセス制御を4つの修飾子とパッケージに広げ、銀行口座のクラスを組み立て直しながら設計を見直します。
 
-本章の高度な内容については、付録E「ソフトウェア設計原則」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/software-design-principles/`です。</span>。
+基礎課題が完了したら、次の章に進みましょう。

@@ -519,9 +519,6 @@ JARはふだん`mvn package`で作ります。
 Maven/Gradleによる自動化、Fat JARの作成、jpackageの高度な活用などは、付録V「高度なビルドとデプロイメント技術」で扱います。<br>
 `https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/build-and-deploy/`
 
-配ったアプリケーションが利用者のデータを扱うようになると、その保存の方法も考えることになります。
-次の第24章では、ファイルの代わりにデータベースへ保存し、検索や複数の更新の確定をデータベースに任せる方法を見ていきます。
-
 ## 章末演習
 
 ### 演習課題へのアクセス
@@ -540,4 +537,9 @@ Maven/Gradleによる自動化、Fat JARの作成、jpackageの高度な活用�
 
 詳細な課題内容と実装のヒントは、GitHubリポジトリの各課題フォルダー内のREADME.mdを参照してください<span class="footnote">各課題フォルダーは`https://github.com/Nagatani/techbook-java-primer/tree/main/exercises/chapter23/`の下の`basic/`・`advanced/`・`challenge/`です。</span>。
 
-基礎課題が完了したら、第24章「データベースプログラミング」に進みましょう。
+### 次のステップ
+
+配ったアプリケーションが利用者のデータを扱うようになると、その保存の方法も考えることになります。
+次の章では、ファイルの代わりにデータベースへ保存し、検索や複数の更新の確定をデータベースに任せる方法を見ていきます。
+
+基礎課題が完了したら、次の章に進みましょう。

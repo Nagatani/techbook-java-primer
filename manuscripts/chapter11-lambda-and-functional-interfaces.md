@@ -890,8 +890,6 @@ isValidUser: true, false
 この章でいちばん持ち帰ってほしいのは、ラムダ式を使うと処理そのものを値としてメソッドに渡せるということです。
 発展課題の成績一覧の並べ替えで、`Comparator.comparing`に「何で比べるか」を渡すだけで条件を組み立てられるのは、そのためです。
 
-第12章のStream APIでは、`filter`に`Predicate`を、`map`に`Function`を渡してコレクションを処理するので、この章のラムダ式とメソッド参照がそのまま部品になります。
-
 ## 章末演習
 
 ### 演習課題へのアクセス
@@ -909,4 +907,8 @@ isValidUser: true, false
 
 詳細な課題内容と実装のヒントは、GitHubリポジトリの各課題フォルダー内のREADME.mdを参照してください<span class="footnote">各課題フォルダーは`https://github.com/Nagatani/techbook-java-primer/tree/main/exercises/chapter11/`の下の`basic/`・`advanced/`・`challenge/`です。</span>。
 
-基礎課題が完了したら、第12章「Stream APIと高度なコレクション操作」に進みましょう。
+### 次のステップ
+
+次の章のStream APIでは、`filter`に`Predicate`を、`map`に`Function`を渡してコレクションを処理するので、この章のラムダ式とメソッド参照がそのまま部品になります。
+
+基礎課題が完了したら、次の章に進みましょう。

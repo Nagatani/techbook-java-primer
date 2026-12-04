@@ -723,7 +723,7 @@ Javaを始めたばかりの段階でつまずくのは、プログラムの中�
 この章でいちばん持ち帰ってほしいのは、エラーメッセージは原因の手がかりを教えてくれるもので、まず落ち着いて読めばよいということです。
 チャレンジ課題の`FixErrors.java`では、誤りを含むプログラムをコンパイルし、表示されたメッセージを手がかりに直していきます。
 
-次の第2章では、C言語で学んだ変数・条件分岐・繰り返しをJavaで書き、受け取った値を表示するだけだったこの章のプログラムを、入力に応じて処理を変えるものへ広げます。
+本章の高度な内容については、付録B「JVMアーキテクチャとバイトコード」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/jvm-architecture/`</span>。
 
 ## 章末演習
 
@@ -748,7 +748,7 @@ Javaを始めたばかりの段階でつまずくのは、プログラムの中�
 課題ごとの詳細、実装のポイント、よくあるトラブルと解決方法は、各課題フォルダー内のREADME.mdを参照してください<span class="footnote">各課題フォルダーは`https://github.com/Nagatani/techbook-java-primer/tree/main/exercises/chapter01/`の下の`basic/`・`advanced/`・`challenge/`です。</span>。
 
 ### 次のステップ
-基礎課題が完了したら、第2章「Java基本文法」に進みましょう。
-第2章では、変数・演算子・制御構造・配列・メソッドといったJavaの基本文法を学びます。
 
-本章の高度な内容については、付録B「JVMアーキテクチャとバイトコード」を参照してください<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/jvm-architecture/`</span>。
+次の章では、C言語で学んだ変数・条件分岐・繰り返しをJavaで書き、受け取った値を表示するだけだったこの章のプログラムを、入力に応じて処理を変えるものへ広げます。
+
+基礎課題が完了したら、次の章に進みましょう。

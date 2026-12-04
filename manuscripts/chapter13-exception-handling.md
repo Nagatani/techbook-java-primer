@@ -910,8 +910,6 @@ public class ErrorResponse {
 この章でいちばん持ち帰ってほしいのは、例外を握りつぶさず、失敗した事実と原因を呼び出し元に届けるということです。
 発展課題のゲームの設定の読み込みで、行番号を持つ独自例外に元の例外を包み、`getCause`でたどれるようにするのは、そのためです。
 
-ファイルの読み書きは、ファイルがない・読めないといった失敗が起きやすく、多くのメソッドが検査例外の`IOException`を投げるので、第14章でもこの章の`try-with-resources`と`throws`を使い続けます。
-
 ### 上巻を終えるにあたって
 
 上巻は本章で終わりです。
@@ -942,3 +940,9 @@ public class ErrorResponse {
     + 注文データの一括処理（例外の階層と連鎖、try-with-resources、リトライ、抑制された例外）
 
 詳細な課題内容と実装のヒントは、各課題フォルダー内のREADME.mdを参照してください<span class="footnote">各課題フォルダーは`https://github.com/Nagatani/techbook-java-primer/tree/main/exercises/chapter13/`の下の`basic/`・`advanced/`・`challenge/`です。</span>。
+
+### 次のステップ
+
+ファイルの読み書きは、ファイルがない・読めないといった失敗が起きやすく、多くのメソッドが検査例外の`IOException`を投げるので、下巻の最初の章でもこの章の`try-with-resources`と`throws`を使い続けます。
+
+基礎課題が完了したら、下巻に進みましょう。
