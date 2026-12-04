@@ -364,7 +364,7 @@ public class CustomEventExample {
 JavaBeansの`java.beans.PropertyChangeSupport`を使うと、リスナーの一覧の管理と通知をこのクラスに任せられます。
 値を変えるメソッドでは、`firePropertyChange("プロパティ名", 古い値, 新しい値)`を呼ぶだけです。
 すると、登録した`PropertyChangeListener`の`propertyChange`が呼ばれ、`PropertyChangeEvent`から名前と新旧の値を取り出せます。
-株価の変化を複数の表示パネルに通知する例は、付録Tで紹介しています。
+株価の変化を複数の表示パネルに通知する例は、付録T「Swingの発展的な機能」で紹介しています<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/swing-advanced/`</span>。
 
 ## ドラッグ&ドロップ {.advanced}
 

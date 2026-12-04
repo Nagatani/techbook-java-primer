@@ -276,7 +276,7 @@ jar cvfm TodoApp.jar manifest.txt -C out .
 ```
 
 Gradleでは、`build.gradle`の`jar`ブロックで、`manifest`の`attributes`に`'Main-Class'`を指定します。
-外部ライブラリを1つのJARにまとめる方法などは、付録Vで扱います。
+外部ライブラリを1つのJARにまとめる方法などは、付録V「高度なビルドとデプロイメント技術」で扱います。
 
 ### 外部ライブラリを使うアプリケーションのJAR
 
