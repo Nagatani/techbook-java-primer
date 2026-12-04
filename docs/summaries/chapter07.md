@@ -17,7 +17,7 @@ sections:
   - key: "高度な設計パターン"
     hash: 30beaeb7
   - key: "Factoryパターン：オブジェクト生成の抽象化"
-    hash: 5592b217
+    hash: 304e5e21
   - key: "よくあるエラーと対処法"
     hash: 488172ad
   - key: "まとめ"

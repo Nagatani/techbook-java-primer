@@ -13,7 +13,7 @@ sections:
   - key: "独自例外と例外の連鎖"
     hash: 584f9c7b
   - key: "実践的な例外処理パターン"
-    hash: d0d8777a
+    hash: 420e5288
   - key: "リソース管理の実践例"
     hash: f0a1011d
   - key: "例外処理とログ記録"

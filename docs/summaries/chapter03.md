@@ -17,7 +17,7 @@ sections:
   - key: "クラスからオブジェクトを作る"
     hash: 472fb087
   - key: "アクセス修飾子：publicとprivate"
-    hash: 63c2ee6f
+    hash: 5e23bf08
   - key: "static：クラスに属するメンバー"
     hash: 11222b57
   - key: "オブジェクトの配列"

@@ -7,7 +7,7 @@ sections:
   - key: "ファイルI/Oの基礎とストリーム"
     hash: 0dc47ab3
   - key: "テキストファイルの読み書き"
-    hash: edba6cc5
+    hash: 7a6bb7a0
   - key: "バイナリファイルの読み書き"
     hash: 943006af
   - key: "オブジェクトの直列化（シリアライズ）"

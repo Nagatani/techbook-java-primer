@@ -19,7 +19,7 @@ sections:
   - key: "よくあるエラーと対処法"
     hash: 1fb9a6b2
   - key: "まとめ"
-    hash: d2fbb10c
+    hash: cc506153
   - key: "章末演習"
     hash: 0a28ff3a
 ---
