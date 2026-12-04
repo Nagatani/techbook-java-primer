@@ -5,6 +5,7 @@
 ## 本文の公開について
 
 本文のWeb版（GitHub Pages）の公開は、2026-12-04にやめました。本は書籍として出版する予定です。
+GitHub Pagesでは、正誤表やサンプルコードの案内を置いたサポートサイト（`https://nagatani.github.io/techbook-java-primer/`、元のファイルは`site/`）を公開します。
 サンプルコード（`sample-code/`）、付録の資料（`appendix/`）、演習（`exercises/`）は、このリポジトリで引き続き公開します。
 
 ## ライセンス

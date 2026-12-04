@@ -16,6 +16,7 @@
 | [06-press.md](06-press.md) | 印刷所へ入稿するPDF（トンボ・塗り足し・PDF/X-1a） | `npm run build:press` |
 | [07-release.md](07-release.md) | 出版の日に書き換えるところと、版を重ねるときの手順 | ― |
 | [08-lecture.md](08-lecture.md) | 講義で履修者に配る講義用の版（配布先と再配布禁止を入れたPDF、章を選んで作る） | `npm run build:lecture` |
+| [09-site.md](09-site.md) | GitHub Pagesの書籍のサポートサイト（正誤表、コードと演習の案内、問い合わせ） | ― |
 
 ## 出力の一覧
 
