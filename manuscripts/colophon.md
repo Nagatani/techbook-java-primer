@@ -8,6 +8,8 @@
 
 <p class="colophon-date edition-release">2026年○月○日　初版第1刷発行</p>
 
+<p class="colophon-date edition-lecture"><span data-build-date></span>　講義資料（<span data-lecture-label></span>）</p>
+
 <dl>
 <dt>著者</dt>
 <dd>Hidehiro Nagatani</dd>
@@ -18,6 +20,8 @@
 <p class="colophon-footer">© 2025–<span data-build-year></span> Hidehiro Nagatani</p>
 
 <p class="colophon-note edition-alpha">本書は執筆中のALPHA版です。内容は予告なく変更することがあります。</p>
+
+<p class="colophon-note edition-lecture">本書は<span data-lecture-label></span>の履修者に配布する講義資料です。履修者以外への再配布と、Webへの掲載を禁じます。内容は出版する書籍と異なることがあります。</p>
 
 <p class="colophon-note">本書の文章・図は著作権法により保護されています。著者の許諾なく複製・転載することを禁じます。サンプルコードと、付録・演習のソースコードはMITライセンスで公開しており、自由に利用できます（リポジトリのLICENSEとLICENSE-CODEを参照）。</p>
 

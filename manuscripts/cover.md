@@ -3,6 +3,7 @@
   <div class="cover-header">
     <div class="cover-series">大学実習教材</div>
     <div class="cover-status edition-alpha">ALPHA VERSION<span>執筆中の版</span></div>
+    <div class="cover-status edition-lecture">LECTURE EDITION<span>講義資料・再配布禁止</span></div>
   </div>
 
   <div class="cover-titles">
@@ -13,6 +14,7 @@
     <p class="cover-lead volume-all">クラスの設計からGUI、並行処理、テストまで</p>
     <p class="cover-lead volume-1">文法、クラスの設計から例外処理まで</p>
     <p class="cover-lead volume-2">ファイル、並行処理、GUI、テスト、データベースまで</p>
+    <p class="cover-lecture edition-lecture"><span data-lecture-label></span>　講義資料</p>
   </div>
 
   <div class="cover-main"><img src="images/cover-motif.svg" alt=""></div>

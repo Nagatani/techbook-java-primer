@@ -38,7 +38,8 @@ const markdownFiles = [
 // 章の中のセクション見出し（h2）に章番号を付ける（表示はテーマのh2::before）
 const { documentProcessor } = require('./scripts/vfm-section-label.js');
 
-// 版（BOOK_EDITION）: alpha は執筆中のALPHA版（既定）、release は出版する正規版。
+// 版（BOOK_EDITION）: alpha は執筆中のALPHA版（既定）、release は出版する正規版、
+// lecture は講義で履修者に配る講義用の版（配布先は BOOK_LECTURE。docs/publishing/08-lecture.md）。
 // 表紙・奥付の出し分けは scripts/vfm-edition.js、PDFの名前は下の output
 const { currentEdition } = require('./scripts/vfm-edition.js');
 const edition = currentEdition();
@@ -54,6 +55,9 @@ const target = currentTarget();
 if (target === 'kdp' && edition !== 'release') {
   throw new Error(`BOOK_TARGET=${target} は BOOK_EDITION=release と組み合わせてください（npm run build:${target}）`);
 }
+if (target === 'epub' && edition === 'lecture') {
+  throw new Error('講義用の版（BOOK_EDITION=lecture）はPDFだけを作ります（npm run build:lecture）');
+}
 // my-theme のディレクトリ（package.json があるパッケージ）の外に置く。中に置くとパッケージ全体がEPUBに入る
 const EPUB_THEME = './theme/epub-theme.css';
 // KDP向けのテーマを各文書のテーマの後ろに重ねる。EPUBではどの文書も epub-theme.css だけにする
@@ -62,11 +66,13 @@ const withTarget = (theme) => {
   if (target !== 'kdp') return theme;
   return [...(Array.isArray(theme) ? theme : [theme]), './theme/my-theme/kdp-theme.css'];
 };
-// 巻（BOOK_VOLUME）: 1 は上巻、2 は下巻、all は2冊を合わせた1冊（既定。Web版・プレビュー・検査に使う）。
+// 巻（BOOK_VOLUME）: 1 は上巻、2 は下巻、all は2冊を合わせた1冊（既定。プレビュー・検査に使う）。
 // 巻ごとの章と付録は scripts/book-volumes.js。PDFとEPUBは scripts/build-volumes.js が巻ごとに作る
-const { VOLUMES, currentVolume, fileInVolume } = require('./scripts/book-volumes.js');
+const { VOLUMES, currentVolume, fileInVolume, selectedChapters } = require('./scripts/book-volumes.js');
 const volume = currentVolume();
-const volumeSuffix = volume === 'all' ? '' : `-vol${volume}`;
+// BOOK_CHAPTERS で章を選んだときは、ファイル名に章の指定を入れる（-ch1-5,7 → -ch1-5_7）
+const chapterSuffix = selectedChapters() ? `-ch${process.env.BOOK_CHAPTERS.replace(/\s/g, '').replaceAll(',', '_')}` : '';
+const volumeSuffix = (volume === 'all' ? '' : `-vol${volume}`) + chapterSuffix;
 const outputPath = {
   kdp: `./output/techbook-java-primer-kdp${volumeSuffix}.pdf`,
   epub: `./output/techbook-java-primer${volumeSuffix}.epub`,

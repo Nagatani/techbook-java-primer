@@ -137,6 +137,19 @@ html, body {
   color: var(--cover-text);
 }
 
+/* 講義用の版（BOOK_EDITION=lecture）の配布先。scripts/vfm-edition.js が BOOK_LECTURE を入れる */
+.cover-lecture {
+  display: inline-block;
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--cover-bg);
+  background: var(--cover-accent);
+  border-radius: 1mm;
+  padding: 1.2mm 3mm;
+  margin: 6mm 0 0;
+}
+
 /* 模様（クラス図） */
 .cover-main {
   grid-area: main;

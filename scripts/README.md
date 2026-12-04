@@ -22,12 +22,13 @@
 
 | スクリプト | npmスクリプト | 役割 |
 |---|---|---|
-| `build-volumes.js` | `build`、`build:release`、`build:kdp`、`build:epub`、`build:press` | 上巻・下巻を順にビルドする（巻ごとに`BOOK_VOLUME`を付けて`npx vivliostyle build`を呼ぶ。EPUBでは巻ごとに`epub-assets.js`も動かす）。`--volume 2`で片方だけ |
-| `book-volumes.js` | なし（`vivliostyle.config.js`と`vfm-volume.js`が読む） | 上巻・下巻に入れる章と付録の定義。`BOOK_VOLUME`（`1`・`2`・`all`、既定は`all`）を読む |
+| `build-volumes.js` | `build`、`build:release`、`build:kdp`、`build:epub`、`build:press`、`build:lecture` | 上巻・下巻を順にビルドする（巻ごとに`BOOK_VOLUME`を付けて`npx vivliostyle build`を呼ぶ。EPUBでは巻ごとに`epub-assets.js`も動かす）。`--volume 2`で片方だけ |
+| `book-volumes.js` | なし（`vivliostyle.config.js`と`vfm-volume.js`が読む） | 上巻・下巻に入れる章と付録の定義。`BOOK_VOLUME`（`1`・`2`・`all`、既定は`all`）と、章を選ぶ`BOOK_CHAPTERS`（`1-5,7`）を読む |
 | `convert-mermaid-to-images.js` | `mermaid:convert`（`build`から呼ばれる） | `docs/diagrams/*.mmd`を`manuscripts/images/diagrams/`のSVGに変換する。元ファイルか設定が変わったときだけ変換する |
 | `diagram-size.js` | `check:diagrams`（CI） | 図を紙面に載せる大きさ（いちばん小さい文字が10Qになる倍率、本文の幅と高さ150mmが上限）を決める。直接実行すると、元データ・画像・原稿の対応、図ごとの文字の大きさ（9Q未満は注意）、線と文字の重なりなどを検査する |
 | `diagram-metrics.js` | `mermaid:convert`から呼ばれる | 図をブラウザで開き、いちばん小さい文字の大きさ、線が文字の上を通る箇所、文字が箱からはみ出す箇所、ラベルどうしの重なりを測って`docs/diagrams/.diagram-metrics.json`に書く |
 | `vfm-section-label.js` | `build`（`vivliostyle.config.js`の`documentProcessor`） | 章タイトルの`<b>5章</b>`を読み、章の中のh2に`data-chapter`属性を付ける（テーマが「5章 - 3」の形で番号を出す）。下の`vfm-*.js`をまとめて組み込む |
+| `vfm-edition.js` | `build`（`documentProcessor`） | 版（`BOOK_EDITION`: `alpha`・`release`・`lecture`）ごとに`class="edition-…"`の要素を出し分け、ビルドした日付・年と講義用の版の配布先（`BOOK_LECTURE`）を入れる。講義用の版では各ページの下中央に配布先と「再配布禁止」を出す（`docs/publishing/08-lecture.md`） |
 | `vfm-code-lines.js` | `build`（`documentProcessor`） | コードブロックを1行ずつの`span.code-line`に分け、折り返した続きの行を字下げ＋4文字の位置から始め、縞模様を行ごとに付ける |
 | `vfm-index-entries.js` | `build`（`documentProcessor`） | 索引・用語集（`manuscripts/glossary.md`）の「- **用語** - 第N章」を用語と参照先に分ける |
 | `vfm-volume.js` | `build`（`documentProcessor`） | 巻ごとに原稿を出し分ける。`data-appendix-range`の要素にその巻の付録の範囲（「付録A〜P」）を入れる。`class="volume-1"`などの要素を選び、目次・索引・相互参照ガイドからその巻にない章と付録を取り除き、ほかの巻へのリンクを文字だけにする |

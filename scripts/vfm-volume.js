@@ -10,13 +10,14 @@
  *   （PDFでは開けないURLになり、EPUBでは壊れたリンクになるため）
  * - 索引（.index-page）の参照先から、その巻にない章・付録を取り除き、参照先がなくなった語も取り除く
  * - 相互参照ガイドから、その巻にない章の節を取り除く
+ * - BOOK_CHAPTERS で章を選んだときは、選ばなかった章も「その巻にない章」として扱う（scripts/book-volumes.js）
  * - <span data-appendix-range="1"></span> を、その巻に載せる付録の範囲（「付録A〜P」）に置き換える
  *   （付録の文字は登録表 scripts/appendices.js の並びで変わるので、原稿に文字を書かない）
  *
  * 索引の参照先は vfm-index-entries.js が span.index-refs に分けたあとで読むので、
  * vfm-section-label.js ではそれより後ろ、本の中のリンクを .html に直す vfm-links.js より前に組み込む。
  */
-const { VOLUMES, currentVolume, fileInVolume, refInVolume } = require('./book-volumes.js');
+const { VOLUMES, currentVolume, fileInVolume, refInVolume, selectedChapters } = require('./book-volumes.js');
 const { letterRange } = require('./appendices.js');
 
 const classesOf = (node) => {
@@ -118,7 +119,8 @@ function rehypeVolume() {
     };
     const firstHeading = (n) => (n.children || []).find((c) => isElement(c) && /^h[1-6]$/.test(c.tagName));
     removeAll(tree, (n) => hidden(n) || (isElement(n, 'section') && Boolean(firstHeading(n)) && hidden(firstHeading(n))));
-    if (volume === 'all') return;
+    // 2冊を合わせた版でも、BOOK_CHAPTERS で章を選んだときは目次などを選んだ章に合わせる
+    if (volume === 'all' && !selectedChapters()) return;
     filterToc(tree, volume);
     unwrapLinks(tree, volume);
     filterIndex(tree, volume);

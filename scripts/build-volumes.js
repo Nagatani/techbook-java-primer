@@ -13,12 +13,14 @@
  *                                                     引数の中の {vol} は巻の番号に置き換える
  *                                                     （-o output/press-vol{vol}.pdf）
  *
+ * BOOK_CHAPTERS で章を選んだときは、選んだ章を1つも含まない巻は作らない（BOOK_CHAPTERS=1-5 なら上巻だけ）。
+ *
  * BOOK_TARGET=epub のときは、巻ごとにビルドの前に scripts/epub-assets.js を動かす
  * （表紙の画像が巻ごとに違い、EPUBの作業用ディレクトリを空にする必要があるため）。
  */
 const { spawnSync } = require('child_process');
 const path = require('path');
-const { VOLUMES } = require('./book-volumes.js');
+const { VOLUMES, chaptersOf } = require('./book-volumes.js');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -46,6 +48,10 @@ function run(command, args, env) {
 const { volumes, rest } = parseArgs(process.argv.slice(2));
 for (const volume of volumes) {
   const { name, title } = VOLUMES[volume];
+  if (!chaptersOf(volume).length) {
+    console.log(`\n== ${name}（${title}）には BOOK_CHAPTERS で選んだ章がないので作りません ==`);
+    continue;
+  }
   console.log(`\n== ${name}（${title}）をビルドします ==`);
   const env = { BOOK_VOLUME: volume };
   if (process.env.BOOK_TARGET === 'epub') run('node', ['scripts/epub-assets.js'], env);
