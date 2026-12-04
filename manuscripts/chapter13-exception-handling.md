@@ -509,7 +509,7 @@ public class RetryableOperation {
 失敗が一定の回数続いたら、しばらくは相手を呼ばずにすぐ例外を投げます。
 時間をおいてから試しに呼び直すこの設計を、サーキットブレーカーと呼びます<span class="footnote">名前は、電流が流れすぎると回路を切る電気のブレーカー（circuit breaker）に由来します。</span>。
 多数のサービスがネットワーク越しに呼び合うシステムで使われます。
-3つの状態（通常・遮断・試行）を切り替える実装の例は、付録Sで紹介しています。
+3つの状態（通常・遮断・試行）を切り替える実装の例は、付録S「並行処理とネットワークの発展的なパターン」で紹介しています<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/advanced-patterns/`</span>。
 
 ### 例外の集約と報告
 
@@ -535,7 +535,7 @@ public class ExceptionAggregator {
         private final List<Exception> exceptions;
         
         public AggregateException(List<Exception> exceptions) {
-            super(String.format("%d個の例外が発生しました",
+            super("%d個の例外が発生しました".formatted(
                     exceptions.size()));
             this.exceptions = new ArrayList<>(exceptions);
         }

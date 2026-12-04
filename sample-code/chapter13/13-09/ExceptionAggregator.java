@@ -17,7 +17,7 @@ public class ExceptionAggregator {
         private final List<Exception> exceptions;
         
         public AggregateException(List<Exception> exceptions) {
-            super(String.format("%d個の例外が発生しました",
+            super("%d個の例外が発生しました".formatted(
                     exceptions.size()));
             this.exceptions = new ArrayList<>(exceptions);
         }

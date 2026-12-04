@@ -138,7 +138,7 @@ public class Task {
      */
     @Deprecated(since = "2.0", forRemoval = true)
     public String getSummary() {
-        return String.format("Task[id=%d, title='%s']", id, title);
+        return "Task[id=%d, title='%s']".formatted(id, title);
     }
 ```
 
@@ -258,7 +258,7 @@ Mavenが必要なJARファイルをMaven Central Repositoryなどのリポジト
 Mavenを使うには、プロジェクトをMavenの形で作ります。
 IntelliJ IDEAでは、新しいプロジェクトを作るときにビルドシステムとして「Maven」を選ぶと、`pom.xml`とMavenの規約どおりのディレクトリ（ソースは`src/main/java`、テストは`src/test/java`）を持つプロジェクトができます。
 IntelliJ IDEAはMavenを内蔵しているので、IDEのなかで使うだけならMavenを別にインストールする必要はありません。
-コマンドラインで`mvn`コマンドを使うときは、付録Aの手順でMavenをインストールします<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/environment-setup/`</span>。
+コマンドラインで`mvn`コマンドを使うときは、付録A「開発環境の構築」の手順でMavenをインストールします<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/environment-setup/`</span>。
 コマンドラインでプロジェクトを作る方法は、本章の「実践的な開発フロー」で紹介します。
 
 #### `pom.xml`での依存関係の記述

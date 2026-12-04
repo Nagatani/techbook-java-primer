@@ -149,7 +149,7 @@ public class Task {
      */
     @Deprecated(since = "2.0", forRemoval = true)
     public String getSummary() {
-        return String.format("Task[id=%d, title='%s']", id, title);
+        return "Task[id=%d, title='%s']".formatted(id, title);
     }
     
     /**
@@ -159,9 +159,7 @@ public class Task {
      * @since 2.0
      */
     public String toDetailedString() {
-        return String.format(
-            "Task[id=%d, title='%s', priority=%s, completed=%s]",
-            id, title, priority, completed
-        );
+        return "Task[id=%d, title='%s', priority=%s, completed=%s]"
+                .formatted(id, title, priority, completed);
     }
 }
