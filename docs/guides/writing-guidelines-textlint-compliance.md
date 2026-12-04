@@ -105,7 +105,7 @@
 
 **OKパターン：**
 - ❌ 「コンパイル時に型チェックが行われる」
-- ✅ 「コンパイラが型をチェックする」
+- ✅ 「コンパイラーが型をチェックする」
 
 - ❌ 「処理が実行される」
 - ✅ 「処理を実行する」
@@ -277,4 +277,4 @@ npm run check:compliance # CLAUDE.mdの表記ルール（リストのコロン�
 `npm run check:style`が、`docs/guides/ai-style-rules.yml`のルールで見直す候補を一覧にします（情報のみで、失敗扱いにしません）。
 `-- --report`で`docs/analysis/ai-style-report.md`に書き出します。
 文脈上ふさわしいと判断した箇所は、ルールの`exceptions`に書いて対象から外します。
-著者の判断・経験が要る箇所は`docs/analysis/author-voice-points.md`に章ごとに挙げてあります。
+著者の経験が要る箇所は、体験談を作らず、一般論を削るか仮定の形にとどめます（著者に書いてもらう候補は`TODO.md`にあります）。
