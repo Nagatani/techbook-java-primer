@@ -10,6 +10,7 @@
  * - `npm run check:structure` が、原稿の見出し・GitHubのREADMEの見出し・本文の「付録X「題名」」・目次が
  *   この表と合っているかを検査し、相互参照ガイドをこの表の関連する章から作る。関連する章の本文には、
  *   その付録への案内（「付録X」の注釈など）が必要で、本文が案内している章は関連する章に入れる
+ * - 章で初めてその付録を案内する段落には「付録X「題名」」とURL（appendix/<slug>/）を置く（check:structure が検査する）
  *
  * 項目:
  *   slug       ディレクトリ名（appendix/<slug>/）と原稿のファイル名（manuscripts/appendix-<slug>.md）

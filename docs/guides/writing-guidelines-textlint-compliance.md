@@ -214,6 +214,12 @@ npm run check:compliance # CLAUDE.mdの表記ルール（リストのコロン�
 エラーが出た場合は、このガイドラインに従って修正を行います。
 `check:compliance`はpre-commitフックでも実行され、エラーがあるとコミットが止まります。
 
+### 10.1 実行結果の書き方（2026-12-04〜）
+
+- プログラムの出力は、「実行結果：」の行のあとに、言語を指定しないコードブロックで載せる（文の中に出力を書かない）
+- GUIのように文字を出力しないプログラムは、「実行結果：」を付けず、「このプログラムを実行すると、…が表示されます。」と普通の段落で説明する
+- `check:structure`が、「実行結果：」の次がコードブロックでない箇所を問題にする
+
 ## 11. 脚注（2026-11-12〜）
 
 本文の流れを止めずに補足したい内容は、脚注にします。
@@ -236,6 +242,11 @@ npm run check:compliance # CLAUDE.mdの表記ルール（リストのコロン�
     + 「GitHubの全文」「GitHubリポジトリの`sample-code/chapter11/`」のように場所だけを書いた箇所に、URLの全文を脚注で添える
     + サンプルコードX-Yの全文は`https://github.com/Nagatani/techbook-java-primer/tree/main/sample-code/chapterXX/XX-YY/`（ディレクトリ）、ファイルは`https://github.com/Nagatani/techbook-java-primer/blob/main/パス`
     + 本文にURLをすでに書いている箇所（章末の演習・よくあるエラーのリンクなど）は脚注にしない
+- 付録を案内する箇所（2026-12-04〜）
+    + その章で初めて付録を案内する段落（脚注を含む）には、「付録X「題名」」と書き、付録のURL（`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/<slug>/`）を置く。2回目からは「付録X」だけでよい
+    + 本文で案内するなら、文末の句点の前にURLだけの脚注を置く。脚注の中で案内するなら、その脚注の末尾に「付録Xは`URL`にあります。」と書く（脚注の中に脚注は置けない）
+    + 学習目標の節は数えない（本文の案内の予告なので）。「付録A〜W」のような範囲の書き方も数えない
+    + `check:structure`が検査し、pre-commitフックでコミットを止める
 - 用語の補足
     + 略語の正式名称、用語の由来、版（「Java 16から」など）、本文で触れていない例外的な条件
 - 余談

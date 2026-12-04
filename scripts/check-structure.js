@@ -45,6 +45,41 @@ function chapterNumbers(text) {
   return [...out];
 }
 
+/**
+ * 原稿を段落（空行・見出し・コードブロックで区切ったまとまり）に分け、付録ごとに最初に案内した段落を調べる。
+ * その段落に「付録X「題名」」とURL（appendix/<slug>/）の両方がなければ問題として返す
+ */
+function firstAppendixMentions(files) {
+  const out = [];
+  for (const file of files) {
+    const blocks = [];
+    let cur = null;
+    let fence = false;
+    let skip = false;
+    read(`manuscripts/${file}`).split('\n').forEach((line, i) => {
+      if (/^```/.test(line)) { fence = !fence; cur = null; return; }
+      if (fence) return;
+      if (/^#{1,2} /.test(line)) skip = /^## 本章の学習目標/.test(line);
+      if (line.trim() === '' || /^#/.test(line)) { cur = null; return; }
+      if (skip) return;
+      if (!cur) { cur = { line: i + 1, text: '' }; blocks.push(cur); }
+      cur.text += `${line}\n`;
+    });
+    for (const a of APPENDICES) {
+      const mention = new RegExp(`付録${a.letter}(?![A-Za-z〜～])`);
+      const b = blocks.find((bl) => mention.test(bl.text.replace(/付録[A-Z][〜～]付録?[A-Z]/g, '')));
+      if (!b) continue;
+      const titled = b.text.includes(`付録${a.letter}「${a.title}」`);
+      const url = b.text.includes(`appendix/${a.slug}/`);
+      if (!titled || !url) {
+        const need = [!titled && `「付録${a.letter}「${a.title}」」と書く`, !url && `URL（\`…/appendix/${a.slug}/\`）を脚注などで添える`].filter(Boolean).join('、');
+        out.push(`manuscripts/${file}:${b.line}: この章で初めて付録${a.letter}を案内する段落。${need}`);
+      }
+    }
+  }
+  return out;
+}
+
 /* ---------- 相互参照ガイドの生成 ---------- */
 
 function crossrefGuide() {
@@ -137,6 +172,11 @@ function check() {
     }
   }
 
+  // 章で初めて付録を案内する箇所: 「付録X「題名」」と書き、同じ段落（脚注を含む）にURL（appendix/<slug>/）を置く。
+  // 紙面の読者が、題名で内容を知り、URLでその付録へ辿れるようにする（2026-12-04〜）。2回目からは「付録X」だけでよい。
+  // 対象は各章と「はじめに」。学習目標の節（本文の案内の予告）と、範囲の書き方（付録A〜W）は数えない
+  problems.push(...firstAppendixMentions([...chs.map((c) => c.file), 'preface.md']));
+
   // 目次と付録一覧の表が、登録表の並びと合っている
   const toc = read('manuscripts/table-of-contents.md');
   const tocList = [...toc.matchAll(/\[付録([A-Z])　(.+?)\]\((appendix-[a-z0-9-]+\.md)\)/g)].map((m) => `${m[1]} ${m[2]} ${m[3]}`);
@@ -191,6 +231,39 @@ function check() {
   // 5. 相互参照ガイドが最新か
   if (read('manuscripts/cross-reference-guide.md') !== crossrefGuide()) {
     problems.push('manuscripts/cross-reference-guide.md: 章や付録の一覧と合っていない（node scripts/check-structure.js crossref で作り直す）');
+  }
+
+  // 章の終わり方（2026-12-04〜）: 次の章への案内は、章末演習の最後の「### 次のステップ」の1か所にまとめ、
+  // 「次の章では…」の文と「基礎課題が完了したら、次の章に進みましょう。」（第13章は「下巻に進みましょう。」）を置く。
+  // ほかの場所に「次の第N章では」や「第N章「…」に進みましょう」を書かない。最後の章には置かない
+  for (const c of chs) {
+    const text = read(`manuscripts/${c.file}`);
+    const last = c.n === chs[chs.length - 1].n;
+    const tail = text.slice(text.lastIndexOf('\n## ') + 1);
+    const step = tail.lastIndexOf('\n### 次のステップ\n');
+    if (!last) {
+      const after = step < 0 ? '' : tail.slice(step);
+      if (step < 0 || /\n### /.test(after.slice(1)) || !/基礎課題が完了したら、(次の章|下巻)に進みましょう。\n*$/.test(after)) {
+        problems.push(`${c.file}: 章の最後（章末演習の末尾）を「### 次のステップ」にし、次の章の案内と「基礎課題が完了したら、次の章に進みましょう。」で終える`);
+      }
+    }
+    text.split('\n').forEach((line, i) => {
+      if (/次の第\d+章/.test(line) || /第\d+章「[^」]+」に進みましょう/.test(line)) problems.push(`${c.file}:${i + 1}: 次の章への案内は「### 次のステップ」にまとめ、章の番号を書かずに「次の章」と書く`);
+    });
+  }
+
+  // 実行結果の書き方: 「実行結果：」の行の次（空行を除く）は、言語を指定しないコードブロックにする（2026-12-04〜）。
+  // GUIのように文字を出力しないプログラムは、「実行結果：」を付けずに「このプログラムを実行すると…」と文で説明する
+  for (const f of fs.readdirSync(MS).filter((n) => n.endsWith('.md'))) {
+    const lines = read(`manuscripts/${f}`).split('\n');
+    let fence = false;
+    lines.forEach((line, i) => {
+      if (/^```/.test(line)) { fence = !fence; return; }
+      if (fence || !/^実行結果[：:]\s*$/.test(line)) return;
+      let j = i + 1;
+      while (j < lines.length && lines[j].trim() === '') j++;
+      if (!/^```/.test(lines[j] || '')) problems.push(`manuscripts/${f}:${i + 1}: 「実行結果：」の次はコードブロックにする（文字を出力しないGUIなどは「実行結果：」を付けずに文で説明する）`);
+    });
   }
 
   // 6. 絵文字を使わない（本文・付録・演習・サンプルコード）。✓✗★☆や⌘などの記号は使ってよい
