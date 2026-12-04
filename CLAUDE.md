@@ -190,7 +190,7 @@ The book follows a spiral curriculum model where concepts are introduced at basi
   - これらは本をビルドするための開発用ツールの依存で、本と一緒に配布するものではない
   - `@vivliostyle/cli`は`puppeteer-core`を版まで固定しているので、`overrides`で同じメジャー版の新しい版に上げている（2026-11-30、25.10.0→25.16.0。zodとchromium-bidiの脆弱性（high）のため）。`@vivliostyle/cli`を更新したら、固定の版が追いついていれば`overrides`から外す
   - `@vivliostyle/cli`は`fast-xml-parser`も版まで固定しているので、`overrides`で5.12.0→5.12.1に上げている（2026-12-03、moderateの脆弱性のため。外す条件は`puppeteer-core`と同じ）
-  - 2026-12-03時点で上位の更新を待っているもの: tar（@vivliostyle/cliの依存のgiget-core・arborist。修正版は8系だけで上位は7系を使う。high）、minimatch・glob（textlint、archiver、@vivliostyle/cliの依存の@npmcli。highを含む）、uuid（press-ready）、i18next（@vivliostyle/viewerのi18next-ko）、katex・mermaid（mermaid-cliのv12が必要。v11固定のため上げない）。tar以外はmoderate以下か開発時だけ動く経路
+  - 2026-12-04時点で上位の更新を待っているもの: tar（@vivliostyle/cliの依存のgiget-core・arborist（pacote）。修正版は8系だけで上位は7系を使う。8系はストリームとコールバックをやめた新しいAPIで、`overrides`で上げると上位が動かない。high）、minimatch・glob（textlint、archiver、@vivliostyle/cliの依存の@npmcli。highを含む）、uuid（press-ready）、i18next（@vivliostyle/viewerのi18next-ko）、katex・mermaid（mermaid-cliのv12が必要。v11固定のため上げない）。tar以外はmoderate以下か開発時だけ動く経路
   - subset-fontは版まで固定している（図に埋め込む書体の切り出し結果を変えないため）。上げるときは図を変換し直して見比べる
   - 2026-12-03にtextlint 15→16、js-yaml 4→5、glob 14→15へ上げた。js-yaml 5は日付を`Date`にせず文字列のまま読み、空の文書で`load`が例外を投げる（スクリプトは`loadAll(...)[0]`で読む）。全YAMLを4と5で読み比べ、スクリプトが使う読み方では結果が同じことを確かめた
   - 依存の更新でVivliostyleが使うChromeの版が変わると、和欧間のアキや脚注の折り返しがわずかに変わる（2026-11-30、Chrome 155→158。ページ数と目次のページ番号は同じだった）。PDFの文字の取り出しの結果も変わるので、更新の前後は画像で比べる
