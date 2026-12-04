@@ -3,14 +3,14 @@
     "dir": "14-01",
     "main": "ScannerExample",
     "excerpt": [
-      { "file": "ScannerExample.java", "from": 7, "to": 31 }
+      { "file": "ScannerExample.java", "from": 7, "to": 44 }
     ]
   },
   "14-2": {
     "dir": "14-02",
     "main": "TextFileReaderExample",
     "excerpt": [
-      { "file": "TextFileReaderExample.java", "from": 8, "to": 9 },
+      { "file": "TextFileReaderExample.java", "from": 8, "to": 10 },
       { "file": "TextFileReaderExample.java", "from": 14, "to": 36 }
     ]
   },

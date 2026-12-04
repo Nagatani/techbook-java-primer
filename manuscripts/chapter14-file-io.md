@@ -84,7 +84,7 @@ IntelliJ IDEAから実行すると、既定ではプロジェクトのフォル�
 
 次のプログラムは、実行したディレクトリにある`data.txt`を読み込みます。`data.txt`は、GitHubリポジトリの全文と同じディレクトリに用意しています<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/sample-code/chapter14/14-01/`</span>。
 
-<span class="listing-number">**サンプルコード14-1**　ScannerExample.java（7〜31行目）</span>
+<span class="listing-number">**サンプルコード14-1**　ScannerExample.java（7〜44行目）</span>
 
 ```java
 public class ScannerExample {
@@ -112,6 +112,19 @@ public class ScannerExample {
                 IO.println(scanner.next());
             }
         }
+        
+        // 3. 型を指定した読み込み
+        String numbers = "100 3.14 true";
+        try (Scanner scanner = new Scanner(numbers)) {
+            IO.println("\n--- 型を指定した読み込み ---");
+            int intValue = scanner.nextInt();
+            double doubleValue = scanner.nextDouble();
+            boolean boolValue = scanner.nextBoolean();
+            IO.println("整数: %d, 小数: %.2f, 真偽値: %b".formatted(
+                            intValue, doubleValue, boolValue));
+        }
+    }
+}
 ```
 
 実行結果：
@@ -136,11 +149,15 @@ apple banana cherry
 整数: 100, 小数: 3.14, 真偽値: true
 ```
 
-<span class="listing-number">**サンプルコード14-2**　TextFileReaderExample.java（8〜9、14〜36行目）</span>
+次のサンプルは、`sample.txt`を、`BufferedReader`で1行ずつ読む方法と、`Files.readAllLines`でまとめて読む方法の2通りで読み込みます。
+読み込む`sample.txt`には、紙面で省いた行で、あらかじめ「Line 1」と「Line 2」の2行を書き込んでいます。
+
+<span class="listing-number">**サンプルコード14-2**　TextFileReaderExample.java（8〜10、14〜36行目）</span>
 
 ```java
 public class TextFileReaderExample {
     public static void main(String[] args) {
+        Path filePath = Path.of("sample.txt");
         // ...
         // 方法1: 1行ずつ読み込む (大きなファイルに最適)
         IO.println("--- 1行ずつ読み込み ---");

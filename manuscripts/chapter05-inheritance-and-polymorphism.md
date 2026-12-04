@@ -256,7 +256,7 @@ public class Main {
 
 #### 実践例：`attack`メソッドのオーバーライド
 
-<span class="listing-number">**サンプルコード5-4**　Character.java、Wizard.java（1〜15行目）、Knight.java、CharacterOverrideTest.java（1〜2、9〜11、23〜28行目）</span>
+<span class="listing-number">**サンプルコード5-4**　Character.java、Wizard.java（1〜15行目）、Knight.java、CharacterOverrideTest.java（1〜11、23〜28行目）</span>
 
 ```java
 // 親クラス
@@ -306,7 +306,12 @@ public class Knight extends Character {
 
 public class CharacterOverrideTest {
     public static void main(String[] args) {
-        // ...
+        // 通常のキャラクター
+        Character normalChar = new Character("戦士", 100);
+        normalChar.attack();
+        
+        IO.println();
+        
         Wizard wizard = new Wizard("魔法使い", 70, 10);
         wizard.attack();  // オーバーライドされたメソッド
         wizard.castSpell();
@@ -527,7 +532,7 @@ guest_session123 には DELETE 権限がありません
 
 #### After：ポリモーフィズムを使った場合
 
-<span class="listing-number">**サンプルコード5-9**　User.java（2、16〜19行目）、UserSystemAfter.java（1〜19、28〜45行目）</span>
+<span class="listing-number">**サンプルコード5-9**　User.java（2、16〜19行目）、UserSystemAfter.java（1〜45行目）</span>
 
 ```java
 public class User {
@@ -556,7 +561,14 @@ public class UserSystemAfter {
             // 実際の型に応じた処理が自動的に呼ばれる
             user.processRequest("READ");
         }
-        // ...
+        
+        IO.println();
+        IO.println("=== DELETE権限のチェック ===");
+        checkAccessPermission(users, "DELETE");
+        
+        IO.println();
+        IO.println("=== 通知の送信 ===");
+        sendNotification(users, "システムメンテナンスのお知らせ");
     }
     
     // アクセス権限チェックも拡張性が高い
@@ -576,6 +588,9 @@ public class UserSystemAfter {
         return hasPermission;
     }
 ```
+
+通知を送る`sendNotification`メソッドは、紙面では省いています。
+`RegularUser`（読み取りと書き込みを許す）と`AdminUser`（すべてを許す）による`hasPermission`のオーバーライドも省きました<span class="footnote">全文は`https://github.com/Nagatani/techbook-java-primer/tree/main/sample-code/chapter05/05-09/`にあります。</span>。
 
 実行結果：
 
@@ -1078,7 +1093,7 @@ s1.equals(s3): false
 #### ステップ1：重複コードを見つける
 
 次の`WordDocument`と`PDFDocument`は、別々に作られたクラスです。
-`PDFDocument`は、ページ数（`pageCount`）と`generatePDF()`を除くと、`WordDocument`とまったく同じフィールドとメソッドを持っています（`// ...`で省いた`open()`・`save()`・`close()`も1行も違いません）。
+`PDFDocument`は、ページ数（`pageCount`）と`generatePDF()`を除くと、`WordDocument`とまったく同じフィールドとメソッドを持っています（紙面で省いた`open()`・`save()`・`close()`も1行も違いません）。
 
 <span class="listing-number">**サンプルコード5-17**　WordDocument.java、PDFDocument.java（1〜5、27〜30行目）</span>
 

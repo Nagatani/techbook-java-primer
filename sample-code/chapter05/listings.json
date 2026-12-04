@@ -35,8 +35,7 @@
       { "file": "Character.java", "from": 1, "to": 14 },
       { "file": "Wizard.java", "from": 1, "to": 15 },
       { "file": "Knight.java", "from": 1, "to": 13 },
-      { "file": "CharacterOverrideTest.java", "from": 1, "to": 2 },
-      { "file": "CharacterOverrideTest.java", "from": 9, "to": 11 },
+      { "file": "CharacterOverrideTest.java", "from": 1, "to": 11 },
       { "file": "CharacterOverrideTest.java", "from": 23, "to": 28 }
     ]
   },
@@ -68,8 +67,7 @@
     "excerpt": [
       { "file": "User.java", "from": 2, "to": 2 },
       { "file": "User.java", "from": 16, "to": 19 },
-      { "file": "UserSystemAfter.java", "from": 1, "to": 19 },
-      { "file": "UserSystemAfter.java", "from": 28, "to": 45 }
+      { "file": "UserSystemAfter.java", "from": 1, "to": 45 }
     ]
   },
   "5-10": {
