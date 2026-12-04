@@ -289,7 +289,7 @@ class UnsafeCounter {
 }
 ```
 
-①の`count++`は1行で書けますが、CPUが実行するときには次の3つの操作に分かれます<span class="footnote">3つに分かれるのはバイトコードの段階での説明です。JITコンパイラーが1つの命令にまとめることもありますが、ほかのコアから割り込まれうるので、アトミックでないことは変わりません（付録R「Javaメモリモデル」で観察します）。</span>。
+①の`count++`は1行で書けますが、CPUが実行するときには次の3つの操作に分かれます<span class="footnote">3つに分かれるのはバイトコードの段階での説明です。JITコンパイラーが1つの命令にまとめることもありますが、ほかのコアから割り込まれうるので、アトミックでないことは変わりません（付録R「Javaメモリモデル」で観察します）。付録Rは`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/java-memory-model/`にあります。</span>。
 
 1. メモリからcountの現在値を読み込む
 2. レジスターで値を1増やす
@@ -341,7 +341,7 @@ class SynchronizedCounter {
 
 `synchronized`はメソッドに1語付けるだけで排他制御ができますが、気をつける点が2つあります。
 ロックの範囲が広すぎるとパフォーマンスの低下を招きます。
-また、複数のロックが絡み合うとデッドロック（スレッドがお互いを待ち続けて処理が進まなくなる状態）を引き起こす危険性もあります<span class="footnote">デッドロックが起きる条件と、競合状態・相互排除の理論は、付録F「ソフトウェア工学の理論的基盤」で扱います。</span>。
+また、複数のロックが絡み合うとデッドロック（スレッドがお互いを待ち続けて処理が進まなくなる状態）を引き起こす危険性もあります<span class="footnote">デッドロックが起きる条件と、競合状態・相互排除の理論は、付録F「ソフトウェア工学の理論的基盤」で扱います。付録Fは`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/theoretical-foundations/`にあります。</span>。
 
 <div class="figure">
 

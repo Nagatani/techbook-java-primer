@@ -695,7 +695,7 @@ for (Map.Entry<String, String> entry : map.entrySet()) {
 ### イテレーターの基本
 
 イテレーター（Iterator）は、コレクションの要素を順次アクセスするための統一されたインターフェイスです。
-第8章で案内した付録Cの、匿名クラスで作るイテレーターと同じ考え方のものが、標準の`Iterator`です。
+第8章で案内した付録C「オブジェクト指向と言語機能の発展的な内容」の、匿名クラスで作るイテレーターと同じ考え方のものが、標準の`Iterator`です<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 for-each文も内部ではイテレーターを使っています。
 走査中に要素を削除するときは、イテレーターを直接使います。
 

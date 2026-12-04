@@ -392,7 +392,7 @@ class ProductTest {
 この誤りは代入した行では見つからず、あとで平均年齢を計算したときや画面に表示したときに初めて表に出るので、どこで-1が入ったのかを探すことになります。
 setterのなかで値を確かめれば、誤った値を渡したその行で例外が起き、原因の箇所がすぐにわかります。
 このようにsetterで守る条件を、オブジェクトの不変条件（invariant）と呼びます。
-不変条件とは、「残高は0以上」のように、オブジェクトが生成から破棄までつねに満たすべき条件です（第6章の「不変（イミュータブル）」とは別の意味です）<span class="footnote">事前条件・事後条件を含めた不変条件の考え方の背景は付録F「ソフトウェア工学の理論的基盤」で扱います。</span>。
+不変条件とは、「残高は0以上」のように、オブジェクトが生成から破棄までつねに満たすべき条件です（第6章の「不変（イミュータブル）」とは別の意味です）<span class="footnote">事前条件・事後条件を含めた不変条件の考え方の背景は付録F「ソフトウェア工学の理論的基盤」で扱います。付録Fは`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/theoretical-foundations/`にあります。</span>。
 次の例では、年齢と給与の範囲をsetterで確かめます。
 
 <span class="listing-number">**サンプルコード4-8**　Employee.java</span>
@@ -717,7 +717,7 @@ BankAccountV3では、口座番号のフィールドにfinalを付けたので�
 もっとも基本的な原則は単一責任の原則です。
 1つのクラスは1つの明確な責任だけを持つようにします。
 変更の理由が1つに限られるので、クラスを理解しやすく、保守しやすくなります。
-単一責任の原則は、SOLID原則<span class="footnote">単一責任（Single Responsibility）、開放閉鎖（Open-Closed）、リスコフ置換（Liskov Substitution）、インターフェイス分離（Interface Segregation）、依存関係逆転（Dependency Inversion）の5つの頭文字を並べた名前です。ロバート・C・マーチンがまとめた原則で、SOLIDという呼び名はマイケル・フェザーズが付けました。5つの原則を標準ライブラリの実例で確かめる例は、付録E「ソフトウェア設計原則」にあります。</span>と呼ばれるオブジェクト指向設計の5つの原則の1つです。
+単一責任の原則は、SOLID原則<span class="footnote">単一責任（Single Responsibility）、開放閉鎖（Open-Closed）、リスコフ置換（Liskov Substitution）、インターフェイス分離（Interface Segregation）、依存関係逆転（Dependency Inversion）の5つの頭文字を並べた名前です。ロバート・C・マーチンがまとめた原則で、SOLIDという呼び名はマイケル・フェザーズが付けました。5つの原則を標準ライブラリの実例で確かめる例は、付録E「ソフトウェア設計原則」にあります。付録Eは`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/software-design-principles/`にあります。</span>と呼ばれるオブジェクト指向設計の5つの原則の1つです。
 
 次に重要なのはデータの隠蔽です。
 クラスの内部状態をprivateで保護し、必要な操作だけをpublicメソッドとして公開します。

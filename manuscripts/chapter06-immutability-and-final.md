@@ -275,7 +275,7 @@ public class AuthenticationService {
 
 `authenticate()`は、入力を確かめてから実際の認証を行うという手順を決めているメソッドです。
 `final`を付けたので、サブクラスは`doAuthenticate()`で認証の方法を変えられますが、入力の確認を飛ばすように`authenticate()`を書き換えることはできません。
-第5章で紹介したテンプレートメソッドパターン（例は付録C）で、処理の流れを決めるメソッドに`final`を付けるのと同じ形です。
+第5章で紹介したテンプレートメソッドパターン（例は付録C「オブジェクト指向と言語機能の発展的な内容」）で、処理の流れを決めるメソッドに`final`を付けるのと同じ形です<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/language-advanced/`</span>。
 
 メソッドに`final`を付けるのは、このように処理の順序や確認の手順をサブクラスに崩されたくないときです。
 すべてのメソッドに付けると、サブクラスで振る舞いを変える余地がなくなるので、守りたい手順を決めるメソッドに絞って付けます。
@@ -288,7 +288,7 @@ public class AuthenticationService {
 `class MyString extends String { }`と書いて継承しようとしても、コンパイルエラーになります。
 
 サンプルコード6-3の`ImmutablePoint`も、`public final class ImmutablePoint`と宣言しました。
-`class ColoredPoint extends ImmutablePoint { }`のように継承しようとすると、コンパイラーは次のエラーを報告します<span class="footnote">javacのメッセージは環境の言語設定で変わります。英語の環境では`error: cannot inherit from final ImmutablePoint`と表示されます。付録Pは英語の表示で載せています。</span>。
+`class ColoredPoint extends ImmutablePoint { }`のように継承しようとすると、コンパイラーは次のエラーを報告します<span class="footnote">javacのメッセージは環境の言語設定で変わります。英語の環境では`error: cannot inherit from final ImmutablePoint`と表示されます。付録P「Javaのよくあるエラーと対処法」は英語の表示で載せています。付録Pは`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/common-errors/`にあります。</span>。
 
 ```
 ColoredPoint.java:1: エラー: final ImmutablePointからは継承できません
@@ -546,7 +546,7 @@ public class ViewVsCopy {
 
 ### ビルダーパターンによる不変オブジェクトの構築
 
-複雑な不変オブジェクトを構築する際、コンストラクターの引数が多くなりすぎる問題があります。ビルダーパターンはこの問題を解決します<span class="footnote">ビルダーパターンは、1994年の書籍『オブジェクト指向における再利用のためのデザインパターン』（いわゆるGoF本）が挙げた23のパターンの1つです。本章の形は、ジョシュア・ブロックの『Effective Java』が紹介して広まった変形です。JDKのなかのビルダー（`Locale.Builder`など）は、付録E「ソフトウェア設計原則」で紹介しています。</span>。
+複雑な不変オブジェクトを構築する際、コンストラクターの引数が多くなりすぎる問題があります。ビルダーパターンはこの問題を解決します<span class="footnote">ビルダーパターンは、1994年の書籍『オブジェクト指向における再利用のためのデザインパターン』（いわゆるGoF本）が挙げた23のパターンの1つです。本章の形は、ジョシュア・ブロックの『Effective Java』が紹介して広まった変形です。JDKのなかのビルダー（`Locale.Builder`など）は、付録E「ソフトウェア設計原則」で紹介しています。付録Eは`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/software-design-principles/`にあります。</span>。
 
 次のサンプルでは、`Book`クラスの内側に`static class Builder`というクラスを宣言しています。
 クラスの内側に`static`を付けて宣言するクラス（静的ネストクラス）は、第8章で学びます。

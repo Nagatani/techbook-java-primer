@@ -213,7 +213,7 @@ public class SortableTableExample {
 選択肢から選ばせる列には`new DefaultCellEditor(new JComboBox<>(選択肢))`を、`TableColumn`の`setCellEditor`で設定します。
 列の型が`Boolean`なら、`getColumnClass`で`Boolean.class`を返すだけで、チェックボックスで編集できます。
 色を選ぶダイアログのように、標準にない部品で編集する場合は、`AbstractCellEditor`を継承し`TableCellEditor`を実装したクラスを作ります。
-3種類のエディターを組み合わせた例は、付録T「Swingの発展的な機能」で紹介しています。
+3種類のエディターを組み合わせた例は、付録T「Swingの発展的な機能」で紹介しています<span class="footnote">`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/swing-advanced/`</span>。
 
 ## JTreeの実装
 

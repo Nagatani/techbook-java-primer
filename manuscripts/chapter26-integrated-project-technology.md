@@ -421,7 +421,7 @@ public class StudentCsvReader {
 BOMを取り除かずに読むと、最初の列の見出しが「学生ID」ではなく、BOMの付いた別の文字列になります。
 その結果、`row.get("学生ID")`が「列がありません」という例外を投げました。
 そこで、commons-ioの`BOMInputStream`を使ってBOMを取り除いています。
-commons-ioはCommons CSVが依存しているライブラリなので、依存は増えません<span class="footnote">commons-ioのほかの使い方（`FileUtils`によるファイルの読み書きなど）は、付録W「外部ライブラリの使用例」で紹介しています。</span>。
+commons-ioはCommons CSVが依存しているライブラリなので、依存は増えません<span class="footnote">commons-ioのほかの使い方（`FileUtils`によるファイルの読み書きなど）は、付録W「外部ライブラリの使用例」で紹介しています。付録Wは`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/library-examples/`にあります。</span>。
 
 このように、ドキュメントを読むだけではわからない振る舞いが、試作で見つかります。
 試作は、自分の要求に合うかを確かめる、もっとも確実な方法です。
@@ -503,7 +503,7 @@ Swingで学んだこれらの考え方は、JavaFXやWebの画面でも変わり
 改善版では、第21章で学んだJUnitでテストを書き、結果を自動で判定します。
 
 テストの道具には、JUnitのほかに、モックを作るMockito（第21章）や、検証の書き方を読みやすくするAssertJなどがあります。
-学生管理システムでは、次の理由でJUnitだけを使うことにしました<span class="footnote">テストをどの粒度で組み合わせるか（テストピラミッド）と、データベースを使う統合テストは、付録U「テスト戦略」で扱います。</span>。
+学生管理システムでは、次の理由でJUnitだけを使うことにしました<span class="footnote">テストをどの粒度で組み合わせるか（テストピラミッド）と、データベースを使う統合テストは、付録U「テスト戦略」で扱います。付録Uは`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/testing-strategies/`にあります。</span>。
 
 - 検証は、JUnitの`assertEquals`と`assertThrows`で足りる
 - リポジトリには、第25章で作ったメモリ上の実装がある。Mockitoでモックを作らなくても、本物と同じように振る舞う代わりの実装として使える

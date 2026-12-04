@@ -744,7 +744,7 @@ C言語で配列の範囲外にアクセスすると、セグメンテーショ�
 Javaでは、範囲外へのアクセスを実行時に検査し、`ArrayIndexOutOfBoundsException`という例外として検出します。
 メモリを壊したままプログラムが動き続けることはなく、例外として安全に処理できます。
 
-配列のメモリの確保と解放はJVMが自動的に行います<span class="footnote">配列などのオブジェクトを置くヒープと、不要になった領域を回収するGCのしくみは、付録B「JVMアーキテクチャとバイトコード」で観察しています。</span>。
+配列のメモリの確保と解放はJVMが自動的に行います<span class="footnote">配列などのオブジェクトを置くヒープと、不要になった領域を回収するGCのしくみは、付録B「JVMアーキテクチャとバイトコード」で観察しています。付録Bは`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/jvm-architecture/`にあります。</span>。
 そのため、`free`の呼び忘れによるメモリリークや、解放済みの領域を指すダングリングポインターの心配はありません。
 
 また、Javaの配列の要素は必ずデフォルト値で初期化されます。
@@ -1262,7 +1262,7 @@ Javaでは、`IO.readln`で1行を文字列として読み、`Integer.parseInt`�
 
 ### 入力した文字列の変換
 
-`IO.readln`の戻り値はつねにString型です<span class="footnote">キーボードから読んだ文字列を数値に変える例は、付録A「開発環境の構築」の「標準入力の扱い方」にもあり、コマンドラインで動かしながら確かめられます。</span>。
+`IO.readln`の戻り値はつねにString型です<span class="footnote">キーボードから読んだ文字列を数値に変える例は、付録A「開発環境の構築」の「標準入力の扱い方」にもあり、コマンドラインで動かしながら確かめられます。付録Aは`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/environment-setup/`にあります。</span>。
 数値や真偽値として使うときは、型ごとの変換メソッドで変換します。
 
 <span class="listing-number">**サンプルコード2-38**</span>
@@ -1402,7 +1402,7 @@ public class ImportExample {
 ## よくあるエラーと対処法
 
 基本文法を学び始めると、コンパイルエラーに出会う機会が増えます。
-コンパイラーは誤りを見つけた行番号と内容を表示するので<span class="footnote">javacのメッセージは環境の言語設定で変わります。本書は日本語の環境での表示を載せています。英語の環境では、次に挙げる「';'がありません」は`error: ';' expected`、「シンボルを見つけられません」は`error: cannot find symbol`と表示されます。付録Pは英語の表示で載せています。</span>、表示された行とその直前の行を確認するのが近道です。
+コンパイラーは誤りを見つけた行番号と内容を表示するので<span class="footnote">javacのメッセージは環境の言語設定で変わります。本書は日本語の環境での表示を載せています。英語の環境では、次に挙げる「';'がありません」は`error: ';' expected`、「シンボルを見つけられません」は`error: cannot find symbol`と表示されます。付録P「Javaのよくあるエラーと対処法」は英語の表示で載せています。付録Pは`https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/common-errors/`にあります。</span>、表示された行とその直前の行を確認するのが近道です。
 とくに多いのは次の2つです。
 
 - セミコロン忘れ
