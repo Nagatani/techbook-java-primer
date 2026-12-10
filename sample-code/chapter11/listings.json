@@ -1,0 +1,82 @@
+{
+  "11-1": {
+    "dir": "11-01",
+    "main": "LambdaIntroExample",
+    "excerpt": [
+      { "file": "LambdaIntroExample.java", "from": 1, "to": 18 }
+    ]
+  },
+  "11-4": {
+    "dir": "11-04",
+    "main": "FunctionalInterfaceExample",
+    "excerpt": [
+      { "file": "FunctionalInterfaceExample.java", "from": 1, "to": 15 }
+    ]
+  },
+  "11-5": {
+    "dir": "11-05",
+    "main": "ComparatorLambdaExample",
+    "excerpt": [
+      { "file": "ComparatorLambdaExample.java", "from": 7, "to": 37 }
+    ]
+  },
+  "11-6": {
+    "dir": "11-06",
+    "main": "MultiConditionSortExample",
+    "excerpt": [
+      { "file": "MultiConditionSortExample.java", "from": 7, "to": 52 }
+    ]
+  },
+  "11-7": {
+    "dir": "11-07",
+    "main": "StandardFunctionalInterfaces",
+    "excerpt": [
+      { "file": "StandardFunctionalInterfaces.java", "from": 1, "to": 34 }
+    ]
+  },
+  "11-8": {
+    "dir": "11-08",
+    "main": "FunctionComposition",
+    "excerpt": [
+      { "file": "FunctionComposition.java", "from": 5, "to": 39 }
+    ]
+  },
+  "11-9": {
+    "dir": "11-09",
+    "main": "MethodReferenceExample",
+    "excerpt": [
+      { "file": "MethodReferenceExample.java", "from": 1, "to": 41 }
+    ]
+  },
+  "11-10": {
+    "dir": "11-10",
+    "main": "LambdaVsMethodReference",
+    "excerpt": [
+      { "file": "LambdaVsMethodReference.java", "from": 1, "to": 32 }
+    ]
+  },
+  "11-11": {
+    "dir": "11-11",
+    "main": "RunnableLambdaExample",
+    "excerpt": [
+      { "file": "RunnableLambdaExample.java", "from": 1, "to": 9 },
+      { "file": "RunnableLambdaExample.java", "from": 15, "to": 22 },
+      { "file": "RunnableLambdaExample.java", "from": 28, "to": 48 }
+    ]
+  },
+  "11-12": {
+    "dir": "11-12",
+    "main": "ExecutorLambdaExample",
+    "excerpt": [
+      { "file": "ExecutorLambdaExample.java", "from": 4, "to": 47 }
+    ]
+  },
+  "11-13": {
+    "dir": "11-13",
+    "main": "ValidationFramework",
+    "excerpt": [
+      { "file": "ValidationFramework.java", "from": 6, "to": 26 },
+      { "file": "ValidationFramework.java", "from": 40, "to": 79 }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "23-1": {
+    "dir": "23-01",
+    "main": "SimpleApp",
+    "excerpt": [
+      { "file": "SimpleApp.java", "from": 1, "to": 14 }
+    ]
+  },
+  "23-3": {
+    "dir": "23-03",
+    "main": "TodoApp",
+    "excerpt": [
+      { "file": "TodoApp.java", "from": 4, "to": 13 },
+      { "file": "TodoApp.java", "from": 21, "to": 22 },
+      { "file": "TodoApp.java", "from": 27, "to": 32 },
+      { "file": "TodoInputPanel.java", "from": 4, "to": 20 }
+    ]
+  },
+  "23-5": {
+    "dir": "23-05",
+    "main": "ResourceApp",
+    "excerpt": [
+      { "file": "ResourceApp.java", "from": 4, "to": 22 }
+    ]
+  }
+}

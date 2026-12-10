@@ -1,0 +1,9 @@
+# Dependabotの設定（公開リポジトリ）
+# このリポジトリのワークフローは、サポートサイト（site/）の公開だけ
+version: 2
+updates:
+  # GitHub Actionsのアクションの版
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"

@@ -1,0 +1,22 @@
+name: 質問・要望
+description: 本文の説明がわかりにくい、この内容も扱ってほしい、など
+title: "[質問] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        大学などで出された課題の解答そのものと、本書の内容から離れた個別のプログラムの相談にはお答えできません。
+        Issueはだれでも読めます。氏名・学籍番号などの個人情報は書かないでください。
+  - type: input
+    id: location
+    attributes:
+      label: 関係する場所（あれば）
+      placeholder: 例）第11章「メソッド参照」の節、exercises/chapter11/advanced/
+  - type: textarea
+    id: body
+    attributes:
+      label: 内容
+      description: 質問なら、どこまでわかっていて、どこからわからないかを書いてください
+    validations:
+      required: true

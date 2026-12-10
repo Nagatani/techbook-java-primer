@@ -1,0 +1,12 @@
+# コンパイル・ビルドの結果
+out/
+target/
+build/
+.gradle/
+*.class
+
+# エディター・OS
+.idea/
+.vscode/
+*.iml
+.DS_Store

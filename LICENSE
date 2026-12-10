@@ -1,0 +1,24 @@
+本リポジトリのライセンス
+
+Copyright (c) 2025-2026 Hidehiro Nagatani
+
+1. サンプルコード（MIT License）
+
+   sample-code/・appendix/・exercises/ にあるソースコード（.java などのプログラム）と、
+   そのビルドの設定ファイル（pom.xml、build.gradle など）は、MITライセンスで公開します。
+   条文は LICENSE-CODE を参照してください。商用・非商用を問わず、自由に利用・改変・
+   再配布できます。
+
+2. 文書（All Rights Reserved）
+
+   sample-code/・appendix/・exercises/ にある解説文書（README.md などMarkdownの文書）と、
+   site/ にある書籍のサポートサイトの文章は、著作権法により保護されています。
+   著者の許諾なく、複製・転載・再配布・改変して公開することを禁じます。
+   個人の学習のために閲覧・印刷することは自由です。
+
+   書籍『大学2年生のための実践的プログラミング入門 オブジェクト指向言語 Java』の
+   本文・図・表紙は、このリポジトリに含めていません。
+
+3. 上記以外
+
+   どちらに当たるかわからないファイルは、著者へお問い合わせください（GitHubのIssue）。

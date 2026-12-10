@@ -1,0 +1,36 @@
+{
+  "22-2": {
+    "dir": "22-02",
+    "main": null,
+    "excerpt": [
+      { "file": "Task.java", "from": 1, "to": 20 },
+      { "file": "Task.java", "from": 58, "to": 66 },
+      { "file": "Task.java", "from": 144, "to": 153 }
+    ]
+  },
+  "22-4": {
+    "dir": "22-04",
+    "main": "GsonAdvancedExample",
+    "excerpt": [
+      { "file": "TodoItem.java", "from": 9, "to": 19 },
+      { "file": "GsonAdvancedExample.java", "from": 8, "to": 18 },
+      { "file": "GsonAdvancedExample.java", "from": 30, "to": 43 }
+    ],
+    "libs": [
+      "com.google.code.gson:gson:2.15.0"
+    ]
+  },
+  "22-5": {
+    "dir": "22-05",
+    "main": "JacksonExample",
+    "excerpt": [
+      { "file": "TodoItem.java", "from": 5, "to": 32 },
+      { "file": "JacksonExample.java", "from": 5, "to": 26 }
+    ],
+    "libs": [
+      "com.fasterxml.jackson.core:jackson-databind:2.23.0",
+      "com.fasterxml.jackson.core:jackson-core:2.23.0",
+      "com.fasterxml.jackson.core:jackson-annotations:2.23"
+    ]
+  }
+}

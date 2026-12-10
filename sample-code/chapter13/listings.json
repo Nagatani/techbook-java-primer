@@ -1,0 +1,100 @@
+{
+  "13-1": {
+    "dir": "13-01",
+    "main": "TryCatchSample",
+    "excerpt": [
+      { "file": "TryCatchSample.java", "from": 1, "to": 16 }
+    ]
+  },
+  "13-3": {
+    "dir": "13-03",
+    "main": "TryWithResourcesDemo",
+    "excerpt": [
+      { "file": "TryWithResourcesSample.java", "from": 1, "to": 16 }
+    ]
+  },
+  "13-4": {
+    "dir": "13-04",
+    "main": "ThrowsExample",
+    "excerpt": [
+      { "file": "ThrowsExample.java", "from": 1, "to": 17 }
+    ]
+  },
+  "13-6": {
+    "dir": "13-06",
+    "main": "BankAccountDemo",
+    "excerpt": [
+      { "file": "BankAccount.java", "from": 1, "to": 17 }
+    ]
+  },
+  "13-7": {
+    "dir": "13-07",
+    "main": null,
+    "excerpt": [
+      { "file": "UserService.java", "from": 1, "to": 19 }
+    ]
+  },
+  "13-8": {
+    "dir": "13-08",
+    "main": "RetryableOperation",
+    "excerpt": [
+      { "file": "RetryableOperation.java", "from": 4, "to": 22 },
+      { "file": "RetryableOperation.java", "from": 31, "to": 36 }
+    ]
+  },
+  "13-9": {
+    "dir": "13-09",
+    "main": null,
+    "excerpt": [
+      { "file": "ExceptionAggregator.java", "from": 3, "to": 27 },
+      { "file": "ExceptionAggregator.java", "from": 38, "to": 54 }
+    ]
+  },
+  "13-10": {
+    "dir": "13-10",
+    "main": null,
+    "excerpt": [
+      { "file": "MultiResourceExample.java", "from": 4, "to": 19 }
+    ]
+  },
+  "13-11": {
+    "dir": "13-11",
+    "main": "ResourcePoolDemo",
+    "excerpt": [
+      { "file": "ResourcePool.java", "from": 3, "to": 7 },
+      { "file": "ResourcePool.java", "from": 15, "to": 44 },
+      { "file": "ResourcePoolDemo.java", "from": 1, "to": 12 }
+    ]
+  },
+  "13-12": {
+    "dir": "13-12",
+    "main": null,
+    "excerpt": [
+      { "file": "ExceptionLogging.java", "from": 5, "to": 37 }
+    ]
+  },
+  "13-13": {
+    "dir": "13-13",
+    "main": null,
+    "excerpt": [
+      { "file": "BusinessException.java", "from": 4, "to": 13 },
+      { "file": "BusinessException.java", "from": 22, "to": 22 },
+      { "file": "BusinessException.java", "from": 28, "to": 31 },
+      { "file": "InsufficientBalanceException.java", "from": 3, "to": 12 },
+      { "file": "SystemException.java", "from": 4, "to": 13 }
+    ]
+  },
+  "13-14": {
+    "dir": "13-14",
+    "main": null,
+    "excerpt": [
+      { "file": "ErrorCode.java", "from": 1, "to": 5 },
+      { "file": "ErrorCode.java", "from": 15, "to": 23 },
+      { "file": "BusinessException.java", "from": 4, "to": 5 },
+      { "file": "BusinessException.java", "from": 15, "to": 18 },
+      { "file": "InsufficientBalanceException.java", "from": 3, "to": 12 },
+      { "file": "ErrorResponse.java", "from": 4, "to": 18 },
+      { "file": "ErrorResponse.java", "from": 28, "to": 29 }
+    ]
+  }
+}

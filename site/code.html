@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>サンプルコードと演習 | オブジェクト指向言語 Java</title>
+  <meta name="description" content="書籍のサンプルコード・演習課題・付録の資料の入手方法、動かし方、ライセンスの説明です。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="site-title" href="index.html"><span>大学2年生のための実践的プログラミング入門</span>オブジェクト指向言語 Java</a>
+      <nav class="site-nav" aria-label="サイト内">
+        <ul>
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="contents.html">目次と資料</a></li>
+        <li><a href="code.html" aria-current="page">サンプルコードと演習</a></li>
+        <li><a href="errata.html">正誤表</a></li>
+        <li><a href="support.html">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>サンプルコードと演習</h1>
+    <p>サンプルコードの全文、章末の演習課題と解答例、付録の資料は、GitHubのリポジトリで公開しています。</p>
+    <p><a class="button" href="https://github.com/Nagatani/techbook-java-primer">リポジトリを開く</a><a class="button" href="https://github.com/Nagatani/techbook-java-primer/archive/refs/heads/main.zip">ZIPでダウンロード</a></p>
+
+    <h2>入手する</h2>
+    <p>gitを使う場合は、リポジトリを手元に複製します。</p>
+    <pre><code>git clone https://github.com/Nagatani/techbook-java-primer.git</code></pre>
+    <p>gitを使わない場合は、上の「ZIPでダウンロード」で全体をまとめて取得できます。リポジトリは誤りの訂正などで更新するので、取得し直すと最新の内容になります。</p>
+
+    <h2>用意するもの</h2>
+    <ul>
+      <li>JDK 25（本書のコードはJava 25で書いています）</li>
+      <li>テキストエディタかIDE</li>
+    </ul>
+    <p>インストールの手順は付録A「<a href="https://github.com/Nagatani/techbook-java-primer/tree/main/appendix/environment-setup/">開発環境の構築</a>」にあります。</p>
+
+    <h2>リポジトリの中身</h2>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>ディレクトリ</th><th>中身</th></tr></thead>
+      <tbody>
+        <tr><td><code>sample-code/chapterXX/XX-YY/</code></td><td>本文の「サンプルコードX-Y」の全文。各ディレクトリは単独でコンパイルできる</td></tr>
+        <tr><td><code>exercises/chapterXX/</code></td><td>第X章の演習課題と解答例</td></tr>
+        <tr><td><code>appendix/</code></td><td>付録A〜Wの全文と、付録で使うコード</td></tr>
+        <tr><td><code>sample-code/integrated-project/</code></td><td>第25・26章で題材にした学生管理システムの初版のコード</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>本文のサンプルコードと全文の対応</h2>
+    <p>紙面には、全文のうち説明に必要な部分だけを抜き出して載せることがあります。キャプションに、全文のファイル名と掲載した行の範囲を示しています。</p>
+    <p>たとえば「サンプルコード6-7　ImmutableExample.java（5〜26行目）」は、<code>sample-code/chapter06/06-07/ImmutableExample.java</code>の5行目から26行目までを載せたものです。ファイル名だけのときは、そのファイル全体を載せています。コードの各行の左にある番号は、全文での行番号です。</p>
+
+    <h2>動かす</h2>
+    <p>サンプルコードのディレクトリに移って、コンパイルしてから実行します。</p>
+    <pre><code>cd sample-code/chapter05/05-03
+javac -d out *.java
+java -cp out Main</code></pre>
+    <p>実行するクラスの名前とコマンドは、章ごとの<code>README.md</code>に書いています。外部ライブラリを使うサンプルと演習は、MavenやGradleでビルドします。手順はそれぞれの<code>README.md</code>にあります。</p>
+
+    <h2>演習課題</h2>
+    <p>各章の演習は、3つの段階に分かれています。</p>
+    <ul>
+      <li>基礎課題（<code>basic/</code>）：その章の内容を確かめる課題。まずここまで取り組む</li>
+      <li>発展課題（<code>advanced/</code>）：複数の内容を組み合わせる課題</li>
+      <li>チャレンジ課題（<code>challenge/</code>）：深く調べたり、自分で設計したりする課題</li>
+    </ul>
+    <p>解答例は<code>solutions/</code>にあります。自分で取り組んでから見比べてください。生成AIを使うときの段階ごとの使い方は、<a href="https://github.com/Nagatani/techbook-java-primer/tree/main/exercises/">演習の案内（exercises/README.md）</a>にまとめています。</p>
+
+    <h2 id="license">ライセンス</h2>
+    <p>サンプルコードと、付録・演習のソースコードはMITライセンスです。授業や自分のプログラムに、自由に使えます。条文はリポジトリの<a href="https://github.com/Nagatani/techbook-java-primer/blob/main/LICENSE-CODE">LICENSE-CODE</a>にあります。</p>
+    <p>書籍とこのサイトの文章・図・表紙、付録と演習の説明文は、著作権法により保護されています。著者の許諾なく複製・転載することはできません。どれに当たるかは、リポジトリの<a href="https://github.com/Nagatani/techbook-java-primer/blob/main/LICENSE">LICENSE</a>に書いています。</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2025–2026 Hidehiro Nagatani</p>
+      <p>このサイトと書籍の文章・図は著作権法により保護されています。サンプルコードと、付録・演習のソースコードはMITライセンスです（<a href="code.html#license">ライセンス</a>）。</p>
+      <p><a href="https://github.com/Nagatani/techbook-java-primer">GitHubリポジトリ</a></p>
+    </div>
+  </footer>
+</body>
+</html>

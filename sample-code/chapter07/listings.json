@@ -1,0 +1,111 @@
+{
+  "7-1": {
+    "dir": "07-01",
+    "main": null,
+    "excerpt": [
+      { "file": "Shape.java", "from": 1, "to": 21 }
+    ]
+  },
+  "7-2": {
+    "dir": "07-02",
+    "main": null,
+    "excerpt": [
+      { "file": "Circle.java", "from": 1, "to": 14 },
+      { "file": "Rectangle.java", "from": 1, "to": 15 }
+    ],
+    "uses": [
+      "7-1"
+    ]
+  },
+  "7-3": {
+    "dir": "07-03",
+    "main": "Main",
+    "excerpt": [
+      { "file": "Main.java", "from": 1, "to": 12 }
+    ],
+    "uses": [
+      "7-1",
+      "7-2"
+    ]
+  },
+  "7-4": {
+    "dir": "07-04",
+    "main": null,
+    "excerpt": [
+      { "file": "Exportable.java", "from": 1, "to": 4 },
+      { "file": "Archivable.java", "from": 1, "to": 3 }
+    ]
+  },
+  "7-5": {
+    "dir": "07-05",
+    "main": null,
+    "excerpt": [
+      { "file": "TextDocument.java", "from": 1, "to": 22 }
+    ],
+    "uses": [
+      "7-4"
+    ]
+  },
+  "7-6": {
+    "dir": "07-06",
+    "main": "DefaultMethodDemo",
+    "excerpt": [
+      { "file": "DefaultMethodDemo.java", "from": 1, "to": 26 }
+    ]
+  },
+  "7-7": {
+    "dir": "07-07",
+    "main": null,
+    "excerpt": [
+      { "file": "DataProcessor.java", "from": 1, "to": 30 }
+    ]
+  },
+  "7-8": {
+    "dir": "07-08",
+    "main": null,
+    "excerpt": [
+      { "file": "A.java", "from": 1, "to": 34 }
+    ]
+  },
+  "7-9": {
+    "dir": "07-09",
+    "main": null,
+    "excerpt": [
+      { "file": "BaseClass.java", "from": 1, "to": 34 }
+    ]
+  },
+  "7-10": {
+    "dir": "07-10",
+    "main": "JsonDemo",
+    "excerpt": [
+      { "file": "JsonSerializable.java", "from": 1, "to": 24 },
+      { "file": "JsonDemo.java", "from": 1, "to": 10 }
+    ]
+  },
+  "7-11": {
+    "dir": "07-11",
+    "main": "DefensiveDemo",
+    "excerpt": [
+      { "file": "DefensiveInterface.java", "from": 1, "to": 33 }
+    ]
+  },
+  "7-12": {
+    "dir": "07-12",
+    "main": "FactoryDemo",
+    "excerpt": [
+      { "file": "FigureFactory.java", "from": 3, "to": 10 },
+      { "file": "FigureFactory.java", "from": 17, "to": 20 },
+      { "file": "FigureFactory.java", "from": 68, "to": 77 },
+      { "file": "FigureFactory.java", "from": 91, "to": 96 },
+      { "file": "FactoryDemo.java", "from": 1, "to": 19 }
+    ]
+  },
+  "7-13": {
+    "dir": "07-13",
+    "main": null,
+    "excerpt": [
+      { "file": "DocumentFactory.java", "from": 1, "to": 20 },
+      { "file": "DocumentFactory.java", "from": 30, "to": 41 }
+    ]
+  }
+}

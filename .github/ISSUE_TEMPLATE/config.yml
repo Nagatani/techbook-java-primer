@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 正誤表
+    url: https://nagatani.github.io/techbook-java-primer/errata.html
+    about: 報告の前に、すでに正誤表に載っていないか確かめてください

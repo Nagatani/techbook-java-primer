@@ -1,0 +1,41 @@
+{
+  "25-1": {
+    "dir": "25-01",
+    "main": "DesignDemo",
+    "excerpt": [
+      { "file": "Enrollment.java", "from": 1, "to": 2 },
+      { "file": "Undergraduate.java", "from": 1, "to": 2 },
+      { "file": "Graduate.java", "from": 1, "to": 3 },
+      { "file": "Student.java", "from": 5, "to": 10 },
+      { "file": "Student.java", "from": 31, "to": 48 }
+    ]
+  },
+  "25-2": {
+    "dir": "25-02",
+    "main": "DesignDemo",
+    "excerpt": [
+      { "file": "Grade.java", "from": 1, "to": 16 },
+      { "file": "Transcript.java", "from": 6, "to": 8 },
+      { "file": "Transcript.java", "from": 23, "to": 33 },
+      { "file": "DesignDemo.java", "from": 10, "to": 19 }
+    ]
+  },
+  "25-3": {
+    "dir": "25-03",
+    "main": "RepositoryDemo",
+    "excerpt": [
+      { "file": "StudentRepository.java", "from": 5, "to": 16 },
+      { "file": "InMemoryStudentRepository.java", "from": 7, "to": 9 },
+      { "file": "StudentService.java", "from": 6, "to": 20 }
+    ]
+  },
+  "25-4": {
+    "dir": "25-04",
+    "main": "ImportDemo",
+    "excerpt": [
+      { "file": "ImportReport.java", "from": 4, "to": 7 },
+      { "file": "StudentCsvImporter.java", "from": 14, "to": 33 },
+      { "file": "ImportDemo.java", "from": 9, "to": 22 }
+    ]
+  }
+}

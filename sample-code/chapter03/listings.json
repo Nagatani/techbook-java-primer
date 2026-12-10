@@ -1,0 +1,277 @@
+{
+  "3-3": {
+    "dir": "03-03",
+    "main": "ObjectOrientedExample",
+    "excerpt": [
+      { "file": "Student.java", "from": 1, "to": 15 },
+      { "file": "ObjectOrientedExample.java", "from": 1, "to": 6 }
+    ]
+  },
+  "3-4": {
+    "dir": "03-04",
+    "main": null,
+    "excerpt": [
+      { "file": "BankAccount.java", "from": 1, "to": 13 }
+    ]
+  },
+  "3-5": {
+    "dir": "03-05",
+    "main": "BankAccountTest",
+    "excerpt": [
+      { "file": "BankAccountTest.java", "from": 1, "to": 12 }
+    ],
+    "uses": [
+      "3-4"
+    ]
+  },
+  "3-6": {
+    "dir": "03-06",
+    "main": null,
+    "excerpt": [
+      { "file": "Product.java", "from": 1, "to": 10 },
+      { "file": "Book.java", "from": 1, "to": 9 }
+    ]
+  },
+  "3-7": {
+    "dir": "03-07",
+    "main": "InheritanceTest",
+    "excerpt": [
+      { "file": "InheritanceTest.java", "from": 1, "to": 12 }
+    ],
+    "uses": [
+      "3-6"
+    ]
+  },
+  "3-8": {
+    "dir": "03-08",
+    "main": null,
+    "excerpt": [
+      { "file": "PaymentMethod.java", "from": 1, "to": 3 },
+      { "file": "CreditCardPayment.java", "from": 1, "to": 7 },
+      { "file": "BankTransferPayment.java", "from": 1, "to": 7 }
+    ]
+  },
+  "3-9": {
+    "dir": "03-09",
+    "main": "PolymorphismTest",
+    "excerpt": [
+      { "file": "PolymorphismTest.java", "from": 1, "to": 13 }
+    ],
+    "uses": [
+      "3-8"
+    ]
+  },
+  "3-11": {
+    "dir": "03-11",
+    "main": null,
+    "excerpt": [
+      { "file": "Student.java", "from": 1, "to": 11 }
+    ]
+  },
+  "3-12": {
+    "dir": "03-12",
+    "main": "DefaultValueDemo",
+    "excerpt": [
+      { "file": "DefaultValueDemo.java", "from": 1, "to": 22 }
+    ]
+  },
+  "3-14": {
+    "dir": "03-14",
+    "main": "RectangleExample",
+    "excerpt": [
+      { "file": "Rectangle.java", "from": 1, "to": 37 },
+      { "file": "RectangleExample.java", "from": 1, "to": 16 }
+    ]
+  },
+  "3-15": {
+    "dir": "03-15",
+    "main": null,
+    "excerpt": [
+      { "file": "Person.java", "from": 1, "to": 29 }
+    ]
+  },
+  "3-16": {
+    "dir": "03-16",
+    "main": "PersonTest",
+    "excerpt": [
+      { "file": "PersonTest.java", "from": 1, "to": 16 }
+    ],
+    "uses": [
+      "3-15"
+    ]
+  },
+  "3-17": {
+    "dir": "03-17",
+    "main": null,
+    "excerpt": [
+      { "file": "Book.java", "from": 1, "to": 25 }
+    ]
+  },
+  "3-18": {
+    "dir": "03-18",
+    "main": "BookTest",
+    "excerpt": [
+      { "file": "BookTest.java", "from": 1, "to": 13 }
+    ],
+    "uses": [
+      "3-17"
+    ]
+  },
+  "3-19": {
+    "dir": "03-19",
+    "main": "OverloadExample",
+    "excerpt": [
+      { "file": "PrintHelper.java", "from": 1, "to": 16 },
+      { "file": "OverloadExample.java", "from": 1, "to": 10 }
+    ]
+  },
+  "3-22": {
+    "dir": "03-22",
+    "main": null,
+    "excerpt": [
+      { "file": "Book.java", "from": 1, "to": 13 },
+      { "file": "Book.java", "from": 23, "to": 49 }
+    ]
+  },
+  "3-23": {
+    "dir": "03-23",
+    "main": "BookTest",
+    "excerpt": [
+      { "file": "BookTest.java", "from": 1, "to": 17 }
+    ],
+    "uses": [
+      "3-22"
+    ]
+  },
+  "3-24": {
+    "dir": "03-24",
+    "main": null,
+    "excerpt": [
+      { "file": "Student.java", "from": 1, "to": 32 }
+    ]
+  },
+  "3-25": {
+    "dir": "03-25",
+    "main": "StudentAccessTest",
+    "excerpt": [
+      { "file": "StudentAccessTest.java", "from": 1, "to": 15 }
+    ],
+    "uses": [
+      "3-24"
+    ]
+  },
+  "3-26": {
+    "dir": "03-26",
+    "main": "BadExample",
+    "excerpt": [
+      { "file": "Product.java", "from": 1, "to": 5 },
+      { "file": "BadExample.java", "from": 1, "to": 15 }
+    ]
+  },
+  "3-27": {
+    "dir": "03-27",
+    "main": "StaticExample",
+    "excerpt": [
+      { "file": "MathHelper.java", "from": 1, "to": 10 },
+      { "file": "StaticExample.java", "from": 1, "to": 10 }
+    ]
+  },
+  "3-28": {
+    "dir": "03-28",
+    "main": "StaticMemberExample",
+    "excerpt": [
+      { "file": "StaticMemberExample.java", "from": 1, "to": 46 }
+    ]
+  },
+  "3-29": {
+    "dir": "03-29",
+    "main": null,
+    "excerpt": [
+      { "file": "MathUtils.java", "from": 1, "to": 6 }
+    ]
+  },
+  "3-30": {
+    "dir": "03-30",
+    "main": null,
+    "excerpt": [
+      { "file": "Student.java", "from": 1, "to": 16 }
+    ]
+  },
+  "3-31": {
+    "dir": "03-31",
+    "main": null,
+    "excerpt": [
+      { "file": "Constants.java", "from": 1, "to": 4 }
+    ]
+  },
+  "3-33": {
+    "dir": "03-33",
+    "main": "StudentArrayExample",
+    "excerpt": [
+      { "file": "StudentArrayExample.java", "from": 1, "to": 25 }
+    ],
+    "uses": [
+      "3-34"
+    ]
+  },
+  "3-34": {
+    "dir": "03-34",
+    "main": null,
+    "excerpt": [
+      { "file": "Student.java", "from": 1, "to": 19 }
+    ]
+  },
+  "3-35": {
+    "dir": "03-35",
+    "main": "NullCheckExample",
+    "excerpt": [
+      { "file": "NullCheckExample.java", "from": 1, "to": 15 }
+    ],
+    "uses": [
+      "3-34"
+    ]
+  },
+  "3-37": {
+    "dir": "03-37",
+    "main": null,
+    "excerpt": [
+      { "file": "Book.java", "from": 1, "to": 6 },
+      { "file": "Book.java", "from": 47, "to": 66 }
+    ]
+  },
+  "3-38": {
+    "dir": "03-38",
+    "main": "BookLibraryTest",
+    "excerpt": [
+      { "file": "BookLibraryTest.java", "from": 1, "to": 23 }
+    ],
+    "uses": [
+      "3-37"
+    ]
+  },
+  "3-39": {
+    "dir": "03-39",
+    "main": null,
+    "excerpt": [
+      { "file": "ShoppingCart.java", "from": 1, "to": 38 },
+      { "file": "CartItem.java", "from": 1, "to": 14 }
+    ]
+  },
+  "3-40": {
+    "dir": "03-40",
+    "main": "ShoppingCartTest",
+    "excerpt": [
+      { "file": "ShoppingCartTest.java", "from": 1, "to": 11 }
+    ],
+    "uses": [
+      "3-39"
+    ]
+  },
+  "3-41": {
+    "dir": "03-41",
+    "main": "StringComparison",
+    "excerpt": [
+      { "file": "StringComparison.java", "from": 1, "to": 15 }
+    ]
+  }
+}

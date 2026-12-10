@@ -1,0 +1,48 @@
+{
+  "20-1": {
+    "dir": "20-01",
+    "main": "BasicTableExample",
+    "excerpt": [
+      { "file": "BasicTableExample.java", "from": 4, "to": 24 }
+    ]
+  },
+  "20-2": {
+    "dir": "20-02",
+    "main": "SortableTableExample",
+    "excerpt": [
+      { "file": "PersonTableModel.java", "from": 6, "to": 6 },
+      { "file": "PersonTableModel.java", "from": 15, "to": 19 },
+      { "file": "PersonTableModel.java", "from": 30, "to": 39 },
+      { "file": "PersonTableModel.java", "from": 50, "to": 59 },
+      { "file": "SortableTableExample.java", "from": 6, "to": 7 },
+      { "file": "SortableTableExample.java", "from": 12, "to": 12 },
+      { "file": "SortableTableExample.java", "from": 15, "to": 37 },
+      { "file": "SortableTableExample.java", "from": 57, "to": 63 }
+    ]
+  },
+  "20-3": {
+    "dir": "20-03",
+    "main": "BasicTreeExample",
+    "excerpt": [
+      { "file": "BasicTreeExample.java", "from": 6, "to": 9 },
+      { "file": "BasicTreeExample.java", "from": 12, "to": 28 },
+      { "file": "BasicTreeExample.java", "from": 35, "to": 37 }
+    ]
+  },
+  "20-4": {
+    "dir": "20-04",
+    "main": "AdvancedListExample",
+    "excerpt": [
+      { "file": "AdvancedListExample.java", "from": 29, "to": 29 },
+      { "file": "AdvancedListExample.java", "from": 42, "to": 51 },
+      { "file": "AdvancedListExample.java", "from": 63, "to": 67 },
+      { "file": "AdvancedListExample.java", "from": 74, "to": 74 },
+      { "file": "AdvancedListExample.java", "from": 86, "to": 87 },
+      { "file": "AdvancedListExample.java", "from": 95, "to": 96 },
+      { "file": "AdvancedListExample.java", "from": 100, "to": 135 },
+      { "file": "AdvancedListExample.java", "from": 138, "to": 139 },
+      { "file": "AdvancedListExample.java", "from": 143, "to": 143 },
+      { "file": "AdvancedListExample.java", "from": 146, "to": 149 }
+    ]
+  }
+}

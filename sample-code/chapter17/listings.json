@@ -1,0 +1,124 @@
+{
+  "17-1": {
+    "dir": "17-01",
+    "main": "HelloSwing",
+    "excerpt": [
+      { "file": "HelloSwing.java", "from": 1, "to": 11 }
+    ]
+  },
+  "17-2": {
+    "dir": "17-02",
+    "main": "EDTBasicExample",
+    "excerpt": [
+      { "file": "EDTBasicExample.java", "from": 1, "to": 22 }
+    ]
+  },
+  "17-3": {
+    "dir": "17-03",
+    "main": "WindowSettings",
+    "excerpt": [
+      { "file": "WindowSettings.java", "from": 1, "to": 18 }
+    ]
+  },
+  "17-4": {
+    "dir": "17-04",
+    "main": "HelloLabel",
+    "excerpt": [
+      { "file": "HelloLabel.java", "from": 1, "to": 23 }
+    ]
+  },
+  "17-5": {
+    "dir": "17-05",
+    "main": "BorderLayoutExample",
+    "excerpt": [
+      { "file": "BorderLayoutExample.java", "from": 4, "to": 4 },
+      { "file": "BorderLayoutExample.java", "from": 9, "to": 9 },
+      { "file": "BorderLayoutExample.java", "from": 14, "to": 22 }
+    ]
+  },
+  "17-6": {
+    "dir": "17-06",
+    "main": "GridLayoutExample",
+    "excerpt": [
+      { "file": "GridLayoutExample.java", "from": 4, "to": 4 },
+      { "file": "GridLayoutExample.java", "from": 9, "to": 9 },
+      { "file": "GridLayoutExample.java", "from": 14, "to": 20 }
+    ]
+  },
+  "17-7": {
+    "dir": "17-07",
+    "main": "FlowLayoutExample",
+    "excerpt": [
+      { "file": "FlowLayoutExample.java", "from": 4, "to": 4 },
+      { "file": "FlowLayoutExample.java", "from": 9, "to": 9 },
+      { "file": "FlowLayoutExample.java", "from": 14, "to": 23 }
+    ]
+  },
+  "17-8": {
+    "dir": "17-08",
+    "main": "AdvancedLabel",
+    "excerpt": [
+      { "file": "AdvancedLabel.java", "from": 4, "to": 4 },
+      { "file": "AdvancedLabel.java", "from": 9, "to": 9 },
+      { "file": "AdvancedLabel.java", "from": 13, "to": 27 }
+    ]
+  },
+  "17-9": {
+    "dir": "17-09",
+    "main": "AdvancedButton",
+    "excerpt": [
+      { "file": "AdvancedButton.java", "from": 4, "to": 4 },
+      { "file": "AdvancedButton.java", "from": 9, "to": 9 },
+      { "file": "AdvancedButton.java", "from": 13, "to": 34 }
+    ]
+  },
+  "17-10": {
+    "dir": "17-10",
+    "main": "TextInputComponents",
+    "excerpt": [
+      { "file": "TextInputComponents.java", "from": 4, "to": 4 },
+      { "file": "TextInputComponents.java", "from": 9, "to": 9 },
+      { "file": "TextInputComponents.java", "from": 13, "to": 45 }
+    ]
+  },
+  "17-11": {
+    "dir": "17-11",
+    "main": "SelectionComponents",
+    "excerpt": [
+      { "file": "SelectionComponents.java", "from": 4, "to": 4 },
+      { "file": "SelectionComponents.java", "from": 9, "to": 9 },
+      { "file": "SelectionComponents.java", "from": 13, "to": 48 }
+    ]
+  },
+  "17-12": {
+    "dir": "17-12",
+    "main": "ComplexLayoutExample",
+    "excerpt": [
+      { "file": "ComplexLayoutExample.java", "from": 4, "to": 4 },
+      { "file": "ComplexLayoutExample.java", "from": 9, "to": 13 },
+      { "file": "ComplexLayoutExample.java", "from": 27, "to": 49 },
+      { "file": "ComplexLayoutExample.java", "from": 59, "to": 62 }
+    ]
+  },
+  "17-13": {
+    "dir": "17-13",
+    "main": "CombinedLayoutExample",
+    "excerpt": [
+      { "file": "CombinedLayoutExample.java", "from": 4, "to": 4 },
+      { "file": "CombinedLayoutExample.java", "from": 9, "to": 25 },
+      { "file": "CombinedLayoutExample.java", "from": 33, "to": 33 },
+      { "file": "CombinedLayoutExample.java", "from": 42, "to": 53 },
+      { "file": "CombinedLayoutExample.java", "from": 65, "to": 73 },
+      { "file": "CombinedLayoutExample.java", "from": 82, "to": 89 },
+      { "file": "CombinedLayoutExample.java", "from": 98, "to": 98 }
+    ]
+  },
+  "17-14": {
+    "dir": "17-14",
+    "main": "DrawingPanelExample",
+    "excerpt": [
+      { "file": "DrawingPanel.java", "from": 7, "to": 31 },
+      { "file": "DrawingPanelExample.java", "from": 9, "to": 16 }
+    ]
+  }
+}

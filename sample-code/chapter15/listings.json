@@ -1,0 +1,100 @@
+{
+  "15-1": {
+    "dir": "15-01",
+    "main": "SingleThreadExample",
+    "excerpt": [
+      { "file": "SingleThreadExample.java", "from": 1, "to": 24 },
+      { "file": "SingleThreadExample.java", "from": 36, "to": 36 }
+    ]
+  },
+  "15-2": {
+    "dir": "15-02",
+    "main": "MultiThreadExample",
+    "excerpt": [
+      { "file": "MultiThreadExample.java", "from": 1, "to": 24 }
+    ]
+  },
+  "15-3": {
+    "dir": "15-03",
+    "main": "Main",
+    "excerpt": [
+      { "file": "Main.java", "from": 1, "to": 19 }
+    ]
+  },
+  "15-4": {
+    "dir": "15-04",
+    "main": null,
+    "excerpt": [
+      { "file": "UnsafeCounter.java", "from": 1, "to": 7 }
+    ]
+  },
+  "15-5": {
+    "dir": "15-05",
+    "main": null,
+    "excerpt": [
+      { "file": "SynchronizedCounter.java", "from": 1, "to": 15 }
+    ]
+  },
+  "15-6": {
+    "dir": "15-06",
+    "main": null,
+    "excerpt": [
+      { "file": "BankAccount.java", "from": 1, "to": 18 }
+    ]
+  },
+  "15-7": {
+    "dir": "15-07",
+    "main": "VolatileDemo",
+    "excerpt": [
+      { "file": "VolatileDemo.java", "from": 1, "to": 35 }
+    ]
+  },
+  "15-8": {
+    "dir": "15-08",
+    "main": null,
+    "excerpt": [
+      { "file": "AtomicCounterExample.java", "from": 3, "to": 31 }
+    ]
+  },
+  "15-11": {
+    "dir": "15-11",
+    "main": "ExecutorExample",
+    "excerpt": [
+      { "file": "ExecutorExample.java", "from": 1, "to": 32 }
+    ]
+  },
+  "15-12": {
+    "dir": "15-12",
+    "main": "FutureCallableExample",
+    "excerpt": [
+      { "file": "FutureCallableExample.java", "from": 5, "to": 8 },
+      { "file": "FutureCallableExample.java", "from": 15, "to": 24 },
+      { "file": "FutureCallableExample.java", "from": 30, "to": 63 }
+    ]
+  },
+  "15-13": {
+    "dir": "15-13",
+    "main": "CompletableFutureExample",
+    "excerpt": [
+      { "file": "CompletableFutureExample.java", "from": 6, "to": 6 },
+      { "file": "CompletableFutureExample.java", "from": 41, "to": 96 }
+    ]
+  },
+  "15-14": {
+    "dir": "15-14",
+    "main": "AsyncChainingExample",
+    "excerpt": [
+      { "file": "AsyncChainingExample.java", "from": 4, "to": 13 },
+      { "file": "AsyncChainingExample.java", "from": 35, "to": 47 }
+    ]
+  },
+  "15-15": {
+    "dir": "15-15",
+    "main": "ProducerConsumerExample",
+    "excerpt": [
+      { "file": "ProducerConsumerExample.java", "from": 8, "to": 18 },
+      { "file": "ProducerConsumerExample.java", "from": 27, "to": 44 },
+      { "file": "ProducerConsumerExample.java", "from": 53, "to": 80 }
+    ]
+  }
+}

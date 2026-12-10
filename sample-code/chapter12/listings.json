@@ -1,0 +1,122 @@
+{
+  "12-5": {
+    "dir": "12-05",
+    "main": "AdvancedSortExample",
+    "excerpt": [
+      { "file": "AdvancedSortExample.java", "from": 1, "to": 37 }
+    ]
+  },
+  "12-6": {
+    "dir": "12-06",
+    "main": "StreamExample",
+    "excerpt": [
+      { "file": "StreamExample.java", "from": 4, "to": 23 }
+    ],
+    "uses": [
+      "12-5"
+    ]
+  },
+  "12-7": {
+    "dir": "12-07",
+    "main": "OptionalCreationExample",
+    "excerpt": [
+      { "file": "OptionalCreationExample.java", "from": 1, "to": 28 }
+    ]
+  },
+  "12-8": {
+    "dir": "12-08",
+    "main": "OptionalRetrievalExample",
+    "excerpt": [
+      { "file": "OptionalRetrievalExample.java", "from": 4, "to": 44 }
+    ]
+  },
+  "12-9": {
+    "dir": "12-09",
+    "main": "OptionalPresenceExample",
+    "excerpt": [
+      { "file": "OptionalPresenceExample.java", "from": 1, "to": 34 }
+    ]
+  },
+  "12-10": {
+    "dir": "12-10",
+    "main": "OptionalTransformationExample",
+    "excerpt": [
+      { "file": "OptionalTransformationExample.java", "from": 3, "to": 6 },
+      { "file": "OptionalTransformationExample.java", "from": 13, "to": 57 }
+    ]
+  },
+  "12-11": {
+    "dir": "12-11",
+    "main": "OptionalStreamExample",
+    "excerpt": [
+      { "file": "OptionalStreamExample.java", "from": 6, "to": 7 },
+      { "file": "OptionalStreamExample.java", "from": 20, "to": 21 },
+      { "file": "OptionalStreamExample.java", "from": 26, "to": 62 }
+    ]
+  },
+  "12-12": {
+    "dir": "12-12",
+    "main": "OptionalPracticalExample",
+    "excerpt": [
+      { "file": "OptionalPracticalExample.java", "from": 5, "to": 8 },
+      { "file": "OptionalPracticalExample.java", "from": 15, "to": 21 },
+      { "file": "OptionalPracticalExample.java", "from": 34, "to": 39 },
+      { "file": "OptionalPracticalExample.java", "from": 48, "to": 92 }
+    ]
+  },
+  "12-13": {
+    "dir": "12-13",
+    "main": "OptionalAntiPatternsExample",
+    "excerpt": [
+      { "file": "OptionalAntiPatternsExample.java", "from": 5, "to": 58 }
+    ]
+  },
+  "12-16": {
+    "dir": "12-16",
+    "main": "FlatMapExample",
+    "excerpt": [
+      { "file": "FlatMapExample.java", "from": 4, "to": 35 }
+    ]
+  },
+  "12-17": {
+    "dir": "12-17",
+    "main": "ReduceExample",
+    "excerpt": [
+      { "file": "ReduceExample.java", "from": 5, "to": 27 }
+    ],
+    "uses": [
+      "12-5"
+    ]
+  },
+  "12-18": {
+    "dir": "12-18",
+    "main": "CollectorsExample",
+    "excerpt": [
+      { "file": "CollectorsExample.java", "from": 6, "to": 36 }
+    ],
+    "uses": [
+      "12-5"
+    ]
+  },
+  "12-19": {
+    "dir": "12-19",
+    "main": "NullSafeProcessingExample",
+    "excerpt": [
+      { "file": "NullSafeProcessingExample.java", "from": 5, "to": 21 }
+    ]
+  },
+  "12-20": {
+    "dir": "12-20",
+    "main": "ShortCircuitExample",
+    "excerpt": [
+      { "file": "ShortCircuitExample.java", "from": 4, "to": 27 }
+    ]
+  },
+  "12-21": {
+    "dir": "12-21",
+    "main": "ToArrayExample",
+    "excerpt": [
+      { "file": "ToArrayExample.java", "from": 1, "to": 24 }
+    ]
+  }
+}

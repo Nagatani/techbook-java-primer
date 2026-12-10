@@ -1,0 +1,81 @@
+{
+  "14-1": {
+    "dir": "14-01",
+    "main": "ScannerExample",
+    "excerpt": [
+      { "file": "ScannerExample.java", "from": 7, "to": 44 }
+    ]
+  },
+  "14-2": {
+    "dir": "14-02",
+    "main": "TextFileReaderExample",
+    "excerpt": [
+      { "file": "TextFileReaderExample.java", "from": 8, "to": 10 },
+      { "file": "TextFileReaderExample.java", "from": 14, "to": 36 }
+    ]
+  },
+  "14-3": {
+    "dir": "14-03",
+    "main": "TextFileWriterExample",
+    "excerpt": [
+      { "file": "TextFileWriterExample.java", "from": 8, "to": 27 }
+    ]
+  },
+  "14-4": {
+    "dir": "14-04",
+    "main": "CharacterEncodingExample",
+    "excerpt": [
+      { "file": "CharacterEncodingExample.java", "from": 9, "to": 47 }
+    ]
+  },
+  "14-5": {
+    "dir": "14-05",
+    "main": "DataStreamExample",
+    "excerpt": [
+      { "file": "DataStreamExample.java", "from": 11, "to": 47 }
+    ]
+  },
+  "14-6": {
+    "dir": "14-06",
+    "main": "FileSystemExample",
+    "excerpt": [
+      { "file": "FileSystemExample.java", "from": 5, "to": 45 }
+    ]
+  },
+  "14-7": {
+    "dir": "14-07",
+    "main": "CSVProcessingExample",
+    "excerpt": [
+      { "file": "CSVProcessingExample.java", "from": 6, "to": 54 }
+    ]
+  },
+  "14-8": {
+    "dir": "14-08",
+    "main": "FileChooserExample",
+    "excerpt": [
+      { "file": "FileChooserExample.java", "from": 1, "to": 24 }
+    ]
+  },
+  "14-9": {
+    "dir": "14-09",
+    "main": "TextBlockBasics",
+    "excerpt": [
+      { "file": "TextBlockBasics.java", "from": 1, "to": 30 }
+    ]
+  },
+  "14-10": {
+    "dir": "14-10",
+    "main": "TextBlockIndentation",
+    "excerpt": [
+      { "file": "TextBlockIndentation.java", "from": 1, "to": 15 },
+      { "file": "TextBlockIndentation.java", "from": 27, "to": 35 }
+    ]
+  },
+  "14-11": {
+    "dir": "14-11",
+    "main": "TextBlockEscaping",
+    "excerpt": [
+      { "file": "TextBlockEscaping.java", "from": 1, "to": 39 }
+    ]
+  }
+}
