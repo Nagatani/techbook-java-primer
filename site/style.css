@@ -130,6 +130,7 @@ li + li { margin-top: 0.2rem; }
   padding: 1rem 1.1rem 0.4rem;
 }
 .card h3 { margin-top: 0; }
+.card .buy { list-style: none; padding: 0.6rem 0 0; border-top: 1px solid var(--line); }
 
 .notice {
   background: var(--navy-light);
