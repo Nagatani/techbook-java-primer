@@ -10,6 +10,7 @@
 書籍の紹介、章ごとの資料への案内、正誤表は、サポートサイトにあります。
 
 - サポートサイト: https://nagatani.github.io/techbook-java-primer/
+- 学習サポート（つまずいていることから、教科書の読むべき節と質問文の例を探す）: https://nagatani.github.io/techbook-java-primer/study.html
 
 ## このリポジトリにあるもの
 
